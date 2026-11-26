@@ -151,4 +151,19 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from src.report.export import StdoutTee, figure_dir, render_terminal_png, save_open_figures
+
+    _script = Path(__file__)
+    _tee = StdoutTee(sys.stdout, ROOT / "outputs" / "logs" / f"{_script.stem}_konsol.txt")
+    sys.stdout = _tee
+    _code = 1
+    try:
+        _code = main()
+    finally:
+        _folder = figure_dir(_script, ROOT)
+        save_open_figures(_folder)
+        render_terminal_png(_tee.text(), _folder / "terminal_cikti.png", title=_script.name)
+        sys.stdout = _tee.stream
+        _tee.close()
+    input("\n[TAMAMLANDI] Kapatmak icin Enter'a basin...")
+    sys.exit(_code)
