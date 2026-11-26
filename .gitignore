@@ -28,4 +28,5 @@ outputs/logs/*.log
 Thumbs.db
 
 .cursorignore
+.qodo/
 *.log
