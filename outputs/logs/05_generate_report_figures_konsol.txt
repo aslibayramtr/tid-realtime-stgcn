@@ -1,0 +1,9 @@
+cikti: C:\Users\aslibayram\Desktop\on_calisma\outputs\figures\on_calisma
+test: 501
+test top1: 68.46%  n=501
+png: 01_iskelet_46_dugum.png  196.8 KB
+png: 02_confusion_matrix.png  200.8 KB
+png: 03_ornek_tahmin_ve_hiz.png  157.8 KB
+png: 04_terminal_test_raporu.png  882.7 KB
+png: 05_proje_klasor_yapisi.png  266.9 KB
+png: terminal_cikti.png  70.4 KB
