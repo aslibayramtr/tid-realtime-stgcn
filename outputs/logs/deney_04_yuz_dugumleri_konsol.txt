@@ -1,0 +1,311 @@
+cihaz: cpu
+Adim 3 Yontem B yeniden olcum top1=93.21% hata=34 mimik=3
+yuz onbellek: 1 hazir, 4827 cikarilacak
+  yuz cikarim 25/4827
+  yuz cikarim 50/4827
+  yuz cikarim 75/4827
+  yuz cikarim 100/4827
+  yuz cikarim 125/4827
+  yuz cikarim 150/4827
+  yuz cikarim 175/4827
+  yuz cikarim 200/4827
+  yuz cikarim 225/4827
+  yuz cikarim 250/4827
+  yuz cikarim 275/4827
+  yuz cikarim 300/4827
+  yuz cikarim 325/4827
+  yuz cikarim 350/4827
+  yuz cikarim 375/4827
+  yuz cikarim 400/4827
+  yuz cikarim 425/4827
+  yuz cikarim 450/4827
+  yuz cikarim 475/4827
+  yuz cikarim 500/4827
+  yuz cikarim 525/4827
+  yuz cikarim 550/4827
+  yuz cikarim 575/4827
+  yuz cikarim 600/4827
+  yuz cikarim 625/4827
+  yuz cikarim 650/4827
+  yuz cikarim 675/4827
+  yuz cikarim 700/4827
+  yuz cikarim 725/4827
+  yuz cikarim 750/4827
+  yuz cikarim 775/4827
+  yuz cikarim 800/4827
+  yuz cikarim 825/4827
+  yuz cikarim 850/4827
+  yuz cikarim 875/4827
+  yuz cikarim 900/4827
+  yuz cikarim 925/4827
+  yuz cikarim 950/4827
+  yuz cikarim 975/4827
+  yuz cikarim 1000/4827
+  yuz cikarim 1025/4827
+  yuz cikarim 1050/4827
+  yuz cikarim 1075/4827
+  yuz cikarim 1100/4827
+  yuz cikarim 1125/4827
+  yuz cikarim 1150/4827
+  yuz cikarim 1175/4827
+  yuz cikarim 1200/4827
+  yuz cikarim 1225/4827
+  yuz cikarim 1250/4827
+  yuz cikarim 1275/4827
+  yuz cikarim 1300/4827
+  yuz cikarim 1325/4827
+  yuz cikarim 1350/4827
+  yuz cikarim 1375/4827
+  yuz cikarim 1400/4827
+  yuz cikarim 1425/4827
+  yuz cikarim 1450/4827
+  yuz cikarim 1475/4827
+  yuz cikarim 1500/4827
+  yuz cikarim 1525/4827
+  yuz cikarim 1550/4827
+  yuz cikarim 1575/4827
+  yuz cikarim 1600/4827
+  yuz cikarim 1625/4827
+  yuz cikarim 1650/4827
+  yuz cikarim 1675/4827
+  yuz cikarim 1700/4827
+  yuz cikarim 1725/4827
+  yuz cikarim 1750/4827
+  yuz cikarim 1775/4827
+  yuz cikarim 1800/4827
+  yuz cikarim 1825/4827
+  yuz cikarim 1850/4827
+  yuz cikarim 1875/4827
+  yuz cikarim 1900/4827
+  yuz cikarim 1925/4827
+  yuz cikarim 1950/4827
+  yuz cikarim 1975/4827
+  yuz cikarim 2000/4827
+  yuz cikarim 2025/4827
+  yuz cikarim 2050/4827
+  yuz cikarim 2075/4827
+  yuz cikarim 2100/4827
+  yuz cikarim 2125/4827
+  yuz cikarim 2150/4827
+  yuz cikarim 2175/4827
+  yuz cikarim 2200/4827
+  yuz cikarim 2225/4827
+  yuz cikarim 2250/4827
+  yuz cikarim 2275/4827
+  yuz cikarim 2300/4827
+  yuz cikarim 2325/4827
+  yuz cikarim 2350/4827
+  yuz cikarim 2375/4827
+  yuz cikarim 2400/4827
+  yuz cikarim 2425/4827
+  yuz cikarim 2450/4827
+  yuz cikarim 2475/4827
+  yuz cikarim 2500/4827
+  yuz cikarim 2525/4827
+  yuz cikarim 2550/4827
+  yuz cikarim 2575/4827
+  yuz cikarim 2600/4827
+  yuz cikarim 2625/4827
+  yuz cikarim 2650/4827
+  yuz cikarim 2675/4827
+  yuz cikarim 2700/4827
+  yuz cikarim 2725/4827
+  yuz cikarim 2750/4827
+  yuz cikarim 2775/4827
+  yuz cikarim 2800/4827
+  yuz cikarim 2825/4827
+  yuz cikarim 2850/4827
+  yuz cikarim 2875/4827
+  yuz cikarim 2900/4827
+  yuz cikarim 2925/4827
+  yuz cikarim 2950/4827
+  yuz cikarim 2975/4827
+  yuz cikarim 3000/4827
+  yuz cikarim 3025/4827
+  yuz cikarim 3050/4827
+  yuz cikarim 3075/4827
+  yuz cikarim 3100/4827
+  yuz cikarim 3125/4827
+  yuz cikarim 3150/4827
+  yuz cikarim 3175/4827
+  yuz cikarim 3200/4827
+  yuz cikarim 3225/4827
+  yuz cikarim 3250/4827
+  yuz cikarim 3275/4827
+  yuz cikarim 3300/4827
+  yuz cikarim 3325/4827
+  yuz cikarim 3350/4827
+  yuz cikarim 3375/4827
+  yuz cikarim 3400/4827
+  yuz cikarim 3425/4827
+  yuz cikarim 3450/4827
+  yuz cikarim 3475/4827
+  yuz cikarim 3500/4827
+  yuz cikarim 3525/4827
+  yuz cikarim 3550/4827
+  yuz cikarim 3575/4827
+  yuz cikarim 3600/4827
+  yuz cikarim 3625/4827
+  yuz cikarim 3650/4827
+  yuz cikarim 3675/4827
+  yuz cikarim 3700/4827
+  yuz cikarim 3725/4827
+  yuz cikarim 3750/4827
+  yuz cikarim 3775/4827
+  yuz cikarim 3800/4827
+  yuz cikarim 3825/4827
+  yuz cikarim 3850/4827
+  yuz cikarim 3875/4827
+  yuz cikarim 3900/4827
+  yuz cikarim 3925/4827
+  yuz cikarim 3950/4827
+  yuz cikarim 3975/4827
+  yuz cikarim 4000/4827
+  yuz cikarim 4025/4827
+  yuz cikarim 4050/4827
+  yuz cikarim 4075/4827
+  yuz cikarim 4100/4827
+  yuz cikarim 4125/4827
+  yuz cikarim 4150/4827
+  yuz cikarim 4175/4827
+  yuz cikarim 4200/4827
+  yuz cikarim 4225/4827
+  yuz cikarim 4250/4827
+  yuz cikarim 4275/4827
+  yuz cikarim 4300/4827
+  yuz cikarim 4325/4827
+  yuz cikarim 4350/4827
+  yuz cikarim 4375/4827
+  yuz cikarim 4400/4827
+  yuz cikarim 4425/4827
+  yuz cikarim 4450/4827
+  yuz cikarim 4475/4827
+  yuz cikarim 4500/4827
+  yuz cikarim 4525/4827
+  yuz cikarim 4550/4827
+  yuz cikarim 4575/4827
+  yuz cikarim 4600/4827
+  yuz cikarim 4625/4827
+  yuz cikarim 4650/4827
+  yuz cikarim 4675/4827
+  yuz cikarim 4700/4827
+  yuz cikarim 4725/4827
+  yuz cikarim 4750/4827
+  yuz cikarim 4775/4827
+  yuz cikarim 4800/4827
+  yuz cikarim 4825/4827
+  yuz cikarim 4827/4827
+omuz hizalama medyan MAE=0.0050  yuz gorunen kare=1.000  sorun=0
+V56 ornek train=3736 val=591 test=501
+V56 epoch 01  loss=2.8896  train=14.03%  val=38.58%
+V56 epoch 02  loss=1.7072  train=44.19%  val=68.87%
+V56 epoch 03  loss=1.0727  train=64.40%  val=76.65%
+V56 epoch 04  loss=0.8049  train=72.56%  val=80.20%
+V56 epoch 05  loss=0.5947  train=80.62%  val=87.14%
+V56 epoch 06  loss=0.4677  train=84.66%  val=87.99%
+V56 epoch 07  loss=0.3957  train=86.48%  val=88.66%
+V56 epoch 08  loss=0.3426  train=88.54%  val=86.13%
+V56 epoch 09  loss=0.2889  train=89.99%  val=90.19%
+V56 epoch 10  loss=0.2472  train=92.00%  val=90.52%
+V56 epoch 11  loss=0.1679  train=94.59%  val=93.40%
+V56 epoch 12  loss=0.1668  train=94.51%  val=89.51%
+V56 epoch 13  loss=0.1663  train=94.43%  val=91.71%
+V56 epoch 14  loss=0.1310  train=95.80%  val=90.86%
+V56 epoch 15  loss=0.0925  train=97.19%  val=90.86%
+V56 epoch 16  loss=0.1019  train=96.79%  val=92.72%
+V56 epoch 17  loss=0.0729  train=97.89%  val=93.40%
+V56 epoch 18  loss=0.0842  train=97.22%  val=91.54%
+V56 epoch 19  loss=0.1041  train=96.57%  val=91.88%
+V56 epoch 20  loss=0.0783  train=97.67%  val=93.06%
+V56 epoch 21  loss=0.0588  train=98.10%  val=92.72%
+V56 epoch 22  loss=0.0380  train=98.98%  val=94.08%
+V56 epoch 23  loss=0.0322  train=99.04%  val=93.74%
+V56 epoch 24  loss=0.0524  train=98.47%  val=93.40%
+V56 epoch 25  loss=0.0413  train=98.88%  val=94.42%
+V56 epoch 26  loss=0.0218  train=99.57%  val=94.59%
+V56 epoch 27  loss=0.0308  train=99.04%  val=92.22%
+V56 epoch 28  loss=0.0267  train=99.33%  val=93.57%
+V56 epoch 29  loss=0.0340  train=98.96%  val=93.74%
+V56 epoch 30  loss=0.0223  train=99.38%  val=93.74%
+V56 epoch 31  loss=0.0168  train=99.63%  val=94.59%
+V56 epoch 32  loss=0.0117  train=99.73%  val=94.59%
+V56 epoch 33  loss=0.0094  train=99.79%  val=94.59%
+V56 epoch 34  loss=0.0097  train=99.76%  val=94.75%
+V56 epoch 35  loss=0.0086  train=99.76%  val=95.09%
+V56 epoch 36  loss=0.0077  train=99.89%  val=93.91%
+V56 epoch 37  loss=0.0068  train=99.92%  val=94.75%
+V56 epoch 38  loss=0.0060  train=99.97%  val=94.75%
+V56 epoch 39  loss=0.0060  train=99.89%  val=94.75%
+V56 epoch 40  loss=0.0081  train=99.89%  val=94.25%
+V56 epoch 41  loss=0.0065  train=99.92%  val=94.75%
+V56 epoch 42  loss=0.0055  train=99.97%  val=94.59%
+V56 epoch 43  loss=0.0058  train=99.92%  val=94.59%
+V56 epoch 44  loss=0.0052  train=99.92%  val=94.59%
+V56 epoch 45  loss=0.0045  train=99.97%  val=94.42%
+V56 epoch 46  loss=0.0052  train=99.89%  val=94.25%
+V56 epoch 47  loss=0.0049  train=99.95%  val=94.75%
+V56 epoch 48  loss=0.0046  train=99.95%  val=94.59%
+V56 epoch 49  loss=0.0048  train=99.95%  val=94.59%
+V56 epoch 50  loss=0.0050  train=99.95%  val=94.59%
+V56 TEST top1=95.41% top5=99.20% f1=0.9537 ms=3.22
+# Deney 04 — Secici Yuz Dugumleri (V=56)
+
+El duzeltmesi Adim 3 Yontem A (bel hizasi). Boylece Adim 3 test skoru %93.61 ile tek fark 10 yuz dugumudur.
+Yontem B ara hareket, uzun kesintide zaten bel hizasina duser; bu deney yuz etkisini A uzerinden olcer.
+Yuz noktalari data/processed/cache_v56 altina yazildi. keypoints_v46 dosyalarina yazilmaz.
+Omuz hizalama medyan MAE=0.0050. Yuz gorunen kare orani=1.000.
+Dugumler: 46 sag kas, 47 sol kas, 48 sag goz, 49 sol goz, 50 burun, 51 agiz sag, 52 agiz sol, 53 ust dudak, 54 alt dudak, 55 cene.
+
+## Adim 3 kalan hatalar
+
+Yontem A test hatasi 501 videoda yaklasik 32 (%93.61). O model ayri kaydedilmedi.
+Kayitli Yontem B agirligi yeniden olculdu: Top-1 93.21%, hatali video 34.
+Bunlarin 3 tanesi mimik/bakis cifti (gormek/bakmak, evet/hayir veya iyi/kotu). Oran %8.8.
+
+- anne -> ben: 3
+- biz -> iyi: 3
+- kim -> bakmak: 3
+- kim -> evet: 2
+- neden -> yardim: 2
+- yapmak -> ev: 2
+- yarin -> icmek: 2
+- yemek -> dun: 2
+- ben -> baba: 1
+- ben -> kotu: 1
+- biz -> ben: 1
+- biz -> yarin: 1
+
+## Ilerleme
+
+| Asama | Top-1 (%) | Top-5 (%) | Makro F1 | CPU (ms) | Parametre | Boyut (MB) |
+|---|---:|---:|---:|---:|---:|---:|
+| STGCN_V46 Joint | 68.46 | 97.41 | 0.6773 | 4.15 |  |  |
+| Adim 1 BiGRU Joint V=46 | 88.02 | 99.20 | 0.8810 | 2.74 |  |  |
+| Adim 2 BiGRU J+B+M V=46 | 91.42 | 99.40 | 0.9145 | 2.94 |  |  |
+| Adim 3 Bel hizasi V=46 | 93.61 | 99.40 | 0.9362 | 4.30 |  |  |
+| Adim 3 Yontem B | 93.21 | 99.60 | 0.9311 | 3.11 | 220190 | 0.847 |
+| Adim 4 V=56 bel hizasi + yuz | 95.41 | 99.20 | 0.9537 | 3.22 | 232990 | 0.896 |
+
+V=56 hatali video 23, mimik cifti 5 (%21.7).
+En iyi epoch 35, val Top-1 95.09%.
+Adim 3 A skoruna gore Top-1 +1.80 puan.
+
+## Karar
+
+Yuz dugumleri kosullu tutulur. Genel Top-1 artti; mimik ciftleri ayri izlenmeli.
+
+V=56 kalan karisikliklar:
+
+- neden -> yapmak: 3
+- yapmak -> arkadas: 3
+- kim -> bakmak: 2
+- nasil -> hayir: 2
+- yemek -> ev: 2
+- biz -> baba: 1
+- biz -> hayir: 1
+- evet -> kim: 1
+- gormek -> kim: 1
+- hoscakal -> gormek: 1
+- hoscakal -> icmek: 1
+- iyi -> nasil: 1
+

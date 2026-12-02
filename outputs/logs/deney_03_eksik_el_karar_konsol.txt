@@ -1,0 +1,123 @@
+cihaz: cpu
+kayip elli test videosu: 133
+Yontem A bel hizasi ornek train=3736 val=591 test=501
+Yontem A bel hizasi epoch 01  loss=2.7534  train=18.20%  val=35.70%
+Yontem A bel hizasi epoch 02  loss=1.7086  train=42.37%  val=59.73%
+Yontem A bel hizasi epoch 03  loss=1.0879  train=63.97%  val=77.83%
+Yontem A bel hizasi epoch 04  loss=0.7786  train=75.13%  val=83.25%
+Yontem A bel hizasi epoch 05  loss=0.5936  train=79.79%  val=86.80%
+Yontem A bel hizasi epoch 06  loss=0.4517  train=84.69%  val=90.52%
+Yontem A bel hizasi epoch 07  loss=0.3719  train=87.50%  val=88.16%
+Yontem A bel hizasi epoch 08  loss=0.3111  train=89.37%  val=91.20%
+Yontem A bel hizasi epoch 09  loss=0.2515  train=91.81%  val=92.55%
+Yontem A bel hizasi epoch 10  loss=0.2237  train=92.85%  val=89.51%
+Yontem A bel hizasi epoch 11  loss=0.1620  train=94.57%  val=93.91%
+Yontem A bel hizasi epoch 12  loss=0.1536  train=94.99%  val=94.59%
+Yontem A bel hizasi epoch 13  loss=0.1466  train=95.02%  val=93.57%
+Yontem A bel hizasi epoch 14  loss=0.1090  train=97.11%  val=94.25%
+Yontem A bel hizasi epoch 15  loss=0.1365  train=95.37%  val=93.74%
+Yontem A bel hizasi epoch 16  loss=0.0862  train=97.48%  val=94.59%
+Yontem A bel hizasi epoch 17  loss=0.0785  train=97.70%  val=95.60%
+Yontem A bel hizasi epoch 18  loss=0.0556  train=98.47%  val=94.59%
+Yontem A bel hizasi epoch 19  loss=0.0551  train=98.31%  val=95.26%
+Yontem A bel hizasi epoch 20  loss=0.0526  train=98.53%  val=95.60%
+Yontem A bel hizasi epoch 21  loss=0.0516  train=98.45%  val=94.08%
+Yontem A bel hizasi epoch 22  loss=0.0442  train=98.58%  val=93.91%
+Yontem A bel hizasi epoch 23  loss=0.0568  train=98.07%  val=95.94%
+Yontem A bel hizasi epoch 24  loss=0.0315  train=99.25%  val=95.09%
+Yontem A bel hizasi epoch 25  loss=0.0320  train=99.25%  val=94.75%
+Yontem A bel hizasi epoch 26  loss=0.0222  train=99.33%  val=94.59%
+Yontem A bel hizasi epoch 27  loss=0.0298  train=99.17%  val=95.94%
+Yontem A bel hizasi epoch 28  loss=0.0205  train=99.28%  val=95.09%
+Yontem A bel hizasi epoch 29  loss=0.0234  train=99.28%  val=96.28%
+Yontem A bel hizasi epoch 30  loss=0.0159  train=99.52%  val=94.92%
+Yontem A bel hizasi epoch 31  loss=0.0098  train=99.87%  val=96.62%
+Yontem A bel hizasi epoch 32  loss=0.0107  train=99.84%  val=95.94%
+Yontem A bel hizasi epoch 33  loss=0.0150  train=99.68%  val=95.94%
+Yontem A bel hizasi epoch 34  loss=0.0091  train=99.84%  val=95.77%
+Yontem A bel hizasi epoch 35  loss=0.0073  train=99.89%  val=95.94%
+Yontem A bel hizasi epoch 36  loss=0.0067  train=99.87%  val=95.94%
+Yontem A bel hizasi epoch 37  loss=0.0055  train=99.95%  val=96.28%
+Yontem A bel hizasi epoch 38  loss=0.0054  train=99.95%  val=96.45%
+Yontem A bel hizasi epoch 39  loss=0.0057  train=99.95%  val=96.11%
+Yontem A bel hizasi epoch 40  loss=0.0042  train=99.97%  val=95.94%
+Yontem A bel hizasi epoch 41  loss=0.0048  train=99.92%  val=96.11%
+Yontem A bel hizasi epoch 42  loss=0.0054  train=99.92%  val=96.11%
+Yontem A bel hizasi epoch 43  loss=0.0044  train=99.97%  val=95.94%
+Yontem A bel hizasi epoch 44  loss=0.0035  train=100.00%  val=96.11%
+Yontem A bel hizasi epoch 45  loss=0.0039  train=99.97%  val=96.11%
+Yontem A bel hizasi epoch 46  loss=0.0040  train=99.97%  val=96.11%
+Yontem A bel hizasi epoch 47  loss=0.0032  train=100.00%  val=96.11%
+Yontem A bel hizasi epoch 48  loss=0.0048  train=99.95%  val=96.11%
+Yontem A bel hizasi epoch 49  loss=0.0035  train=99.92%  val=96.11%
+Yontem A bel hizasi epoch 50  loss=0.0039  train=99.95%  val=96.11%
+Yontem A bel hizasi TEST top1=93.61% top5=99.40% f1=0.9362 kayip_hata=6.77% diger=6.25% ms=4.30
+Yontem B ara hareket ornek train=3736 val=591 test=501
+Yontem B ara hareket epoch 01  loss=2.7040  train=19.14%  val=38.24%
+Yontem B ara hareket epoch 02  loss=1.6993  train=42.69%  val=60.41%
+Yontem B ara hareket epoch 03  loss=1.0654  train=64.29%  val=78.85%
+Yontem B ara hareket epoch 04  loss=0.7740  train=74.97%  val=84.77%
+Yontem B ara hareket epoch 05  loss=0.5726  train=79.68%  val=88.32%
+Yontem B ara hareket epoch 06  loss=0.4365  train=84.77%  val=89.00%
+Yontem B ara hareket epoch 07  loss=0.3474  train=88.62%  val=87.31%
+Yontem B ara hareket epoch 08  loss=0.2831  train=90.66%  val=91.54%
+Yontem B ara hareket epoch 09  loss=0.2319  train=92.59%  val=93.06%
+Yontem B ara hareket epoch 10  loss=0.2114  train=93.55%  val=93.06%
+Yontem B ara hareket epoch 11  loss=0.1650  train=94.49%  val=93.57%
+Yontem B ara hareket epoch 12  loss=0.1310  train=96.20%  val=94.92%
+Yontem B ara hareket epoch 13  loss=0.1201  train=96.17%  val=92.05%
+Yontem B ara hareket epoch 14  loss=0.1143  train=96.23%  val=94.75%
+Yontem B ara hareket epoch 15  loss=0.0955  train=96.92%  val=92.72%
+Yontem B ara hareket epoch 16  loss=0.0844  train=97.46%  val=91.54%
+Yontem B ara hareket epoch 17  loss=0.0606  train=98.26%  val=94.92%
+Yontem B ara hareket epoch 18  loss=0.0621  train=98.02%  val=95.26%
+Yontem B ara hareket epoch 19  loss=0.0473  train=98.72%  val=96.45%
+Yontem B ara hareket epoch 20  loss=0.0432  train=98.72%  val=95.26%
+Yontem B ara hareket epoch 21  loss=0.0440  train=98.69%  val=95.60%
+Yontem B ara hareket epoch 22  loss=0.0492  train=98.47%  val=93.57%
+Yontem B ara hareket epoch 23  loss=0.0596  train=97.99%  val=95.09%
+Yontem B ara hareket epoch 24  loss=0.0249  train=99.38%  val=95.09%
+Yontem B ara hareket epoch 25  loss=0.0251  train=99.33%  val=95.60%
+Yontem B ara hareket epoch 26  loss=0.0162  train=99.68%  val=95.94%
+Yontem B ara hareket epoch 27  loss=0.0213  train=99.30%  val=96.11%
+Yontem B ara hareket epoch 28  loss=0.0198  train=99.49%  val=95.94%
+Yontem B ara hareket epoch 29  loss=0.0127  train=99.68%  val=95.60%
+Yontem B ara hareket epoch 30  loss=0.0120  train=99.79%  val=95.94%
+Yontem B ara hareket epoch 31  loss=0.0135  train=99.63%  val=97.63%
+Yontem B ara hareket epoch 32  loss=0.0139  train=99.60%  val=96.45%
+Yontem B ara hareket epoch 33  loss=0.0094  train=99.76%  val=96.28%
+Yontem B ara hareket epoch 34  loss=0.0074  train=99.81%  val=96.79%
+Yontem B ara hareket epoch 35  loss=0.0066  train=99.87%  val=96.28%
+Yontem B ara hareket epoch 36  loss=0.0046  train=99.95%  val=95.77%
+Yontem B ara hareket epoch 37  loss=0.0050  train=99.89%  val=96.45%
+Yontem B ara hareket epoch 38  loss=0.0051  train=99.89%  val=96.45%
+Yontem B ara hareket epoch 39  loss=0.0044  train=99.95%  val=96.11%
+Yontem B ara hareket epoch 40  loss=0.0036  train=99.95%  val=96.28%
+Yontem B ara hareket epoch 41  loss=0.0037  train=100.00%  val=96.28%
+Yontem B ara hareket epoch 42  loss=0.0039  train=99.95%  val=96.11%
+Yontem B ara hareket epoch 43  loss=0.0030  train=100.00%  val=96.11%
+Yontem B ara hareket epoch 44  loss=0.0038  train=99.95%  val=96.28%
+Yontem B ara hareket epoch 45  loss=0.0027  train=100.00%  val=96.28%
+Yontem B ara hareket epoch 46  loss=0.0033  train=100.00%  val=96.11%
+Yontem B ara hareket epoch 47  loss=0.0029  train=100.00%  val=96.11%
+Yontem B ara hareket epoch 48  loss=0.0025  train=100.00%  val=96.11%
+Yontem B ara hareket epoch 49  loss=0.0030  train=100.00%  val=96.11%
+Yontem B ara hareket epoch 50  loss=0.0029  train=99.97%  val=96.11%
+Yontem B ara hareket TEST top1=93.21% top5=99.60% f1=0.9311 kayip_hata=6.77% diger=6.79% ms=3.11
+# Deney 03 — Eksik El Cozum Karari
+
+Model: SkeletonBiGRU_Attn. Akis: doldurma sonrasi Joint + Bone + Motion.
+Doldurma, T=64 olarak kaydedilmis eklem dizisinde ve bone/motion hesabindan once yapilir.
+Eksik kare: elin 21 dugumunun xyz degeri sifir. Guven kanali el dugumlerinde zaten sifirdir.
+Kayip elli video: karelerin %20 inden fazlasinda el sifir. Bu kumede 133 test videosu var.
+Seed=42, batch=32, 50 epoch. Diskteki npy ve onceki agirliklara yazilmaz.
+
+| Yontem | Top-1 (%) | Top-5 (%) | Makro F1 | Parametre | Boyut (MB) | CPU (ms) | Kayip el hata (%) | Diger hata (%) | Epoch | Val Top-1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Adim 2 J+B+M (0,0,0) | 91.42 | 99.40 | 0.9145 | 220190 | 0.847 | 2.94 | 12.78 | 7.07 | 23 | 96.11 |
+| Yontem A bel hizasi | 93.61 | 99.40 | 0.9362 | 220190 | 0.840 | 4.30 | 6.77 | 6.25 | 31 | 96.62 |
+| Yontem B ara hareket | 93.21 | 99.60 | 0.9311 | 220190 | 0.847 | 3.11 | 6.77 | 6.79 | 31 | 97.63 |
+
+Kaydedilen agirlik: Yontem B ara hareket (daha yuksek val Top-1).
+Kayip elli hata, Adim 2'ye gore: -6.01 puan.
+

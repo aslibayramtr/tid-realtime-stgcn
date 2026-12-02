@@ -1,0 +1,123 @@
+{
+  "names": {
+    "neden": "neden",
+    "yapmak": "yapmak",
+    "arkadas": "arkadas"
+  },
+  "directions": [
+    {
+      "true": "neden",
+      "pred": "yapmak",
+      "count": 3,
+      "mean_pred_prob": 0.8933184742927551,
+      "mean_logit_margin": 2.4485645294189453,
+      "true_in_top5": 3
+    },
+    {
+      "true": "yapmak",
+      "pred": "neden",
+      "count": 0,
+      "mean_pred_prob": null,
+      "mean_logit_margin": null,
+      "true_in_top5": 0
+    },
+    {
+      "true": "yapmak",
+      "pred": "arkadas",
+      "count": 3,
+      "mean_pred_prob": 0.9648672143618265,
+      "mean_logit_margin": 4.214521567026774,
+      "true_in_top5": 1
+    },
+    {
+      "true": "arkadas",
+      "pred": "yapmak",
+      "count": 0,
+      "mean_pred_prob": null,
+      "mean_logit_margin": null,
+      "true_in_top5": 0
+    }
+  ],
+  "error_pairs": [
+    {
+      "true": "neden",
+      "pred": "yapmak",
+      "count": 3
+    },
+    {
+      "true": "yapmak",
+      "pred": "arkadas",
+      "count": 3
+    },
+    {
+      "true": "kim",
+      "pred": "bakmak",
+      "count": 2
+    },
+    {
+      "true": "nasil",
+      "pred": "hayir",
+      "count": 2
+    },
+    {
+      "true": "yemek",
+      "pred": "ev",
+      "count": 2
+    },
+    {
+      "true": "biz",
+      "pred": "baba",
+      "count": 1
+    },
+    {
+      "true": "biz",
+      "pred": "hayir",
+      "count": 1
+    },
+    {
+      "true": "evet",
+      "pred": "kim",
+      "count": 1
+    },
+    {
+      "true": "gormek",
+      "pred": "kim",
+      "count": 1
+    },
+    {
+      "true": "hoscakal",
+      "pred": "gormek",
+      "count": 1
+    },
+    {
+      "true": "hoscakal",
+      "pred": "icmek",
+      "count": 1
+    },
+    {
+      "true": "iyi",
+      "pred": "nasil",
+      "count": 1
+    },
+    {
+      "true": "kim",
+      "pred": "evet",
+      "count": 1
+    },
+    {
+      "true": "kotu",
+      "pred": "iyi",
+      "count": 1
+    },
+    {
+      "true": "neden",
+      "pred": "ozur_dilemek",
+      "count": 1
+    },
+    {
+      "true": "sen",
+      "pred": "yarin",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+ornek=501  Top-1=95.41%  Top-5=99.20%  hata=23
+hata ciftleri:
+  neden -> yapmak: 3
+  yapmak -> arkadas: 3
+  kim -> bakmak: 2
+  nasil -> hayir: 2
+  yemek -> ev: 2
+  biz -> baba: 1
+  biz -> hayir: 1
+  evet -> kim: 1
+  gormek -> kim: 1
+  hoscakal -> gormek: 1
+  hoscakal -> icmek: 1
+  iyi -> nasil: 1
+  kim -> evet: 1
+  kotu -> iyi: 1
+  neden -> ozur_dilemek: 1
+  sen -> yarin: 1
+neden -> yapmak: n=3  guven=0.8933184742927551  marj=2.4485645294189453  top5=3
+yapmak -> neden: n=0  guven=None  marj=None  top5=0
+yapmak -> arkadas: n=3  guven=0.9648672143618265  marj=4.214521567026774  top5=1
+arkadas -> yapmak: n=0  guven=None  marj=None  top5=0
