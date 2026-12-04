@@ -1,0 +1,6 @@
+﻿model,kaynak,V,top1,top5,f1,ms,params,errors,neden_yapmak,yapmak_arkadas
+BiGRU Joint,adim 1 raporu,46,88.02,99.2,0.881,2.74,184862,60,,
+BiGRU J+B+M,adim 2 raporu,46,91.42,99.4,0.9145,2.94,220190,43,,
+BiGRU J+B+M + bel hizasi,adim 3 raporu,46,93.61,99.4,0.9362,4.3,220190,32,,
+BiGRU J+B+M + bel + yuz,"deney 04 agirligi, yeniden olcum",56,95.40918163672654,99.20159680638723,0.9536789449384326,2.743496000766754,232990,23,3,3
+BiGRU Joint + bel + yuz,deney 05 egitimi,56,87.02594810379242,99.60079840319361,0.869124653988106,2.949906000867486,189982,65,1,2

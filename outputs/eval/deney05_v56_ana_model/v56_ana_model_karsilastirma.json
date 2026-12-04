@@ -1,0 +1,67 @@
+[
+  {
+    "model": "BiGRU Joint",
+    "kaynak": "adim 1 raporu",
+    "V": 46,
+    "top1": 88.02,
+    "top5": 99.2,
+    "f1": 0.881,
+    "ms": 2.74,
+    "params": 184862,
+    "errors": 60,
+    "neden_yapmak": null,
+    "yapmak_arkadas": null
+  },
+  {
+    "model": "BiGRU J+B+M",
+    "kaynak": "adim 2 raporu",
+    "V": 46,
+    "top1": 91.42,
+    "top5": 99.4,
+    "f1": 0.9145,
+    "ms": 2.94,
+    "params": 220190,
+    "errors": 43,
+    "neden_yapmak": null,
+    "yapmak_arkadas": null
+  },
+  {
+    "model": "BiGRU J+B+M + bel hizasi",
+    "kaynak": "adim 3 raporu",
+    "V": 46,
+    "top1": 93.61,
+    "top5": 99.4,
+    "f1": 0.9362,
+    "ms": 4.3,
+    "params": 220190,
+    "errors": 32,
+    "neden_yapmak": null,
+    "yapmak_arkadas": null
+  },
+  {
+    "top1": 95.40918163672654,
+    "top5": 99.20159680638723,
+    "f1": 0.9536789449384326,
+    "errors": 23,
+    "model": "BiGRU J+B+M + bel + yuz",
+    "kaynak": "deney 04 agirligi, yeniden olcum",
+    "V": 56,
+    "ms": 2.743496000766754,
+    "params": 232990,
+    "neden_yapmak": 3,
+    "yapmak_arkadas": 3
+  },
+  {
+    "top1": 87.02594810379242,
+    "top5": 99.60079840319361,
+    "f1": 0.869124653988106,
+    "errors": 65,
+    "model": "BiGRU Joint + bel + yuz",
+    "kaynak": "deney 05 egitimi",
+    "V": 56,
+    "ms": 2.949906000867486,
+    "params": 189982,
+    "neden_yapmak": 1,
+    "yapmak_arkadas": 2
+  }
+]

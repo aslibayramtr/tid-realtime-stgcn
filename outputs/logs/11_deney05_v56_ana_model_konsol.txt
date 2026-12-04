@@ -1,0 +1,78 @@
+cihaz: cpu  seed: 42
+J+B+M V56 Top-1=95.41% Top-5=99.20% F1=0.9537 ms=2.74 hata=23
+Joint V56 epoch 01  loss=2.8359  train=15.58%  val=39.76%
+Joint V56 epoch 02  loss=1.7706  train=40.82%  val=49.58%
+Joint V56 epoch 03  loss=1.3858  train=52.49%  val=53.13%
+Joint V56 epoch 04  loss=1.1709  train=59.50%  val=59.05%
+Joint V56 epoch 05  loss=1.0147  train=62.98%  val=65.48%
+Joint V56 epoch 06  loss=0.8507  train=70.42%  val=73.60%
+Joint V56 epoch 07  loss=0.6835  train=75.13%  val=75.13%
+Joint V56 epoch 08  loss=0.6296  train=77.76%  val=76.99%
+Joint V56 epoch 09  loss=0.5469  train=81.50%  val=77.66%
+Joint V56 epoch 10  loss=0.4819  train=83.11%  val=76.65%
+Joint V56 epoch 11  loss=0.4585  train=83.08%  val=81.22%
+Joint V56 epoch 12  loss=0.3659  train=86.78%  val=81.73%
+Joint V56 epoch 13  loss=0.3433  train=88.17%  val=81.56%
+Joint V56 epoch 14  loss=0.2732  train=90.20%  val=80.88%
+Joint V56 epoch 15  loss=0.2802  train=89.83%  val=86.46%
+Joint V56 epoch 16  loss=0.2387  train=92.13%  val=85.28%
+Joint V56 epoch 17  loss=0.2523  train=91.03%  val=88.16%
+Joint V56 epoch 18  loss=0.2059  train=92.64%  val=84.94%
+Joint V56 epoch 19  loss=0.1984  train=92.72%  val=80.71%
+Joint V56 epoch 20  loss=0.1657  train=94.25%  val=85.62%
+Joint V56 epoch 21  loss=0.1683  train=94.35%  val=85.62%
+Joint V56 epoch 22  loss=0.1362  train=95.32%  val=86.63%
+Joint V56 epoch 23  loss=0.1450  train=94.89%  val=86.29%
+Joint V56 epoch 24  loss=0.1189  train=95.96%  val=83.76%
+Joint V56 epoch 25  loss=0.0998  train=96.52%  val=88.49%
+Joint V56 epoch 26  loss=0.0868  train=97.06%  val=87.65%
+Joint V56 epoch 27  loss=0.0916  train=96.76%  val=87.82%
+Joint V56 epoch 28  loss=0.0868  train=97.16%  val=85.28%
+Joint V56 epoch 29  loss=0.0913  train=97.19%  val=86.13%
+Joint V56 epoch 30  loss=0.0724  train=97.43%  val=87.99%
+Joint V56 epoch 31  loss=0.0695  train=97.64%  val=85.45%
+Joint V56 epoch 32  loss=0.0562  train=98.31%  val=88.16%
+Joint V56 epoch 33  loss=0.0645  train=97.70%  val=85.79%
+Joint V56 epoch 34  loss=0.0544  train=98.10%  val=88.16%
+Joint V56 epoch 35  loss=0.0452  train=98.77%  val=87.14%
+Joint V56 epoch 36  loss=0.0412  train=98.80%  val=87.99%
+Joint V56 epoch 37  loss=0.0330  train=99.20%  val=86.97%
+Joint V56 epoch 38  loss=0.0333  train=99.12%  val=87.31%
+Joint V56 epoch 39  loss=0.0335  train=99.09%  val=87.31%
+Joint V56 epoch 40  loss=0.0318  train=99.17%  val=86.97%
+Joint V56 epoch 41  loss=0.0312  train=99.20%  val=87.31%
+Joint V56 epoch 42  loss=0.0297  train=99.28%  val=87.65%
+Joint V56 epoch 43  loss=0.0307  train=99.22%  val=87.48%
+Joint V56 epoch 44  loss=0.0241  train=99.49%  val=86.80%
+Joint V56 epoch 45  loss=0.0264  train=99.22%  val=87.14%
+Joint V56 epoch 46  loss=0.0252  train=99.49%  val=87.14%
+Joint V56 epoch 47  loss=0.0231  train=99.49%  val=87.48%
+Joint V56 epoch 48  loss=0.0216  train=99.49%  val=87.31%
+Joint V56 epoch 49  loss=0.0229  train=99.57%  val=87.14%
+Joint V56 epoch 50  loss=0.0217  train=99.60%  val=87.14%
+Joint kaydedildi epoch=25 val=88.49%
+Joint V56 Top-1=87.03% Top-5=99.60% F1=0.8691 ms=2.95 hata=65
+# Deney 05 — V=56 Ana Model Dogrulamasi
+
+Hipotez: ayni BiGRU govdesinde 10 yuz dugumu (V=46 bel hizasi -> V=56) ile kemik/hareket kanallari (Joint -> J+B+M) ayri katkidir.
+Deney 04 agirligi ve cache_v56 yalniz okundu. Joint ablazyonu yeni bir agirliga yazildi.
+
+Yeniden olcum J+B+M: Top-1 95.41%, Top-5 99.20%, F1 0.9537, CPU 2.74 ms, hata 23.
+Yayimlanan referans: Top-1 95.41, Top-5 99.20, F1 0.9537, CPU 3.22 ms, hata 23.
+Siniflandirma metrikleri referansla uyumlu.
+
+Yuz dugumu katkisi (V=56 J+B+M eksi V=46 bel hizasi %93.61): +1.80 puan.
+Kanal katkisi (ayni V=56 ve bel hizasinda J+B+M eksi Joint): +8.38 puan.
+Hedef ciftler J+B+M: neden->yapmak 3, yapmak->arkadas 3.
+Hedef ciftler Joint: neden->yapmak 1, yapmak->arkadas 2.
+
+V=56, ana BiGRU J+B+M modelinde hem eklem-yalniz girise hem V=46 bel hizasi modeline gore daha yuksek Top-1 verdigi icin rapor omurgasinda tutulur.
+
+| Model | Kaynak | V | Top-1 | Top-5 | Makro F1 | CPU (ms) | Parametre | Hata |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| BiGRU Joint | adim 1 raporu | 46 | 88.02 | 99.20 | 0.8810 | 2.74 | 184862 | 60 |
+| BiGRU J+B+M | adim 2 raporu | 46 | 91.42 | 99.40 | 0.9145 | 2.94 | 220190 | 43 |
+| BiGRU J+B+M + bel hizasi | adim 3 raporu | 46 | 93.61 | 99.40 | 0.9362 | 4.30 | 220190 | 32 |
+| BiGRU J+B+M + bel + yuz | deney 04 agirligi, yeniden olcum | 56 | 95.41 | 99.20 | 0.9537 | 2.74 | 232990 | 23 |
+| BiGRU Joint + bel + yuz | deney 05 egitimi | 56 | 87.03 | 99.60 | 0.8691 | 2.95 | 189982 | 65 |
+
