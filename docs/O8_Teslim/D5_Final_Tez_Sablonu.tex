@@ -1,0 +1,497 @@
+﻿% CEN401-O8 Bolum 1-2. Kaynaklar yalnizca references.bib anahtarlaridir.
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[shorthands=off,turkish,english]{babel}
+\selectlanguage{turkish}
+\usepackage[hyphens]{url}
+\usepackage{geometry}
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.5cm}
+\usepackage{tgtermes}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt}
+\usepackage{indentfirst}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period, skip=6pt}
+\usepackage[table]{xcolor}
+\definecolor{thesisblue}{RGB}{26,58,92}
+\definecolor{secgray}{RGB}{70,70,70}
+\definecolor{rowgray}{RGB}{245,247,250}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Bitirme Tezi}}
+\fancyhead[R]{\small\textit{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\textit{Bilgisayar Mühendisliği Bölümü}}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\usepackage{titlesec}
+\titleformat{\chapter}[block]
+  {\normalfont\Large\bfseries\color{thesisblue}}
+  {\thechapter.}{0.7em}{}
+  [\vspace{4pt}{\color{thesisblue}\hrule height 1.5pt}\vspace{6pt}]
+\titlespacing*{\chapter}{0pt}{30pt}{20pt}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{secgray}}
+  {\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\usepackage[colorlinks=true, linkcolor=thesisblue,
+            citecolor=thesisblue, urlcolor=thesisblue,
+            unicode=true, pdfencoding=auto,
+            pdfstartview=FitH]{hyperref}
+\pdfstringdefDisableCommands{\def\ş{s}\def\Ş{S}\def\ğ{g}\def\Ğ{G}\def\ı{i}\def\İ{I}\def\ü{u}\def\Ü{U}\def\ö{o}\def\Ö{O}\def\ç{c}\def\Ç{C}}
+\usepackage[style=ieee, backend=biber, sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage{enumitem}
+\setlist{itemsep=3pt, topsep=4pt, partopsep=0pt}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{dikkatbox}{
+  enhanced, breakable,
+  colback=yellow!8, colframe=orange!70!black,
+  leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt,
+  arc=0pt, boxsep=3pt, left=8pt, right=8pt,
+  fontupper=\small\color{black!80}
+}
+
+\newcommand{\tezbaslik}{Bilgisayar Kamerası Üzerinden Gerçek Zamanlı Türk İşaret Dili (TİD) Tahmini ve Seslendirmesi Yapan Yapay Zekâ Tabanlı Masaüstü Sistemi}
+\newcommand{\tezbasliking}{Artificial Intelligence-Based Desktop System for Real-Time Turkish Sign Language (TSL) Prediction and Speech Synthesis via Computer Camera}
+\newcommand{\danismanadi}{Dr.~Öğr.~Üyesi Kevser Nur Çoğalmış}
+\newcommand{\universite}{Recep Tayyip Erdoğan Üniversitesi}
+\newcommand{\akademikyil}{2026--2027}
+\newcommand{\teztur}{Geliştirme ve Araştırma}
+\newcommand{\takimkodu}{KNCO-1027}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+  \vspace*{0.6cm}
+  {\large\bfseries \universite}\\[0.25cm]
+  {\normalsize Mühendislik Fakültesi}\\[0.1cm]
+  {\normalsize Bilgisayar Mühendisliği Bölümü}
+  \vspace{0.8cm}\\
+  {\color{thesisblue}\rule{\textwidth}{1.5pt}}
+  \vspace{0.6cm}\\
+  {\Large\bfseries \tezbaslik}\\[0.35cm]
+  {\normalsize\itshape \tezbasliking}\\[0.6cm]
+  {\color{thesisblue}\rule{\textwidth}{0.6pt}}
+  \vspace{0.9cm}\\
+  {\normalsize \textbf{Bitirme Tezi I (CEN~401) -- Ö8: Tez Yazımı I (Bölüm 1--2)}}\\[0.5cm]
+  \begin{tabular}{@{}r @{\hspace{0.5em}:\hspace{0.8em}} l@{}}
+    \textbf{Takım Kodu}    & \takimkodu \\[6pt]
+    \textbf{Hazırlayanlar} & Sena Kamiloğlu (221401027) \\
+                           & Aslı Bayram (221401064) \\[6pt]
+    \textbf{Danışman}      & \danismanadi \\[6pt]
+    \textbf{Tez Türü}      & \teztur \\[6pt]
+    \textbf{Teslim Tarihi} & 4 Aralık 2026 \\[6pt]
+    \textbf{Akademik Yıl}  & \akademikyil \\
+  \end{tabular}
+  \vfill
+  {\color{thesisblue}\rule{\textwidth}{1.5pt}}
+\end{center}
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries\color{thesisblue} ONAY SAYFASI}\\[1cm]
+  \textit{Bu metin, Bitirme Tezi I (CEN~401) kapsamında Bölüm~1 ve Bölüm~2 teslimi olarak danışmana sunulmuştur. Jüri değerlendirmesi final tezinde yapılacaktır.}\\[2cm]
+  \begin{tabular}{p{7cm}p{5cm}}
+    \hline\\[-4pt]
+    \textbf{Danışman} & \textbf{Tarih / İmza}\\
+    \danismanadi & \\[1.8cm]
+    \hline\\[-4pt]
+    \textbf{Jüri Üyesi 1} & \textbf{Tarih / İmza}\\
+    & \\[1.8cm]
+    \hline\\[-4pt]
+    \textbf{Jüri Üyesi 2} & \textbf{Tarih / İmza}\\
+    & \\[1.8cm]
+    \hline
+  \end{tabular}
+\end{center}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries\color{thesisblue} ETİK BEYAN VE ÖZGÜNLÜK TAAHHÜDÜ}
+\end{center}
+\vspace{0.6cm}
+Bu bitirme tezi metninin bilimsel etik kurallarına uygun olarak hazırlandığını; yararlanılan çalışmaların kaynak gösterildiğini; yapay zekâ araçlarından yararlanılan bölümlerin Ek~A'da açıklandığını ve bu araçların ürettiği metnin denetlenmeden bırakılmadığını; metnin bu üniversiteye veya başka bir üniversiteye başka bir amaçla sunulmadığını beyan ederiz. Atıflar yalnızca proje kaynakça dosyasındaki kayıtlara dayanır. Deney sayıları takımın ön çalışma kayıtlarından alınmıştır ve 30 sınıflık prototip alt kümesiyle sınırlıdır.
+
+\begin{dikkatbox}
+Benzerlik raporu final tez tesliminin parçasıdır. Kabul edilebilir üst sınır yüzde~20, tek kaynaktan en fazla yüzde~3'tür. Bu Ö8 dosyası Bölüm~1 ve Bölüm~2 ile ön sayfaları kapsar.
+\end{dikkatbox}
+
+\vspace{0.8cm}
+\begin{tabular}{p{7cm}p{7cm}}
+Sena Kamiloğlu & Aslı Bayram \\
+221401027 & 221401064 \\
+4 Aralık 2026 & 4 Aralık 2026 \\[1cm]
+\underline{\hspace{5.5cm}} & \underline{\hspace{5.5cm}} \\
+İmza & İmza
+\end{tabular}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries\color{thesisblue} ÖZET}\\[0.3cm]
+  {\large \tezbaslik}\\[0.4cm]
+  Sena Kamiloğlu (221401027), Aslı Bayram (221401064)\\
+  Takım \takimkodu\\
+  Bilgisayar Mühendisliği Bölümü, \akademikyil\\[0.3cm]
+  \textit{Danışman: \danismanadi}
+\end{center}
+\vspace{0.4cm}
+\noindent
+İşitme ve konuşma engeli olan kişilerin gündelik iletişimde karşılaştığı temel güçlük, Türk İşaret Dili bilgisinin sınırlı olması ve insan tercümana bağımlılıktır. Bu tez, standart bir bilgisayar kamerasından alınan görüntüyü çevrimdışı işleyerek izole Türk İşaret Dili kelimelerini tahmin eden, kural tabanlı bir düzenlemeden geçiren ve yerel olarak seslendiren bir masaüstü sistem geliştirmeyi amaçlar. Ham görüntü saklanmaz. MediaPipe Holistic ile çıkarılan koordinatlar omuz merkezine ve omuz genişliğine göre normalize edilir. Üretim adayı topoloji, iki el ve dört üst gövde düğümünden oluşan 46 düğümdür. Öneri formundaki 133 düğümlü geniş kolun indeks listesi sabitlenmediği için ölçülen kollar 46 düğüm ve seçilmiş on yüz düğümüyle 56 düğümdür. Veri, AUTSL'nin resmi işaretçiden bağımsız ayrımından seçilen 30 kelimedir. Ön çalışma, yüzde~85 eşiğinin altında kalan hafif çizge modelinden başlar. Aynı eklem girişinde çift yönlü kapılı tekrarlayan birim ve dikkat mekanizmasına geçilmesi doğruluğu yükseltmiş, kemik ile hareket akışının eklenmesi ve algılanamayan elin bel hizasına alınması bu artışı sürdürmüştür. On yüz düğümü ancak bu üç akışla birlikte yüzde~95,41 Top-1 doğruluk vermiştir. Yüz düğümleri yalnız eklem kanalına eklendiğinde skor artmamıştır. Yüzde~85 eşiği, iskelet tabanlı el çizgesi literatüründeki başarı bandına dayanan bir alt sınırdır ve henüz 226 sınıfın tamamında gösterilmemiştir. Canlı akış hedefi en az 25 kare bölü saniyedir.
+
+\vspace{0.5cm}
+\noindent\textbf{Anahtar Kelimeler:} Türk İşaret Dili, AUTSL, iskelet, uzamsal-zamansal çizge ağı, kapılı tekrarlayan birim, dikkat mekanizması, gerçek zamanlı seslendirme
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries\color{thesisblue} ABSTRACT}\\[0.3cm]
+  {\large \tezbasliking}\\[0.4cm]
+  Sena Kamiloğlu (221401027), Aslı Bayram (221401064)\\
+  Team \takimkodu\\
+  Department of Computer Engineering, \akademikyil\\[0.3cm]
+  \textit{Advisor: \danismanadi}
+\end{center}
+\vspace{0.4cm}
+\selectlanguage{english}
+\noindent
+The limited public knowledge of Turkish Sign Language makes everyday communication dependent on human interpreters. This thesis develops an offline desktop system that predicts isolated Turkish Sign Language words from a standard webcam, applies a rule-based gloss arrangement, and speaks the result locally. Raw frames are not stored. Coordinates from MediaPipe Holistic are normalized by shoulder center and shoulder width. The candidate production graph has 46 nodes: both hands and four upper-body joints. A 133-node variant named in the proposal has no fixed index list, so the measured arms are 46 nodes and a 56-node graph that adds ten selected face nodes. The data are 30 words from the official signer-independent split of AUTSL. The pre-study starts from a light graph model that stayed below the 85 percent threshold. Switching the same joint input to a bidirectional gated recurrent unit with an attention mechanism raised accuracy, and bone-motion streams plus a waist-level completion of missing hands carried that gain further. The ten face nodes reached 95.41 percent top-1 accuracy only together with the three streams. Face nodes alone did not improve the joint-only model. The 85 percent threshold is a literature-based floor for skeleton hand graphs and has not yet been shown on all 226 classes. The live-stream target is at least 25 frames per second.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Turkish Sign Language, AUTSL, skeleton, spatio-temporal graph network, gated recurrent unit, attention mechanism, real-time speech
+\selectlanguage{turkish}
+
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+\chapter*{Kısaltmalar}
+\addcontentsline{toc}{chapter}{Kısaltmalar}
+\begin{tabular}{@{}l p{11cm}@{}}
+AUTSL & Çok kipli Türk İşaret Dili veri seti \\
+CPU & Merkezi işlem birimi \\
+FPS & Saniyedeki kare sayısı \\
+GCN & Çizge evrişimli ağ \\
+GRU & Kapılı tekrarlayan birim \\
+LLM & Büyük dil modeli \\
+LSTM & Uzun kısa süreli bellek \\
+RGB & Kırmızı, yeşil ve mavi renk kanalları \\
+ST-GCN & Uzamsal-zamansal çizge evrişimli ağ \\
+TİD & Türk İşaret Dili \\
+TTS & Metinden sese dönüştürme \\
+\end{tabular}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Giriş}
+\label{chap:giris}
+
+\section{Araştırma Problemi ve Motivasyon}
+\label{sec:problem}
+
+Türk İşaret Dili (TİD), el şekli ve hareketin yanı sıra baş, yüz ve üst gövde yönelimini birlikte kullanan görsel-uzamsal bir dildir \cite{ozdemir_cross_2025,ozturk_e-tsl_2024}. İşaret dili bilmeyen bir kişinin bu iletişime katılması çoğu zaman insan tercümana bağlıdır. Tercüman ise kişi, yer ve zaman bakımından erişimi sınırlar. Bu erişim sorunu, özel bir derinlik kamerası veya giyilebilir sensör şart koşan sistemlerle de kapanmaz. Bu çözümler maliyet ve taşınabilirlik nedeniyle yaygınlaşmamıştır \cite{s_sign_2026,tas_gesture_2025}. Ham görüntüyü buluta gönderen tasarımlar ise gecikmeyi kişisel verilerin korunması riskiyle bir araya getirir \cite{altintas_soziasign_2026}. Dolayısıyla problem, yalnızca bir sınıflandırıcı seçmek değil, sıradan bir bilgisayar kamerasıyla çevrimdışı çalışabilen bir tanıma hattı kurmaktır.
+
+Tanıma yazınının sık başvurduğu veri seti, 43 işaretçinin 226 izole işaretini içeren 38.336 videoluk AUTSL'dir \cite{sincan_autsl_2020}. Sincan ve Keleş, RGB tabanlı bir ResNet ve çift yönlü uzun kısa süreli bellek modelinin rastgele bölmede yüzde~95,95 Top-1 doğruluk verdiğini, işaretçiden bağımsız protokolde ise yüzde~62,02'ye düştüğünü raporlar. Yayımlanan resmi eğitim, doğrulama ve test bölümleri işaretçileri zaten ayırır. Takımın veri sayımında 36.302 videonun 28.142 eğitim, 4.418 doğrulama ve 3.742 test örneğine dağıldığı ve üç bölümün işaretçi kümelerinin kesişmediği görülmüştür. Dolayısıyla yüzde~95,95, resmi bölümün skoru değildir. Problem, rastgele bölüm ile işaretçiden bağımsız değerlendirme arasındaki genelleme açığıdır. Bu tez bu açığı kapatmak için resmi işaretçiden bağımsız bölümü kullanır.
+
+Aynı problem, doğruluk seçildikten sonra gecikme ve temsil boyutuyla sürer. Canlı masaüstü kullanımı, ağır çok akışlı modellerin parametre yüküyle çelişir \cite{goncalves_continuous_2025,g_s_llm-powered_2026}. MediaPipe Holistic kare başına 543 nokta üretir: 33 duruş, 468 yüz ve 42 el noktası \cite{gandhi_dynamic_2022,refaei_deep_2025}. Noktaların tamamını düz bir vektör olarak işlemek yüz gürültüsünü modele taşır. Yalnızca eli kullanan modeller ise TİD'de anlamı değiştiren el--baş ve el--gövde ilişkisini kaçırabilir \cite{ozdemir_hand_2024}. Sürekli ve serbest cümle çevirisi de Türkçenin eklemeli yapısı nedeniyle düşük BLEU değerlerinde kalır \cite{ozturk_e-tsl_2024}. Bu tez bu nedenle serbest çeviri iddiası kurmaz. Amaçlar, bu dört güçlüğün ölçülebilir karşılığı olarak bir sonraki bölümde yazılmıştır.
+
+\section{Çalışmanın Amaçları}
+\label{sec:amac}
+
+Genel amaç, bilgisayar kamerasından alınan canlı akışı çevrimdışı olarak TİD kelime tahminine, sınırlı bir kural katmanına ve yerel seslendirmeye bağlayan bir masaüstü yazılım üretmektir.
+
+Ölçülebilir alt hedefler şunlardır:
+\begin{enumerate}
+  \item Resmi işaretçiden bağımsız AUTSL bölümünde, seçilen kelime kümesi için en az yüzde~85 Top-1 doğruluk. Bu eşik, el çizgesi kullanan iskelet modellerinin AUTSL'de bildirdiği yüzde~87,95 bandına dayanır \cite{ozdemir_hand_2024}. Eşik, 226 sınıfın tamamı için henüz gösterilmiş bir sonuç değildir.
+  \item Canlı kamera hattında en az 25 FPS akış. Model penceresinin merkezi işlem biriminde (CPU) 30~ms altında kalması ayrı bir ölçüttür. Sunumda geçen ``en az 30 FPS'' ifadesi yazılı ölçütün yerine konmamıştır.
+  \item İşaretin bitişinden ses çıkışına kadar 500~ms altında uçtan uca gecikme ve sıfır internet bağımlılığı \cite{ananthajothi_sign_2025}.
+  \item 15~MB altında, harici grafik işlemcisi gerektirmeyen bir model.
+\end{enumerate}
+
+\section{Kapsam ve Kısıtlar}
+\label{sec:kapsam}
+
+Sistem beş katman olarak tasarlanmıştır. OpenCV görüntüyü yakalar. MediaPipe Holistic koordinat üretir. PyTorch üzerindeki tanıma modeli kelime kökünü verir. Kural katmanı kökleri sınırlı bir Türkçe düzene yerleştirir. pyttsx3 metni işletim sisteminin yerel sesiyle okur. Kapsam dışı bırakılanlar mobil uygulama, model nicemleme, Kinect veya giyilebilir sensör, ağır doğal dil kütüphaneleri ve bulut yayınıdır.
+
+Veri kısıtı, ön çalışmanın 226 sınıfın tamamını değil 30 çekirdek kelimeyi kullanmasıdır. Kelimeler nezaket, kişi, soru, eylem, yer, durum, zaman ve nesne gruplarından seçilmiştir. Her sınıfta yaklaşık 151 ile 164 video vardır. Diskte eğitim 3.736, doğrulama 591 ve test 501 videodur. Bir eğitim videosu açılamadığı için sayım, CSV'deki 3.737 satırdan bir eksiktir. Bölümler yeniden karıştırılmamıştır.
+
+Topoloji kısıtı açık yazılmalıdır. Holistic 543 nokta üretir. Öneri formu geniş kolu 133 düğüm diye adlandırmış, fakat bu 133 düğümün hangi indekslerden oluştuğunu tabloyla sabitlememiştir. Bu nedenle 133 sayısı, indeks listesi yazılmadan bir deney kolu gibi raporlanmaz. Kodlanan üretim adayı 46 düğümdür: sol el 21, sağ el 21, iki omuz ve iki dirsek. Yalnız ellerden oluşan 42 düğümlü kol karşılaştırma amacıyla durur. Ön çalışmanın son adımı, yüz ağının 468 noktasını değil kaş, göz, burun, ağız ve çene için seçilmiş 10 düğümü ekleyerek 56 düğüme çıkar. Üç kol birden, ancak indeksleri yazılı olanlar için ölçülmüştür: 46, bu 46 üzerine kemik ve hareket kanalları, ardından 56.
+
+Donanım kısıtı CPU'dur. Zaman kısıtı, güz döneminde veri hattı ve prototip eğitiminin, H11--H12 haftalarında ise Bölüm~1--3 yazımının planlanmış olmasıdır. Bu teslim o planın Bölüm~1 ve Bölüm~2 parçasıdır. Canlı arayüz, kural motorunun tam kural listesi ve 226 sınıfa ölçekleme bahar dönemine bırakılmıştır. Kural katmanının bugünkü sınırı 30 kelime kökü ve bu köklerle kurulabilen kısa ifadelerdir. Serbest cümle üretimi hedeflenmez. Bu sınırlar içinde ön çalışmanın neyi ölçtüğü, bir sonraki bölümde dört adımlı bir iyileştirme olarak anlatılır.
+
+\section{Çalışmanın Katkıları}
+\label{sec:katki}
+
+Ön çalışma, resmi işaretçiden bağımsız 30 kelime alt kümesinde dört adımda ilerlemiştir. Kanallar dört koordinat ve güven değeridir. Zaman penceresi 64 karedir. Skorlar 501 test videosuna aittir ve Tablo~\ref{tab:oncalisma}'de toplanmıştır.
+
+İlk adım, başlangıç modelinin eşiği neden geçemediğini ve mimarinin neden değiştiğini gösterir. 46 düğümlü hafif uzamsal-zamansal çizge evrişimli ağ (ST-GCN), yalnız eklem girişinde yüzde~68,46 Top-1 doğrulukta kalmış ve yüzde~85 eşiğinin altında kalmıştır. İşaret dilindeki zamansal hareket örüntülerini daha güçlü modellemek için aynı giriş, çift yönlü kapılı tekrarlayan birim (GRU) ve dikkat mekanizmasına verilmiştir. Doğruluk yüzde~88,02'ye çıkmış, makro F1 0,6773'ten 0,8810'a yükselmiş ve çıkarım süresi yaklaşık 2,74~ms olmuştur.
+
+İkinci adım, eklemin tek başına hareketin yönünü ve hızını taşımadığını kabul eder. Koordinatlara kemik ve hareket akışları eklenince model, ardışık kareler arasındaki değişimi ayrıca görür. Aynı BiGRU ve dikkat mimarisinde Top-1 doğruluk yüzde~91,42'ye, makro F1 ise 0,9145'e çıkmıştır.
+
+Üçüncü adım, algılanamayan ellerin nasıl doldurulduğuna bakar. El kareleri $(0,0)$ \mbox{sıfır} noktasına bırakıldığında, elinin beşte birinden fazlası boş olan videolarda hata yüzde~12,78 olmuştur. Bu nokta, görüntüde anatomik bir konum değildir. Eller dinlenme konumu olan bel hizasına çekilince aynı hata yüzde~6,77'ye düşmüş ve genel doğruluk yüzde~93,61'e ulaşmıştır. Ara kestirim bu kazancı tekrarlamamış ve yüzde~93,21'de kalmıştır. Bu nedenle sonraki adım bel hizası tamamlamasını kullanır.
+
+Dördüncü adım, el dışı işaretlerin katkısını ölçer. Kaş, göz, burun, ağız ve çene bölgelerinden seçilen 10 yüz düğümü, toplamı 56 düğüme çıkarır. Bu düğümler üç akışlı yapıya eklendiğinde Top-1 doğruluk yüzde~95,41, Top-5 doğruluk yüzde~99,20 ve makro F1 0,9537 olmuştur. Yeniden ölçülen CPU süresi 2,74~ms'dir. İlk kayıt 3,22~ms'dir ve milisaniye ölçümü çalıştırmalar arasında değişebilir. Aynı 10 düğüm tek akışlı modele eklendiğinde doğruluk yüzde~87,03'te kalmış ve 46 düğümlü eklem modelini geçmemiştir. Yüz düğümleri ancak kemik ve hareket dinamikleriyle birleştiğinde en yüksek başarımı vermiştir.
+
+\begin{table}[H]
+\centering
+\caption{Ön çalışmanın dört aşamasında ölçülen modeller. Skorlar 501 test videosuna aittir.}
+\label{tab:oncalisma}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X r r r@{}}
+\toprule
+\textbf{Model / aşama} & \textbf{Düğüm ve akış yapısı} & \textbf{Top-1 (\%)} & \textbf{Makro F1} & \textbf{CPU (ms)} \\
+\midrule
+ST-GCN, başlangıç & 46 düğüm, yalnız eklem & 68,46 & 0,6773 & 4,15 \\
+\addlinespace
+BiGRU ve dikkat & 46 düğüm, yalnız eklem & 88,02 & 0,8810 & 2,74 \\
+\addlinespace
+Üç akış & 46 düğüm, eklem, kemik ve hareket & 91,42 & 0,9145 & 2,94 \\
+\addlinespace
+Bel hizası tamamlama & Aynı üç akış, eksik el bel hizasında & 93,61 & 0,9362 & 4,30 \\
+\addlinespace
+On yüz düğümü & 56 düğüm, üç akış ve bel hizası & 95,41 & 0,9537 & 2,74 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bu sayılar 30 sınıf içindir. 226 sınıfa, canlı pencereye ve seslendirmeye genellenmiş bir ürün iddiası değildir. Katkının yazın karşılığı Bölüm~\ref{sec:konum} içinde kurulur. Hedef karışan sınıf çiftlerinden ``neden''--``yapmak'' ve ``yapmak''--``arkadaş'' üçer videoda birbirine karışmaktadır.
+
+\section{Tez Organizasyonu}
+\label{sec:organizasyon}
+
+Bölüm~\ref{chap:literatur} tarama yöntemini, tematik yazını, karşılaştırma tablosunu ve bu tezin konumunu verir. Bölüm~\ref{chap:yontem} yöntemi, Bölüm~\ref{chap:uygulama} uygulamayı, Bölüm~\ref{chap:bulgular} bulguları, Bölüm~\ref{chap:tartisma} tartışmayı ve Bölüm~\ref{chap:sonuc} sonucu bahar teslimine bırakır. Ek~A yapay zekâ kullanımını açıklar.
+
+\chapter{İlgili Çalışmalar ve Literatür Taraması}
+\label{chap:literatur}
+
+\section{Literatür Tarama Yöntemi}
+\label{sec:tarama}
+
+Tarama, işaret dili tanıma, sürekli çeviri ve metinden sese dönüştürme (TTS) yazınını kapsar. Seçim üç aşamada kurulmuştur. Birinci aşama, D4 dönemindeki sistematik taramadır. Bu tarama IEEE Xplore üzerinde, 2022--2026 yılları süzülerek yapılmıştır. AUTSL'yi tanımlayan 2020 makalesi bu yıl süzgecine tek istisnadır \cite{sincan_autsl_2020}. Dört sorgu Tablo~\ref{tab:sorgular}'de verilmiştir. Ham vuruşlar 23, 454, 727 ve 55 olmak üzere 1.259 kayıttır. Mükerrer ayıklama, başlık ve özet taraması ile deneysel metrik tamlığı sonunda 92 IEEE kaynağı tutulmuştur. Sorgu başına seçilen sayılar 34, 28, 21 ve 9'dur ve toplamları 92'dir. Birinci sorgunun ham vuruşu 23 olduğu hâlde 34 kayıt yazılmasının nedeni, D4 tablosunun atıf zinciriyle gelen kayıtları da bu satıra saymasıdır. Seçilen sayılar ham vuruşların alt kümesi diye okunmamalıdır. Bu aşamada toplanabilir olan, ham vuruş toplamı 1.259 ve dahil edilen IEEE kümesi 92'dir.
+
+\begin{table}[H]
+\centering
+\caption{IEEE Xplore üzerindeki dört sorgu. Seçilen sayılar 92 kaydın dağılımıdır.}
+\label{tab:sorgular}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} X r r@{}}
+\toprule
+\textbf{Odak} & \textbf{Sorgu} & \textbf{Ham} & \textbf{Seçilen} \\
+\midrule
+İskelet ve GCN & Tanıma veya çeviri, MediaPipe veya iskelet veya poz, ST-GCN veya GCN & 23 & 34 \\
+\addlinespace
+Diğer ağlar & Tanıma, iskelet veya MediaPipe veya poz, Transformer veya LSTM veya CNN & 454 & 28 \\
+\addlinespace
+Canlı akış ve TTS & İşaret dili, gerçek zamanlı veya sürekli, TTS veya çeviri veya ses & 727 & 21 \\
+\addlinespace
+TİD ve AUTSL & İşaret dili ve AUTSL veya Turkish Sign Language veya TSL & 55 & 9 \\
+\addlinespace
+\midrule
+Toplam & Dört sorgu, 2022--2026 & 1.259 & 92 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+İkinci aşama, D4 sonrasında yapılan hedefli veri tabanı genişletmesidir. Danışman geri bildirimi, eski akış şemasının 1.289 kayıt ve 105 kaynak dediğini, kutu toplamlarının ise 1.259, 183 ve 135'in toplamı olan 1.577'ye uyduğunu göstermiştir. Bu teslim o tanımlama toplamlarını kullanmaz. Onların yerine, tam metni okunan tamamlayıcı kayıtlar sayılır. ACM Digital Library üzerinden 8 çalışma, Scopus üzerinden ise 5 çalışma dahil edilmiştir. Scopus grubu Elsevier, Springer, MDPI ve Wiley yayınlarıdır. Böylece ikinci aşama 13 hakemli çalışma ekler. Üçüncü aşama bu iki kümeyi birleştirir. Güncel \texttt{references.bib} dosyasında 92 IEEE, 8 ACM DL ve 5 Scopus kaydı olmak üzere 105 hakemli kayıt vardır. Şekil~\ref{fig:prisma} bu üç aşamayı aynı sayılarla gösterir.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{PRISMA_Akis_Semasi_Sekil2_1.png}
+\caption{Literatür seçim akışı. IEEE Xplore taraması 1.259 ham kayıttan 92 kaynağa iner. ACM Digital Library 8, Scopus 5 çalışma ekler. Toplam 105 hakemli kayıttır.}
+\label{fig:prisma}
+\end{figure}
+
+Dahil etme kuralı, kamera veya iskelet girişi kullanan, deneysel skor bildiren ve 2022--2026 arasında yayımlanan hakemli çalışmaları tutmaktır. AUTSL tanım makalesi yıl istisnasıdır. Hariç tutulanlar, yalnızca klasik görüntü işleme kullanan ve deneysel skor taşımayan kayıtlardır. Giyilebilir sensör çalışmaları, maliyet kıyası için sınırlı tutulmuştur \cite{liu_fishscalederived_2026,s_sign_2026}. D4 metnindeki ``[11]--[12]'' aralığı 92 kaynağı göstermez. Bu bölüm hiçbir kaynak aralığını iki uç anahtarla bütün külliyatın yerine koymaz. Her sayı, ilgili çalışmanın kendi kaydına bağlanır.
+
+\section{Alandaki Mevcut Yaklaşımlar}
+\label{sec:yaklasim}
+
+\subsection{İskelet ve Çizge Tabanlı Yaklaşımlar}
+\label{sec:iskelet}
+
+İskeleti düz vektöre çevirmek, eklemler arasındaki kemik komşuluğunu siler \cite{ozdemir_hand_2024,cui_spatialtemporal_2022}. Uzamsal-zamansal çizge evrişimli ağ (ST-GCN), düğümleri eklem, uzamsal kenarları kemik ve zamansal kenarları ardışık karelerdeki aynı eklem olarak kurar \cite{parelli_spatio-temporal_2022,tran_anh_efficient_2025}. Tran Anh ve arkadaşları, poz kestiricisi ile düğüm seçiminin WLASL2000 üzerinde iskelet başarımını belirlediğini ve seçilmiş noktalarla yüzde~56,46'ya ulaşıldığını gösterir.
+
+Sabit komşuluk üç yönde gevşetilmiştir. El ve gövde ayrı alt çizgelerde modellenebilir \cite{cui_spatialtemporal_2022,jiao_cosign_2023}. Komşu parmak uçlarını bağlayan el topolojisi, AUTSL ve BosphorusSign22k üzerinde ST-GCN ile LSTM birleşiminde yüzde~87,95 doğruluk vermiştir \cite{ozdemir_hand_2024}. El ile üst gövdeyi çapraz dikkatle hizalamak bu skora yaklaşık 1--3 puan ekler \cite{ozdemir_cross_2025}. Eklem, kemik ve hareket akışlarının füzyonu AUTSL'de daha yüksek bant üretir: dalgacık ve heterojen dikkatli WT-GCN yüzde~96,34 \cite{zhai_isolated_2025}, yerel el ve küresel gövdeyi birleştiren LGF-SLR yüzde~95,93 \cite{gao_lgf-slr_2025}, güven maskeli CTR-GCN ise 2,21 milyon parametre ve 1,94~ms ile yüzde~96,66 \cite{qian_hand-aware_2025}. Bu son sayılar, resmi işaretçiden bağımsız protokolün yüzde~62,02 RGB taban çizgisiyle aynı deney düzeneği diye okunmamalıdır. Protokol satırı Tablo~\ref{tab:karsilastirma} içinde ayrı tutulur.
+
+Hafif çizge ağları masaüstü hedefi için daha yakındır. SIGNGRAPH parametreyi belirgin biçimde düşürür \cite{naz_signgraph_2023}. Marais ve arkadaşları MediaPipe Holistic ile ST-GCN'yi işaretçiden bağımsız LSA64'te yüzde~91,25, daha kalabalık AUTSL'de yüzde~88,95 doğruluğa taşır \cite{marais_optimising_2025}. Bu sonuç, aynı iskelet ailesinin resmi işaretçiden bağımsız protokolde de yüzde~85 bandının üzerine çıkabildiğini gösterir. Miao ve arkadaşları bir adım ileri giderek füzyonun her zaman iskeleti geçmediğini sınar. Denekler arası SLR500 düzeninde iskelet tabanlı ST-GCN, öğrenilmiş güven ağırlıklı zamansal havuzlama ile yüzde~86,37 Top-1 ve yüzde~96,86 Top-5 verir. RGB ve derinlik füzyonu bu iskelet referansını tutarlı biçimde geçmez \cite{miao_modality_2026}. Zhang ve arkadaşlarının SST-Net modeli ise RGB üzerinde kapılı uzamsal-kanal dikkati kullanır. CSL-100, INCLUDE ve AUTSL'de güçlü taban çizgilerine göre 2--4 puan kazanç bildirir. AUTSL doğruluğu yüzde~87,09'dur. Tam model CSL-100'de yüzde~91,82 Top-1 ve yüzde~99,52 Top-5 verir, fakat maliyet 35 milyon parametre ve 115 GFLOP'tur \cite{zhang_sst-net_2026}. Bu maliyet, tezin CPU penceresiyle aynı ölçekte değildir.
+
+\subsection{RGB ve Çok Kipli Yaklaşımlar}
+\label{sec:rgb}
+
+Görünüm tabanlı modeller arka plan ve giysiden etkilenir. AUTSL'deki rastgele bölüm skoru ile işaretçiden bağımsız skor arasındaki açıklık bunun göstergesidir \cite{sincan_autsl_2020}. Üç dallı GSR-Fusion, RGB için video dönüştürücü, iskelet için dönüştürücü ve eklem çizgesi için bir GCN kullanır. WLASL100'de yüzde~83,45'e çıkar, fakat maliyet canlı masaüstüne ağırdır \cite{vijitkunsawat_gsr-fusion_2025}. Tang ve arkadaşları RGB ile iskeleti iki S3D akışında birleştirir. LSA64'te yüzde~99,38, AUTSL'de yüzde~93,75 bildirirler. Model 16 milyon parametrenin üzerindedir \cite{tang_two-stream_2024}. Renjith ve Varghese bu tamamlayıcılığı ViPoMo-SLR ile daha açık kurar. RGB kareler, optik akış ve iskelet ayrı seçilir, anahtar kareler her akışta ayrıca tutulur ve zamansal model çift yönlü LSTM'dir. Üç akış birlikte Include-50'de yüzde~96,26, SMILE-DSGS'de yüzde~93,47 doğruluk verir. Aynı tabloda yalnız iskelet sırasıyla yüzde~89,67 ve yüzde~87,19'da kalır \cite{renjith_vipomo-slr_2026}. Kazanç gerçektir, fakat veri TİD değildir ve giriş hâlâ RGB taşır.
+
+Giyilebilir kol, aydınlatmadan bağımsızdır ve yüzü görmez. Balık pulundan türetilen bir triboelektrik eldiven, dokuz kanallı bir diziyle el hareketini yerinde ölçer ve ST-GCN ile temsili işaretlerde yüzde~94,43 doğruluk bildirir \cite{liu_fishscalederived_2026}. Bu skor kamera sisteminin yerine konamaz, çünkü algılayıcı giyilebilirdir. Eldiven ve bileklik çözümleri de kalibrasyon ve donanım maliyeti taşır \cite{s_sign_2026,tas_gesture_2025}.
+
+\subsection{Tekrarlayan Ağlar, Dönüştürücü ve Büyük Dil Modeli Yaklaşımları}
+\label{sec:llm}
+
+Çizge evrişimi eklem komşuluğunu tutar, fakat işaretin anlamı çoğu zaman birkaç karenin sırasına bağlıdır. Kapılı tekrarlayan birim (GRU) bu sırayı, kapılarıyla hangi hareketin taşınacağını seçerek modeller. Çift yönlü GRU aynı diziyi ileri ve geri okur. Dikkat katmanı ise pencerenin hangi anlarına daha çok ağırlık verileceğini öğrenir. Bu nedenle ön çalışmadaki mimari geçiş, eklemi daha çok düğümle çoğaltmak yerine BiGRU ve dikkat ile zamansal bağı güçlendirmeyi seçer. Öz dikkat, kısa sözcük listelerinde LSTM'den hızlı da yakınsayabilir \cite{jiang_enhancing_2023,xi_evaluating_2025}.
+
+İzole tanıma için hafif dönüştürücüler, landmark girişinde havuzlama seçimine duyarlıdır. Öğrenilebilir sorgu belirteci, sinüs-kosinüs konum kodu olmadan AVASAG100'de 76,99 ve WLASL100'de 59,64 ağırlıklı F1 verir. Küresel ortalama havuzlama aynı setlerde 76,71 ve 62,91 verir \cite{luna-jimenez_lightweight_2025}. Öğrenme oyunu PopSignAI, 47 işaretçiden 250 Amerikan İşaret Dili sözcüğü ve 200.000'den fazla örnekle kullanıcıdan bağımsız bir LSTM eğitir. Bağımsız testte doğruluk yüzde~82,9'dur. Oyun eşiğinde aynı hat yüzde~99,6 doğruluk, 7~ms çıkarım ve 2,5~MB model bildirir \cite{martin_popsignai_2026}. Bangladeş İşaret Dili'nde LSTM yüzde~96,19 ortalama doğruluğa çıksa da hem veri hem dil bu tezden farklıdır \cite{dhrubo_bridging_2025}. Cümle düzeyinde ise skorlar düşer \cite{bhusal_sentence-level_2024,kalagudi_harnessing_2025}.
+
+Büyük dil modeli (LLM) katmanı, tanımayı değil kökten cümleye geçişi hedefler. Spotter+GPT, işaret saptama ile cümle kurmayı ayırır ve uçtan uca çeviri eğitimi gerektirmez. MeineDGS testinde Spotter+GPT BLEU-4 skoru 0,64 ve BLEURT 21,62'dir. Daha dar DGS-20 kümesinde BLEU-4 9,12'ye, BLEURT 46,93'e çıkar \cite{mercanoglu_sincan_spottergpt_2025}. Jian He ve arkadaşları, sözlük eşlemesinden gelen belirsizliği eğitim yapmadan LLM ile azaltır. Öznitelik füzyonu Top-1 kelime hata oranını yüzde~90,89'dan yüzde~47,25'e indirir. LLM ayrıştırması bunu yüzde~44,73 Top-1 ve yüzde~34,81 Top-5 hata oranına taşır \cite{jian_he_sign_2025}. Bu çizgi, 30 kök ve kural katmanı kullanan bu tezden daha geniştir. Tez, LLM ince ayarı iddia etmez. Kural katmanı, serbest çeviride görülen düşük BLEU riskini bilerek sınırlı tutulur \cite{ozturk_e-tsl_2024,g_s_llm-powered_2026}.
+
+\subsection{Türk İşaret Dili Çalışmaları}
+\label{sec:tid}
+
+Keskin ve Işık, 2003--2026 arasında sekiz veri tabanından 86 hakemli TİD çalışmasını PRISMA ile tarar. İzole kıyaslarda yüzde~95 üstünün görülebildiğini, sürekli çeviri ve yeni işaretçi koşullarının ise açık kaldığını yazarlar. Açığı kapatmak için üç öncelik önerirler: RGB, derinlik ve iskeleti birlikte taşıyan dengeli derlemler, tümce yapısını ve ağız hareketini kaydeden dilbilimsel işaretleme ve Sağır topluluklarıyla yürütülen uyarlama çalışmaları \cite{keskin_deep_2026}. AUTSL bu sıçramanın veri tarafıdır \cite{sincan_autsl_2020}. El çizgesi \cite{ozdemir_hand_2024,ozdemir_cross_2025}, BosphorusSign22k üzerinde öz denetimli görüntü ve poz birleşimi \cite{sero_turkish_2025} ve durağan parmak alfabesinde ince ayarlı görüntü dönüştürücüsü \cite{erkus_vision_2026} ayrı problemlerdir. Parmak alfabesindeki yüksek skor, dinamik kelimeye taşınamaz.
+
+Altıntaş ve arkadaşlarının SoziaSign hattı bu önceliklerden mahremiyet ve iskelet tarafına oturur. Ham görüntü sunucuya gitmez. Kare başına 507 boyutlu iskelet işareti, beş katmanlı GRU ile sınıflanır. İşaretçiden bağımsız AUTSL'de Top-1 doğruluk yüzde~88,13, BosphorusSign22k'de yüzde~79,27'dir. Ayrı bir çeviri adımında 7 ile 9 milyar parametreli üç dil modeli, 3.667 kök--cümle çiftinde LoRA ile ince ayarlanır. En iyi model yüzde~87,19 başarıya ulaşır ve kapalı Gemini Pro sonucunun yüzde~82,29'unu geçer \cite{altintas_soziasign_2026}. Bu LLM adımı, tezin kural katmanından daha geniştir ve bu teslimin iddiası değildir. Refaei ve arkadaşları 543 noktayı düz LSTM ile AUTSL'de yüzde~91'e yaklaştırır, fakat Türkçe seslendirme yoktur \cite{refaei_deep_2025}. Tran ve arkadaşları 46 MediaPipe noktasıyla yüzde~96,93 ve 15~ms pencere gecikmesi raporlar \cite{tran_sentence-level_2024}. Bu 46 nokta, tezin üretim topolojisiyle aynı sayıdır. Skorun hangi bölüm protokolüne ait olduğu, kendi deneyimizle bir tutulmadan okunmalıdır.
+
+Sürekli TİD tarafında E-TSL ölçeği ve düşük BLEU, serbest cümle hedefinin erken olduğunu gösterir \cite{ozturk_e-tsl_2024}. OpenHands, AUTSL100 alt kümesinde öz denetimli SL-GCN ile yüzde~88,1 Top-1 ve yüzde~97,8 Top-5 verir \cite{chawla_openhands_2026}. Alt küme ile boru hattı doğrulamak bu yazında da kullanılmıştır. Bizim 30 kelimelik ölçüm de bu türdendir. 226 sınıf sonucu değildir.
+
+\section{Karşılaştırmalı Analiz}
+\label{sec:karsilastirma}
+
+Tablo~\ref{tab:karsilastirma}, D4 çekirdeğinden ve tam metni okunan ACM ile Scopus kayıtlarından seçilen çalışmaları aynı sütunlarda toplar. Yüzdeler ilgili tam metinden veya kayıttan alınmıştır. Protokol aynı değilse satır bunu söyler. Bu tablo, bir sonraki konumlandırmanın dayanağıdır.
+
+{\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\caption{Seçilen çalışmaların yöntemi, verisi ve kısıtı.}
+\label{tab:karsilastirma}\\
+\toprule
+\textbf{Çalışma} & \textbf{Yöntem} & \textbf{Veri ve başarım} & \textbf{Güçlü yön} & \textbf{Kısıt} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Çalışma} & \textbf{Yöntem} & \textbf{Veri ve başarım} & \textbf{Güçlü yön} & \textbf{Kısıt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sincan ve Keleş, 2020 \cite{sincan_autsl_2020} & RGB, ResNet ve Bi-LSTM & AUTSL. Rastgele bölüm yüzde~95,95. İşaretçiden bağımsız yüzde~62,02 & Resmi veri ve bölüm tanımı & Görünüm modeli yeni işaretçide düşer \\
+\addlinespace
+Özdemir vd., 2024 \cite{ozdemir_hand_2024} & El çizgesi, ST-GCN ve LSTM & AUTSL ve BosphorusSign22k, yüzde~87,95 & Parmak komşuluğu & Yüz ve seslendirme yok \\
+\addlinespace
+Zhai vd., 2025 \cite{zhai_isolated_2025} & Dört akışlı WT-GCN & AUTSL yüzde~96,34 & Çok akış & Canlı masaüstü TTS yok \\
+\addlinespace
+Gao vd., 2025 \cite{gao_lgf-slr_2025} & Yerel el, küresel gövde & AUTSL yüzde~95,93 & El ve gövde ayrımı & Ağır füzyon \\
+\addlinespace
+Qian vd., 2025 \cite{qian_hand-aware_2025} & Güven maskeli CTR-GCN & AUTSL yüzde~96,66, 1,94~ms, 2,21M parametre & Hız ve boyut & Protokol bu tezin 30 sınıf deneyi değildir \\
+\addlinespace
+Marais vd., 2025 \cite{marais_optimising_2025} & MediaPipe ve ST-GCN & AUTSL yüzde~88,95, LSA64 yüzde~91,25 & İşaretçiden bağımsız ST-GCN & Yüz seçimi ve TTS yok \\
+\addlinespace
+Altıntaş vd., 2026 \cite{altintas_soziasign_2026} & 507 boyut, beş katmanlı GRU & AUTSL yüzde~88,13, Bosphorus yüzde~79,27. \mbox{LoRA} yüzde~87,19 & Ham video gitmez & LLM bu tezin kapsamı dışındadır \\
+\addlinespace
+Miao vd., 2026 \cite{miao_modality_2026} & İskelet ST-GCN, güvenli havuzlama & SLR500 yüzde~86,37 Top-1, yüzde~96,86 Top-5 & İskelet, füzyondan kararlı & TİD verisi değil \\
+\addlinespace
+Zhang vd., 2026 \cite{zhang_sst-net_2026} & Kapılı uzamsal-kanal dikkati & AUTSL yüzde~87,09. CSL-100 yüzde~91,82 & Arka plan gürültüsüne karşı dikkat & 35M parametre, 115 GFLOP \\
+\addlinespace
+Renjith ve Varghese, 2026 \cite{renjith_vipomo-slr_2026} & RGB, iskelet, optik akış ve BiLSTM & Include-50 yüzde~96,26, SMILE-DSGS yüzde~93,47 & Üç ipucu birlikte artar & TİD değil, RGB girişi sürer \\
+\addlinespace
+Tang vd., 2024 \cite{tang_two-stream_2024} & İki akışlı S3D, RGB ve iskelet & AUTSL yüzde~93,75, LSA64 yüzde~99,38 & İki kipli tamamlayıcılık & 16M üzeri parametre \\
+\addlinespace
+Keskin ve Işık, 2026 \cite{keskin_deep_2026} & TİD sistematik derlemesi & 8 veri tabanı, 86 çalışma, 2003--2026 & İzole başarı ile sürekli açığı ayırır & Yeni deney yoktur \\
+\addlinespace
+Martin vd., 2026 \cite{martin_popsignai_2026} & Kullanıcıdan bağımsız LSTM & 250 işaret, yüzde~82,9. Oyunda yüzde~99,6, 7~ms, 2,5~MB & Hafif çıkarım & Amerikan İşaret Dili öğretim oyunu \\
+\addlinespace
+Luna-Jiménez vd., 2025 \cite{luna-jimenez_lightweight_2025} & Hafif landmark dönüştürücü & Sorgu F1: AVASAG100 76,99, WLASL100 59,64 & Az veride dönüştürücü & TİD ve TTS yok \\
+\addlinespace
+Mercanoğlu Sincan ve Bowden, 2025 \cite{mercanoglu_sincan_spottergpt_2025} & Saptama artı LLM & MeineDGS BLEU-4 0,64. DGS-20 BLEU-4 9,12 & Modüler cümle kurma & Serbest çeviri skoru düşüktür \\
+\addlinespace
+Jian He vd., 2025 \cite{jian_he_sign_2025} & Sözlük eşlemesi ve eğitimsiz LLM & Top-1 hata oranı yüzde~44,73, Top-5 yüzde~34,81 & Belirsiz kökü ayıklar & İzole masaüstü hedefinden geniş \\
+\addlinespace
+Refaei vd., 2025 \cite{refaei_deep_2025} & 543 nokta, düz LSTM & AUTSL yüzde~91, WLASL yüzde~90 & Canlı kamera & Yüz gürültüsü, TTS yok \\
+\addlinespace
+Tran vd., 2024 \cite{tran_sentence-level_2024} & 46 MediaPipe noktası, zaman dağıtımlı CNN & Yüzde~96,93, 15~ms pencere & 46 düğüm gerekçesi & Bölüm protokolü ayrı okunmalıdır \\
+\end{longtable}
+}
+
+\section{Bu Çalışmanın Konumlandırılması}
+\label{sec:konum}
+
+Yazındaki boşluklar bu tezin sınırına birebir oturur. Birincisi, yüksek RGB skorlarının bir kısmı rastgele bölümdedir. Resmi AUTSL bölümü işaretçiden bağımsızdır ve RGB taban çizgisi yüzde~62,02'dir \cite{sincan_autsl_2020}. İkincisi, 543 nokta yüz gürültüsü taşır \cite{refaei_deep_2025}, yalnız el ise gövde ilişkisini kaçırır \cite{ozdemir_hand_2024}. 46 düğümlü bir seçim yazında da vardır \cite{tran_sentence-level_2024}. Öneri formundaki 133 düğüm, indeks tablosu olmadan üçüncü kol sayılamaz. Üçüncüsü, çok akış AUTSL'de güçlüdür \cite{zhai_isolated_2025,gao_lgf-slr_2025,qian_hand-aware_2025}, fakat bu skorlar 30 sınıflık CPU prototipinin yerine konamaz. Dördüncüsü, TİD derlemesi izole başarı ile sürekli çeviri ve yeni işaretçi açığını ayırır \cite{keskin_deep_2026}. Beşincisi, mahremiyet isteyen TİD hatları iskelete çekilmiştir \cite{altintas_soziasign_2026}. LLM cümle kurma ise ayrı bir problemdir \cite{mercanoglu_sincan_spottergpt_2025,jian_he_sign_2025}.
+
+Ön çalışma bu boşlukları 30 sınıfta, Tablo~\ref{tab:oncalisma} içindeki sıra ile daraltır. İşaretçiden bağımsız resmi bölüm korunur. Hafif ST-GCN yüzde~68,46'da kalınca aynı 46 düğüm, zamansal bağı güçlendiren BiGRU ve dikkat modeline verilir ve doğruluk yüzde~88,02'ye çıkar. Kemik ile hareket akışı yüzde~91,42'yi, bel hizası tamamlama yüzde~93,61'i getirir. On yüz düğümü ancak bu üç akışla birlikte yüzde~95,41 üretir. Yalnız eklem kanalına eklenen yüz, yüzde~87,03 ile 46 düğümlü eklem modelinin altındadır. Böylece yüz düğümü ile kemik--hareket kanalı birbirinin yerine konmaz. Yüzde~85 eşiği bu alt kümede aşılmıştır. Eşik, 226 sınıf için hâlâ açık bir hedeftir. Canlı 25 FPS, 500~ms ses gecikmesi ve kural listesinin tamamı bu bölümlerin konusu değildir.
+
+\chapter{Yöntem}
+\label{chap:yontem}
+\section{Genel Yaklaşım}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Tez Türüne Özgü Yöntem Detayları}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Araçlar ve Ortam}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+
+\chapter{Uygulama ve Çalışmanın Yürütülmesi}
+\label{chap:uygulama}
+\section{Geliştirme ve Uygulama Süreci}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Teknik Detaylar}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+
+\chapter{Bulgular ve Değerlendirme}
+\label{chap:bulgular}
+\section{Elde Edilen Bulgular}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır. Bölüm~\ref{sec:katki} içindeki sayılar ön çalışma kaydıdır.
+\section{Karşılaştırmalı Değerlendirme}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Kısıtlamalar}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+
+\chapter{Tartışma}
+\label{chap:tartisma}
+\section{Bulguların Yorumlanması}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Araştırma Sorularına Yanıtlar}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Beklentilerden Sapmalar ve Açıklamaları}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+
+\chapter{Sonuç ve Gelecek Çalışmalar}
+\label{chap:sonuc}
+\section{Sonuç}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Çalışmanın Katkıları}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Kısıtlar ve Sınırlılıklar}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+\section{Gelecek Çalışmalar}
+Bu alt bölüm Ö8 kapsamı dışındadır. Bahar döneminde doldurulacaktır.
+
+\chapter*{Kaynakça}
+\addcontentsline{toc}{chapter}{Kaynakça}
+\printbibliography
+
+\appendix
+\chapter{Yapay Zekâ Kullanım Beyanı}
+\label{app:yz}
+
+Bu bölüm, yazım kılavuzunun yapay zekâ maddesine uyulması için eklenmiştir. Bölüm~1 ve Bölüm~2'nin dil akıcılığı ile LaTeX düzeninde dil modellerinden yararlanılmıştır. Problem tanımı, 30 kelimenin seçimi, topoloji kararı, deneylerin yapılıp yapılmayacağı ve yüzde~85 eşiğinin anlamı Sena Kamiloğlu ile Aslı Bayram'a aittir. Sayılar takımın ön çalışma kayıtlarından ve \texttt{references.bib} içindeki kayıtlardan aktarılmıştır. ACM Digital Library ve Scopus tam metinlerindeki doğruluk, veri seti ve yöntem cümleleri ilgili PDF'lerden okunmuştur. Kaynakçada olmayan bir çalışma uydurulmamıştır. Şekil~\ref{fig:prisma}, IEEE Xplore elemesinden kalan 92 kayda, tam metni okunan 8 ACM DL ve 5 Scopus çalışmasını ekler. Toplam 92 + 8 + 5 = 105 hakemli kayıttır. Eski şemadaki 1.289 ve 1.577 tanımlama toplamları kullanılmamıştır. Model metni satır satır okunmuş, teslimden önce ekip tarafından düzeltilmiştir. Yapay zekâ kullanımı gizlenmemiştir.
+
+\end{document}
+

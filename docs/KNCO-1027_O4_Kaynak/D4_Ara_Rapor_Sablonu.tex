@@ -1,0 +1,983 @@
+% ============================================================
+%  BİTİRME TEZİ I — ARA RAPOR ŞABLONU
+%  CEN 401 | Vize Değerlendirmesi (7. Hafta)
+%  Bilgisayar Mühendisliği Bölümü
+%  Recep Tayyip Erdoğan Üniversitesi
+%
+%  Derleme sırası:
+%    pdflatex D4_Ara_Rapor_Sablonu
+%    bibtex   D4_Ara_Rapor_Sablonu
+%    pdflatex D4_Ara_Rapor_Sablonu
+%    pdflatex D4_Ara_Rapor_Sablonu
+%
+%  Yerel derleme: build.ps1 (pdflatex + bibtex) | VS Code: Ctrl+Shift+B
+%  Overleaf: Compiler = pdfLaTeX (BibTeX/IEEEtran otomatik calisir)
+%  NOT: Bu dosya UTF-8 kodlamasıyla kaydedilmelidir.
+% ============================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ── Dil & Kodlama ────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+
+% ── Sayfa Düzeni ─────────────────────────────────────────────
+\usepackage{geometry}
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.5cm}
+
+% ── Yazı Tipi ────────────────────────────────────────────────
+\usepackage{times}
+
+% ── Satır Aralığı ────────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Matematik ────────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ── Tablolar ─────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+% ── Şekil & Kayan Nesne ──────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+
+% ── Renk ─────────────────────────────────────────────────────
+\usepackage[table]{xcolor}
+\definecolor{thesisblue}{RGB}{26,58,92}
+\definecolor{secgray}{RGB}{70,70,70}
+\definecolor{rowgray}{RGB}{245,247,250}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{notebg}{RGB}{235,244,255}
+\definecolor{warnbg}{RGB}{255,249,231}
+\definecolor{warnbrd}{RGB}{180,140,0}
+\definecolor{gantt1}{RGB}{52,152,219}
+\definecolor{gantt2}{RGB}{46,204,113}
+\definecolor{ganttmile}{RGB}{231,76,60}
+\definecolor{gantttubitak}{RGB}{155,89,182}
+\definecolor{ganttdone}{RGB}{39,174,96}
+
+% ── Sayfa döndürme (Gantt için) ───────────────────────────────
+\usepackage{pdflscape}
+
+% ── Üst/Alt Bilgi ────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Bitirme Tezi I -- Ara Rapor (Vize)}}
+\fancyhead[R]{\small\textit{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\textit{Bilgisayar Mühendisliği Bölümü}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+
+% ── Bölüm Başlık Stilleri ────────────────────────────────────
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+  {\normalfont\Large\bfseries\color{thesisblue}}
+  {\thechapter.}{0.7em}{}
+  [\vspace{4pt}{\color{thesisblue}\hrule height 1.5pt}\vspace{6pt}]
+\titlespacing*{\chapter}{0pt}{24pt}{16pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{secgray}}
+  {\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% ── Bağlantılar ──────────────────────────────────────────────
+% linktoc=page: tüm satırı linklemek \dotfill'i kırıp TOC'ta
+% satır altında yalnız birkaç nokta bırakmasını engeller.
+\usepackage[colorlinks=true, linktoc=page, linkcolor=thesisblue,
+            citecolor=thesisblue, urlcolor=thesisblue]{hyperref}
+
+% ── Kaynakça ─────────────────────────────────────────────────
+% NOT (Derleme): biblatex+biber/bibtex akisi hem Overleaf ucretsiz planda
+% zaman asimina hem de yerel kurulumda ek paket yukune yol actigi icin,
+% ayni IEEE gorunumunu hizli ureten klasik BibTeX (IEEEtran) kullanilir.
+% \cite{...} komutlari degismeden calisir.
+\usepackage{cite}
+
+% ── Liste Düzeni ─────────────────────────────────────────────
+\usepackage{enumitem}
+\setlist{itemsep=3pt, topsep=4pt, partopsep=0pt}
+
+% ── Yorum Kutuları ───────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{notebox}{
+  enhanced, breakable,
+  colback=notebg, colframe=thesisblue,
+  leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt,
+  arc=0pt, boxsep=3pt, left=8pt, right=8pt,
+  fontupper=\small\itshape\color{black!80}
+}
+
+% ── Meta Bilgiler ─────────────────────────────────────────────
+\newcommand{\ogrenciadi}{Sena KAMİLOĞLU -- Aslı BAYRAM (Takım: KNCO-1027)}
+\newcommand{\ogrencino}{221401027 -- 221401064}
+\newcommand{\tezbaslik}{Bilgisayar Kamerası Üzerinden Gerçek Zamanlı Türk İşaret Dili (TİD) Tahmini ve Seslendirmesi Yapan Yapay Zeka Tabanlı Masaüstü Sistemi}
+\newcommand{\tezbasliking}{Artificial Intelligence-Based Desktop System for Real-Time Turkish Sign Language (TSL) Prediction and Speech Synthesis via Computer Camera}
+\newcommand{\danismanadi}{Dr.~Öğr.~Üyesi Kevser Nur ÇOĞALMIŞ}
+\newcommand{\universite}{Recep Tayyip Erdoğan Üniversitesi}
+\newcommand{\akademikyil}{2026--2027}
+\newcommand{\donem}{Güz}
+\newcommand{\teztur}{Veri-YZ Tabanlı Uygulama}
+
+% ── Gantt hücre makroları ─────────────────────────────────────
+\newcommand{\gbar}[1]{\cellcolor{#1}}
+\newcommand{\gcell}{\cellcolor{white}}
+\newcommand{\gvize}{\cellcolor{ganttmile!80}}
+\newcommand{\gfin}{\cellcolor{gantt2!80}}
+\newcommand{\gtub}{\cellcolor{gantttubitak!55}}
+\newcommand{\gdone}{\cellcolor{ganttdone!55}}
+\newcommand{\gteslim}{\cellcolor{gantt1!40}}
+
+% ============================================================
+\begin{document}
+% (\nocite{*} kaldirildi: 92 kaynagin tamami metinde zaten atiflidir)
+
+% ── KAPAK SAYFASI ────────────────────────────────────────────
+\begin{titlepage}
+\begin{center}
+  \vspace*{1.5cm}
+  {\large\bfseries \universite}\\[0.25cm]
+  {\normalsize Mühendislik Fakültesi}\\[0.1cm]
+  {\normalsize Bilgisayar Mühendisliği Bölümü}
+  \vspace{1.2cm}\\
+  {\color{thesisblue}\rule{\textwidth}{1.5pt}}
+  \vspace{0.7cm}\\
+  {\Large\bfseries \tezbaslik}\\[0.35cm]
+  {\normalsize\itshape \tezbasliking}\\[0.7cm]
+  {\color{thesisblue}\rule{\textwidth}{0.6pt}}
+  \vspace{1.4cm}\\
+  {\normalsize \textbf{Bitirme Tezi I (CEN~401) -- Ara Rapor}\\[0.2cm]} 
+  \begin{tabular}{@{}r @{\hspace{0.5em}:\hspace{0.8em}} l@{}}
+    \textbf{Öğrenci}      & \ogrenciadi \\[5pt]
+    \textbf{Öğrenci No}   & \ogrencino \\[5pt]
+    \textbf{Tez Türü}     & \teztur \\[5pt]
+    \textbf{Danışman}     & \danismanadi \\[5pt]
+    \textbf{Akademik Yıl} & \akademikyil\ \donem\ Dönemi \\[5pt]
+    \textbf{Teslim Tarihi}& \today \\[5pt]
+  \end{tabular}
+  \vfill
+  {\color{thesisblue}\rule{\textwidth}{0.6pt}}\\[0.5cm]
+  \begin{minipage}{0.85\textwidth}
+    \small\centering
+    \textbf{Etik Beyan:} Bu ara rapor tarafımca özgün olarak hazırlanmıştır.
+    Yapay zeka araçlarından yararlanılmışsa bu durum ilgili bölümlerde
+    belirtilmiştir. Kullanılan tüm kaynaklar gösterilmiştir.\\[0.7cm]
+    \textbf{İmza:} \underline{\hspace{5cm}}
+    \hfill
+    \textbf{Tarih:} \underline{\hspace{3cm}}
+  \end{minipage}\\[0.6cm]
+\end{center}
+\end{titlepage}
+
+% ── ÖN MATTER ────────────────────────────────────────────────
+\pagenumbering{roman}
+\setcounter{page}{1}
+% onehalfspacing + \dotfill: TOC satır sonlarında kırık nokta kalıntısı olmasın
+\begin{singlespace}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\end{singlespace}
+\newpage
+
+% ── ANA METİN ────────────────────────────────────────────────
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+\chapter{Giriş ve Problem Tanımı}
+\label{chap:giris}
+
+\section{Araştırma Problemi}
+
+Standart bilgisayar kameralarından gerçek zamanlı Türk İşaret Dili (TİD)
+tahmini ve seslendirmesi, birbiriyle etkileşen dört mühendislik güçlüğü
+barındırmaktadır. Birincisi, ham RGB veya çok dallı derin ağların yüksek
+hesaplama yükü nedeniyle harici GPU olmadan kararlı kare hızına ulaşılamamasıdır
+\cite{sincan_autsl_2020, vijitkunsawat_gsr-fusion_2025}. İkincisi, canlı
+akışta işaret sınırlarının belirsizliği ve işaretler arası geçiş hareketlerinin
+(co-articulation) sabit pencereli modellerde yanlış pozitif kelime üretmesidir
+\cite{tran_sentence-level_2024, matveyas_research_2024}. Üçüncüsü, metinden
+sese (TTS) dönüşümünün ana görüntü işleme döngüsünde senkron çalıştırılması
+halinde OpenCV kamera yakalama döngüsünün donmasıdır (frame blocking)
+\cite{nugraha_sign_2026}. Dördüncüsü, görünüm tabanlı modellerin arka plan
+dokusu ve işaretçi görünümünü ezberlemesi nedeniyle işaretçiden bağımsız
+protokolde doğruluğun keskin düşmesidir; AUTSL üzerinde bu düşüş \%95,95'ten
+\%62,02'ye kadar raporlanmıştır \cite{sincan_autsl_2020}. Bu tez, anılan
+sorunları standart webcam girdisi, budanmış iskelet temsili ve asenkron yerel
+seslendirme ile aynı masaüstü boru hattında ele almayı amaçlamaktadır.
+
+\section{Motivasyon ve Önem}
+
+Toplum genelinde TİD bilen kişi oranının düşük olması, işitme ve konuşma
+engelli bireylerin gündelik iletişimde insan tercümana bağımlı kalmasına yol
+açmakta; bu bağımlılık kişi, mekân ve zaman erişilebilirliğini kısıtlamaktadır.
+Literatürdeki çözümlerin bir bölümü giyilebilir sensör veya derinlik kamerası
+gerektirmekte \cite{s_sign_2026, tas_gesture_2025}; bir bölümü ise ağır
+görüntü ağları veya bulut API'leri üzerinden çalışmaktadır
+\cite{goncalves_continuous_2025, g_s_llm-powered_2026, revathy_translator_2025}.
+Bu durum hem donanım maliyetini yükseltmekte hem de ham görüntünün ağ üzerinden
+taşınması nedeniyle Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında
+mahremiyet riski oluşturmaktadır. Dolayısıyla, harici GPU, internet bağlantısı
+ve kalıcı görüntü kaydı gerektirmeyen, tamamen yerel çalışan bir masaüstü TİD
+tahmin ve seslendirme sisteminin geliştirilmesi hem teknik hem toplumsal
+açıdan gereklidir.
+
+\section{Çalışmanın Katkısı}
+
+Bu çalışmanın özgün katkısı, literatürde ayrı ayrı incelenen bileşenleri
+uçtan uca bir masaüstü üründe birleştiren \textbf{dört katmanlı çözüm
+mimarisi}dir: (i)~çok akışlı (eklem--kemik--hareket) hafif ST-GCN sınıflandırma
+omurgası; (ii)~MediaPipe Holistic çıktısının 543 noktadan 46 düğüme (42 el +
+4 üst gövde) anatomik budanması ve geometrik normalizasyonu; (iii)~örtüşen
+kayan pencere ile co-articulation süzgeci ve OpenCV döngüsünü dondurmayan
+asenkron (threading/queue) pyttsx3 TTS; (iv)~ham görüntünün diske
+yazılmadığı, buluta gönderilmediği yerel masaüstü uygulama mimarisi. Hedef
+metrikler; işaretçiden bağımsız testte en az \%85 Top-1 doğruluk, $<$30~ms
+çıkarım, $>$25--30~FPS canlı akış, $<$15~MB model boyutu ve $<$500~ms uçtan
+uca gecikmedir. Böylece GPU'suz ve internetsiz standart bilgisayarlarda
+çalışabilen, mahremiyet korumalı bir TİD seslendirme sistemi önerilmektedir.
+
+\section{Rapor Yapısı}
+
+Bu ara rapor aşağıdaki bölümlerden oluşmaktadır:
+\begin{itemize}
+  \item \textbf{Bölüm~1} --- Giriş ve Problem Tanımı
+  \item \textbf{Bölüm~2} --- İlgili Çalışmalar ve Literatür Taraması
+  \item \textbf{Bölüm~3} --- Yöntem ve Yaklaşım Planı
+  \item \textbf{Bölüm~4} --- Mevcut Durum ve Ön Çalışmalar
+  \item \textbf{Bölüm~5} --- Proje Takvimi
+  \item \textbf{Bölüm~6} --- TÜBİTAK 2209-A Değerlendirmesi
+  \item \textbf{Bölüm~7} --- Sonuç ve Sonraki Adımlar
+\end{itemize}
+
+% ============================================================
+\chapter{İlgili Çalışmalar ve Literatür Taraması}
+\label{chap:literatur}
+
+\section{Literatür Tarama Yöntemi ve Sistematik Seçim Protokolü}
+\label{sec:tarama_yontemi}
+
+İşaret dili tanıma (Sign Language Recognition - SLR), kesintisiz işaret dili çevirisi (Sign Language Translation - SLT) ve metinden sese (Text-to-Speech - TTS) dönüşüm yöntemlerini incelemek amacıyla sistematik bir literatür taraması yürütülmüştür. İncelenen 92 kaynağın tamamı (\%100), IEEE Xplore Digital Library veri tabanında dizinlenen hakemli dergi makaleleri ve uluslararası konferans bildirilerinden seçilmiştir. Güncel derin öğrenme ve poz kestirimi yaklaşımlarını kapsamak üzere yayın yılı filtresi 2022--2026 aralığı olarak belirlenmiş; yalnızca çalışmanın temel eğitim ve kıyaslama veri seti olan öncü AUTSL makalesi (2020) \cite{sincan_autsl_2020} bu filtreye istisna olarak dahil edilmiştir. Tarama sürecinde standart kamera girdisinden iskelet/anahtar nokta (keypoint/landmark) çıkarımı yapan, uzamsal-zamansal derin öğrenme modelleri kullanan ve gerçek zamanlı metin/ses üretimini hedefleyen çalışmalar kapsama alınmıştır. Donanım maliyetini ve modalite farklarını karşılaştırmak amacıyla seçilen sınırlı sayıdaki giyilebilir sensör ve çok modlu (RGB-D) çalışmalar dışında, yalnızca ham piksel işleyen geleneksel görüntü işleme yöntemleri kapsam dışı bırakılmıştır. Dört aşamalı Boolean arama stratejisiyle ulaşılan 1.259 aday kayıt; mükerrer kayıtların elenmesi, başlık/özet taraması ve deneysel metrik tamlığı incelemesi adımlarından geçirilerek 92 özgün kaynağa (\cite{rastogi_real-time_2025}--\cite{refaei_deep_2025}) indirgenmiştir. Tarama sorgularının yapısı Tablo~\ref{tab:sorgular}'de, aday kayıtlardan nihai kaynak listesine ulaşma süreci ise PRISMA akış diyagramı olarak Şekil~\ref{fig:prisma}'de sunulmaktadır (bkz. Tablo~\ref{tab:sorgular} ve Şekil~\ref{fig:prisma}).
+
+\begin{table}[H]
+\centering
+\caption{Sistematik Literatür Taraması Boolean Sorgu Mimarisi ve Kaynak Dağılımı (*2020 yılı yalnızca temel AUTSL veri seti makalesi \cite{sincan_autsl_2020} için istisna tutulmuştur)}
+\label{tab:sorgular}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.3cm}@{}}
+  \toprule
+  \textbf{Sorgu Katmanı ve Odak Alanı} & \textbf{Boolean Arama Formülü (IEEE Xplore)} & \textbf{Arama Alanı ve Filtreler} & \textbf{İlk Sonuç} & \textbf{Seçilen Kaynak} \\
+  \midrule
+  \rowcolor{rowgray} \textbf{Sorgu 1: Çekirdek Mimari (İskelet ve ST-GCN/GCN)} & (("Sign Language Recognition" OR "Sign Language Translation") AND (MediaPipe OR "Skeleton-based" OR "Pose Estimation") AND ("ST-GCN" OR "Spatial-Temporal Graph" OR "GCN")) & Tüm Metin / Metadata; 2022--2026 & 23 (15 Konf., 8 Dergi) & 34 Makale (Atıf genişletmesiyle) \\
+  \textbf{Sorgu 2: Alternatif Derin Öğrenme Mimarileri} & ("Sign Language Recognition") AND ("Skeleton" OR "MediaPipe" OR "Pose") AND ("Transformer" OR "LSTM" OR "CNN") & Başlık / Özet; 2022--2026 & 454 (419 Konf., 35 Dergi) & 28 Makale (Metrik elemesiyle) \\
+  \rowcolor{rowgray} \textbf{Sorgu 3: Gerçek Zamanlı Akış ve TTS Sentezi} & ("Sign Language") AND ("Real-time" OR "Continuous") AND ("Text-to-Speech" OR "Translation" OR "Audio") & Başlık / Özet; 2022--2026 & 727 (674 Konf., 42 Dergi, 11 Diğer) & 21 Makale (Gecikme ve TTS odaklı) \\
+  \textbf{Sorgu 4: Yerel Veri Seti (TİD ve AUTSL)} & ("Sign Language") AND ("AUTSL" OR "Turkish Sign Language" OR "TSL") & Tüm Metin / Metadata; 2020*, 2022--2026 & 55 (44 Konf., 11 Dergi) & 9 Makale (Mükerrerler hariç; \cite{sincan_autsl_2020} dahil) \\
+  \midrule
+  \rowcolor{rowgray} \textbf{TOPLAM} & \textbf{Dört Aşamalı Sistematik Tarama} & \textbf{\%100 IEEE Hakemli Yayın} & \textbf{1.259 Kayıt} & \textbf{92 Özgün Kaynak (\cite{rastogi_real-time_2025}--\cite{refaei_deep_2025})} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\shorthandoff{=!}
+\IfFileExists{PRISMA_Akis_Semasi_Sekil2_1.png}{%
+  \includegraphics[width=\textwidth]{PRISMA_Akis_Semasi_Sekil2_1.png}%
+}{%
+  % Sekil dosyasi projeye yuklenmemisse derleme durmaz; Overleaf'te
+  % PRISMA_Akis_Semasi_Sekil2_1.png dosyasini .tex ile ayni klasore yukleyin.
+  \fbox{\parbox[c][6cm][c]{0.92\textwidth}{\centering\textbf{Şekil 2.1}\\[4pt]
+  \texttt{PRISMA\_Akis\_Semasi\_Sekil2\_1.png} dosyası bulunamadı.\\[2pt]
+  Şeklin görünmesi için bu PNG dosyasını \texttt{.tex} dosyasıyla\\
+  aynı klasöre (Overleaf projesinin kök dizinine) yükleyin.}}%
+}
+\shorthandon{=!}
+\caption{Sistematik Literatür Seçim Protokolü PRISMA Akış Şeması}
+\label{fig:prisma}
+\end{figure}
+
+\section{Alandaki Mevcut Yaklaşımlar ve Tematik Literatür Sentezi}
+\label{sec:mevcut_yaklasimlar}
+
+İncelenen 92 çalışma; Türk İşaret Dili (TİD) veri setleri, giriş modaliteleri ve iskelet çıkarımı, çizge evrişimli ağ topolojileri, alternatif derin öğrenme modelleri ve gerçek zamanlı seslendirme (TTS) sistemleri olmak üzere beş tematik başlık altında analiz edilmiştir.
+
+\subsection{TİD Morfolojisi, Veri Seti Dinamikleri ve AUTSL Kıyaslaması}
+\label{subsec:yaklasim_1}
+
+Türk İşaret Dili (TİD), el şekilleri ve hareketlerinin (manuel bileşenler) yanı sıra baş, yüz, ağız ve üst gövde yönelimlerinin (manuel olmayan bileşenler) eşzamanlı kullanıldığı görsel-uzamsal bir dildir \cite{ozdemir_cross_2025, ozturk_e-tsl_2024, sero_turkish_2025}. Ayrıca Türkçenin sondan eklemeli (agglutinative) yapısı, işaret kök dizilerinden (gloss) kurallı cümlelere geçişte yüksek ek çeşitliliği ve kelime seyrekliği oluşturmaktadır \cite{ozturk_e-tsl_2024, zafar_signs_2026}. TİD literatüründe gerçek ortam koşullarına geçiş, 43 işaretçinin 226 izole işareti icra ettiği 38.336 videoluk çok modlu AUTSL veri setiyle sağlanmıştır \cite{sincan_autsl_2020}. AUTSL üzerindeki temel deneylerde, ham RGB piksellerini işleyen 2B CNN (ResNet) + Bi-LSTM modelleri rastgele bölme testinde \%95,95 Top-1 Doğruluk (Accuracy) değerine ulaşırken, eğitimde görülmeyen kullanıcıların test edildiği işaretçiden bağımsız (signer-independent) protokolde \%62,02 Top-1 Doğruluk seviyesine düşmüştür \cite{sincan_autsl_2020}. Aradaki \%33,93'lük Top-1 doğruluk düşüşü, görünüm tabanlı modellerin eklem kinematiği yerine arka plan dokusunu ve kullanıcı görünümünü ezberlediğini (overfitting) göstermektedir.
+
+Bu genelleme kısıtını aşmak amacıyla TİD çalışmalarında iskelet temsilleri ve el odaklı çizge topolojilerine yönelinmiştir (bkz. Tablo~\ref{tab:tid_karsilastirma}). Durağan TİD parmak alfabesinde (28 harf) ince ayarlı Vision Transformer (ViT) modeli \%99,55 doğruluk ve \%99,54 F1-skoru sağlarken \cite{erkus_vision_2026}, dinamik kelimelerde zamansal eklem yörüngeleri belirleyici olmaktadır. AUTSL ve BosphorusSign22k üzerinde yapılan deneylerde, tüm üst vücut yerine yalnız el eklemlerini (DIP, PIP, MCP) ve komşu parmak uçlarını bağlayan özel el çizge topolojileri ST-GCN + LSTM mimarisiyle \%87,95 doğruluk vermiştir \cite{ozdemir_hand_2024}. El çizgeleri ile üst vücut ipuçlarını çapraz dikkat (Cross-Attention) katmanıyla hizalayan model ise başarımı \%1--3 oranında artırmıştır \cite{ozdemir_cross_2025}. BosphorusSign22k üzerinde öz-denetimli DINO görsel özniteliklerini 3B ResNet18 poz ısı haritalarıyla birleştiren yaklaşım \%91,71 doğruluğa ulaşmış \cite{sero_turkish_2025}; AUTSL poz dizilerinden cGAN ve U-Net ile video sentezleyen bir diğer çalışma da (34,94 PSNR, 0,84 SSIM) MediaPipe iskelet dizilerinin parmak detaylarını koruduğunu doğrulamıştır \cite{ozkan_turkish_2024}.
+
+Güncel AUTSL çalışmalarında en yüksek doğruluk oranları çok akışlı (eklem, kemik, hareket) çizge ağlarıyla elde edilmiştir (bkz. Tablo~\ref{tab:tid_karsilastirma}). Dalgacık dönüşümü (wavelet convolution) ve heterojen dikkat kullanan dört akışlı WT-GCN \%96,34 \cite{zhai_isolated_2025}, sağ/sol eli yerel ve üst gövdeyi küresel işleyip Bayes optimizasyonuyla ağırlıklandıran LGF-SLR \%95,93 \cite{gao_lgf-slr_2025}, güven maskelemeli ve öğrenilebilir el çizgeli CTR-GCN ise yalnızca 2,21M parametre ve 1,94 ms çıkarım süresiyle \%96,66 \cite{qian_hand-aware_2025} doğruluk sağlamıştır. Öz-denetimli ön eğitimli SL-GCN (OpenHands) AUTSL100 alt kümesinde \%88,1 Top-1 (\%97,8 Top-5) başarım verirken \cite{chawla_openhands_2026}, 46 MediaPipe noktası (4 üst gövde pozu + 42 el eklemi) kullanan hafif Time-Distributed CNN mimarisi 15 ms pencere gecikmesiyle \%96,93 doğruluğa ulaşmıştır \cite{tran_sentence-level_2024}. Sürekli (continuous) ve gerçek zamanlı TİD çalışmalarında ise 24 saatlik E-TSL veri seti üzerinde Çizge-Transformer (GNN-T) modeli eklemeli Türkçe yapısı nedeniyle \%3,49 BLEU-4 ve 22,93 ROUGE-L skorunda kalmış \cite{ozturk_e-tsl_2024}; IMU sensörlü bileklik tasarımı ise parmakları izleyemediği için 10 ifadede (\%92,5 doğruluk) sınırlı kalmıştır \cite{tas_gesture_2025}. Canlı kamera tabanlı TİD sistemlerinden Jessr \cite{refaei_deep_2025} 543 MediaPipe noktasını düz LSTM ile işleyerek AUTSL'de \%91 doğruluk elde etmiş ancak seslendirme (TTS) içermemiştir. 225 MediaPipe noktası ve Conv1D+Bi-LSTM+Attention kullanan bir diğer gerçek zamanlı TİD boru hattı ise $<$30 ms gecikmeyle \%95,8 kelime doğruluğu ve 0,89 BLEU skoru sunmuş, fakat cümle üretimi için bulut tabanlı LLM (DeepSeek) servisine bağımlı kalmıştır \cite{zafar_signs_2026}.
+
+\subsection{Giriş Modaliteleri, MediaPipe Kilit Nokta Budaması ve Normalizasyon}
+\label{subsec:yaklasim_2}
+
+İşaret dili tanıma sistemleri giriş modalitesine göre giyilebilir sensör, görünüm (RGB/RGB-D) ve iskelet (keypoint/landmark) tabanlı olmak üzere üçe ayrılmaktadır \cite{dakhare_survey_2024, b_comprehensive_2026, dewanto_scoping_2024}. Esneklik sensörleri ve IMU modüllerini (MPU-6050, ESP32) kullanan akıllı eldiven (\%92,8 doğruluk) \cite{s_sign_2026} ve bileklik (\%92,5 doğruluk) \cite{tas_gesture_2025} tasarımları aydınlatmadan bağımsız çalışsa da, harici donanım maliyeti, kalibrasyon ihtiyacı ve yüz/dudak bileşenlerini yakalayamama gibi kısıtlara sahiptir \cite{b_comprehensive_2026}. Görünüm tabanlı ve çok modlu (multimodal) sistemler ise yüksek hesaplama maliyeti yaratmaktadır. Örneğin RGB için ViViT, iskelet dizisi için Transformer ve eklem çizgesi için A3T-GCN kullanan üç dallı GSR-Fusion mimarisi WLASL100'de \%83,45 (WLASL300'de \%75,23, MS-ASL100'de \%84,31) \cite{vijitkunsawat_gsr-fusion_2025}, ResNet-50 ile MediaPipe el noktalarını birleştiren model ise Tay İşaret Dili'nde \%92,6 doğruluk \cite{vijitkunsawat_multimodal_2025} sağlamıştır; ancak çoklu derin ağların paralel çalışması CPU tabanlı gerçek zamanlı kullanımı zorlaştırmakta ve yeni işaretçilerde arka plan değişimlerinden etkilenmektedir \cite{vijitkunsawat_gsr-fusion_2025}. İran İşaret Dili (ISLR101) üzerinde yapılan karşılaştırmada, görünüm tabanlı MobileNetV2+Transformer \%97,01 doğruluk verirken, iskelet tabanlı ST-TR modeli \%94,02 doğruluğa yaklaşık 20 kat daha hızlı eğitim ve çıkarım süresiyle ulaşmıştır \cite{ranjbar_islr101_2025}. Benzer şekilde LSA64 veri setinde budanmış VGG görüntü ağı (\%95,50) ile MediaPipe tabanlı hafif 1B-CNN (\%94,91) neredeyse aynı doğruluğu çok daha düşük işlem yüküyle vermiş \cite{marais_evaluation_2022}; ASL harflerinde morfolojik gri görüntülerle \%85 olan CNN doğruluğu, MediaPipe iskelet çizimi eklendiğinde \%99,56'ya yükselmiştir \cite{singh_impact_2024}.
+
+Standart web kameralarından gerçek zamanlı 2B/3B koordinat kestirimi sağlayan MediaPipe çerçevesi, literatürde yaygın tercih edilen öznitelik çıkarıcı konumundadır \cite{dewanto_scoping_2024}. MediaPipe Hands el başına 21 eklem (iki el için 126 koordinat) üretirken \cite{rastogi_real-time_2025, chaudhari_lightweight_2026, xi_evaluating_2025, huang_taiwan_2025}, MediaPipe Holistic iki el (42), vücut duruşu (33) ve yüz ağından (468) oluşan toplam 543 anahtar noktayı (1629 koordinat + 33 poz görünürlük skoru = 1662 öznitelik) çıkarmaktadır \cite{gandhi_dynamic_2022, ganpatye_motion_2022, matveyas_research_2024, prince_makaton_2023, amrutkar_real-time_2025, refaei_deep_2025}. Ancak 468 yüz noktasının tamamını modele beslemek, gereksiz parametre yüküne ve yüzdeki mikro hareketlerin aşırı öğrenilmesine yol açmaktadır. Bu nedenle karmaşık yüz ağını eleyerek yalnızca el ve üst vücut duruşunu kapsayan 258 özniteliği \cite{jiang_enhancing_2023}, 225 noktayı \cite{zafar_signs_2026}, 86 noktayı \cite{min_closer_2025}, 68 noktayı \cite{laines_isolated_2023}, 46 noktayı (4 üst gövde pozu + 42 el eklemi; 2B koordinat düzleminde $46 \times 2 = 92$, 3B koordinat düzleminde ise $46 \times 3 = 138$ öznitelikli bir vektör dizisi) \cite{tran_sentence-level_2024, tran_continuous_2023} veya el ve ağız çevresindeki 31 bilgilendirici noktayı \cite{tran_anh_efficient_2025} seçen anatomik budama yaklaşımları, eğitim kararlılığını ve çıkarım hızını belirgin biçimde artırmaktadır.
+
+Kamera uzaklığı, işaretçinin ekrandaki konumu ve el boyutu farklarını gidermek için seçilen koordinatlara geometrik normalizasyon uygulanmaktadır. El eklemlerini bilek noktasına göre öteleyen, avuç içi düzlemine göre döndüren ve bilek--işaret parmağı MCP mesafesine bölerek ölçekleyen normalizasyon yöntemi, SEUCSLRD veri setinde doğruluğu \%72,5'ten \%92'ye çıkarmıştır \cite{long_sign_2023}. Minimum koordinat çıkarma (\%99,8 doğruluk) \cite{mendon_american_2025} ve Min-Max $[0, 1]$ ölçekleme \cite{ganpatye_motion_2022, reddy_real-time_2025} teknikleri de konum ve ölçek varyasyonlarını bastırmaktadır. Hızlı el hareketleri veya kısmi örtüşmeler (occlusion) nedeniyle MediaPipe'ın bazı karelerde kaçırdığı eklem noktaları ise sıfırla doldurma (zero-padding) \cite{ganpatye_motion_2022} veya komşu kare enterpolasyonu \cite{tran_sentence-level_2024} ile tamamlanmaktadır.
+
+\subsection{Uzamsal-Zamansal Çizge Evrişimli Ağlar (GCN ve ST-GCN) ile Topoloji Tasarımı}
+\label{subsec:yaklasim_3}
+
+İskelet koordinatlarını tek boyutlu düz bir vektöre (flattened vector) dönüştürerek işleyen modeller, eklemler arasındaki fiziksel komşuluk ve kinematik zincir bilgisini kaybetmektedir \cite{ozdemir_hand_2024, cui_spatialtemporal_2022}. Uzamsal-Zamansal Çizge Evrişimli Ağlar (ST-GCN), eklemleri düğüm (node), aynı karedeki anatomik kemikleri uzamsal kenar ve ardışık karelerdeki aynı eklem yörüngelerini zamansal kenar olarak tanımlayan bir çizge $G = (V, E)$ üzerinde; topolojik bağlantıları temsil eden komşuluk matrisi $A \in \mathbb{R}^{N \times N}$ ve girdi öznitelik tensörü $X \in \mathbb{R}^{T \times N \times C}$ (burada T ardışık video kare sayısını, N anatomik eklem düğümü sayısını ve C koordinat/güven kanalı boyutunu ifade etmektedir) aracılığıyla evrişim işletmektedir \cite{tran_anh_efficient_2025, parelli_spatio-temporal_2022, ozdemir_cross_2025}. Seçilmiş 31 kilit nokta üzerinde etiket yumuşatma destekli ST-GCN++ ve CTR-GCN modelleri, 2.000 sınıflı WLASL2000 veri setinde yalnızca iskelet verisiyle \%56,46 doğruluğa ulaşmıştır \cite{tran_anh_efficient_2025}. Canlı kamera akışında otomatik başlat-durdur segmentasyonlu CTR-GCN omurgasının, LSTM tabanlı modellere kıyasla hız değişimlerine karşı daha kararlı tahminler ürettiği \cite{agarwal_indian_2025}; 3B eklem rotasyonlarını işleyen modüle edilmiş ST-GCN ve esnetilebilir 3B evrişim birleşiminin ise Yunan İşaret Dili'nde (ITI GSL) işaretçiden bağımsız hata oranını \%53 azalttığı belirlenmiştir \cite{papadimitriou_sign_2023}.
+
+Klasik ST-GCN mimarisinin sabit komşuluk matrisi kısıtını aşmak üzere literatürde dört temel iyileştirme geliştirilmiştir (bkz. Tablo~\ref{tab:mimari_gruplar}):
+
+\begin{enumerate}
+  \item \textbf{Alt Çizge Ayrıştırması ve Öğrenilebilir El Topolojisi:} El ve üst gövdeyi kinesiyolojik farklılıklarına göre ayrı alt çizgelerde modelleyen STGT \cite{cui_spatialtemporal_2022}, sağ el, sol el, yüz/dudak ve gövdeyi bağımsız grup-özel GCN (group-specific GCN) dallarında işleyen CoSign \cite{jiao_cosign_2023} ve bölge duyarlı GCN \cite{tran_region-aware_2025}, eşzamanlı sinyallerin birbirini baskılamasını önlemektedir. Komşu parmak uçlarını doğrudan bağlayan el topolojisi \cite{ozdemir_hand_2024} ve eğitim sırasında öğrenilen güven maskelemeli el çizgesiyle NMFs-CSL'de \%80,5, MSASL100'de \%85,60 ve AUTSL'de \%96,66 doğruluk sağlayan CTR-GCN mimarisi \cite{qian_hand-aware_2025}, parmak hareketlerinin temsil gücünü artırmaktadır.
+  \item \textbf{Çoklu Akış (Multi-Stream) Füzyonu ve Dikkat Modülleri:} Eklem koordinatları (joint), kemik vektörleri (bone) ve kareler arası hareket (motion) akışlarının birleştirilmesi tanıma doğruluğunu yükseltmektedir \cite{zhai_isolated_2025, liu_multi-stream_2022, miah_sign_2024, gao_lgf-slr_2025, naz_mse-gcn_2025, qian_hand-aware_2025}. Dikey ve yatay iskelet yapılarına odaklanan Asimetrik Evrişimli Kanal Dikkat Modülü (ACCA) WLASL2000'de \%54,12 \cite{liu_multi-stream_2022}, 47 kilit noktalı çift akışlı kanal dikkatli GCN KSL-77'de \%99,87 \cite{shin_dynamic_2023}, tüm vücut ve hareket akışını işleyen kalıntı bağlantılı GCAR ağı ise WLASL'de \%90,31, PSL'de \%94,10 ve MSL'de \%99,75 \cite{miah_sign_2024} doğruluk sağlamıştır.
+  \item \textbf{Hafif Sıklet (Lightweight) Çizge Mimarileri:} Gerçek zamanlı çalışma için darboğaz (bottleneck) katmanları ve daraltılmış çizge evrişimleri kullanan SIGNGRAPH, LSA-64'te \%100 doğruluğa ulaşırken standart GCN'lere göre parametre sayısını 20 kat azaltmış ve çıkarım süresini 13,6 kat hızlandırmıştır \cite{naz_signgraph_2023}. Ayrıştırılabilir evrişim ve Uzamsal-Zamansal Eklem Parçası Dikkat (ST-JPA) kullanan MSE-GCN; düşük FLOP değeriyle WLASL-100'de \%85,27, WLASL-300'de \%81,59, WLASL-1000'de \%71,75, MINDS-Libras'ta \%97,44 ve LIBRAS-UFOP'ta \%88,59 doğruluk elde etmiştir \cite{naz_mse-gcn_2025}. Çoklu eklem ilişkilerini modelleyen hafif hiperçizge ağı 5,1M parametreyle \%77 üzeri doğruluk verirken \cite{tao_hypergraph-based_2026}, 68 MediaPipe noktasını DFS ile 2B ağaç görüntüsüne (TSSI) dönüştürüp DenseNet-121 ile işleyen yöntem 7,2M parametreyle WLASL-100'de \%81,47 ve LSM'de \%98,0 başarım göstermiştir \cite{laines_isolated_2023}.
+  \item \textbf{İskelet Veri Artırma ve Ön Eğitim:} Farklı örnekler arasında el ve yüz iskelet bölgelerini değiştiren Parça Karıştırma (SKIM) veri artırımı \cite{lin_skim_2024}, Yoğun Poz Karşılıklılığı (DPC) öz-denetimli ön eğitimi (WLASL1000'de \%83,2 Top-1) \cite{chawla_openhands_2026}, GCN tabanlı kodlayıcı-çözücü (\%70 çeviri doğruluğu) \cite{sharma_indian_2025} ve 10 katmanlı AAGCN çıktısını Electra NLP modeliyle doğrulayan yapı (doğruluğu \%78,72'den \%97,87'ye çıkaran) \cite{kumar_santhosh_signed_2022} iskelet modellerinin genelleme kapasitesini güçlendirmiştir.
+\end{enumerate}
+\subsection{Alternatif Mimarilerin (MLP, Klasik ML, LSTM/GRU, Transformer) Karşılaştırılması}
+\label{subsec:yaklasim_4}
+
+MediaPipe anahtar noktalarını işleyen alternatif derin öğrenme ve makine öğrenmesi modelleri; kare bazlı statik sınıflandırıcılar, tekrarlayan/evrişimli dizisel ağlar ve Transformer mimarileri olarak üç grupta toplanmaktadır (bkz. Tablo~\ref{tab:mimari_gruplar}):
+
+\begin{enumerate}
+  \item \textbf{Kare Bazlı İleri Beslemeli Ağlar ve Klasik Makine Öğrenmesi:} MediaPipe Hands (21 el noktası) koordinatlarını doğrudan sınıflandıran 7 katmanlı hafif DNN ASL alfabesinde \%94,88 (10 sınıflı özel sette \%98,77) \cite{siju_novel_2024}, Tam Bağlantılı Sinir Ağı (FCNN) \%97,25 \cite{dhiran_real-time_2025}, CNN sınıflandırıcıları \%91,55 \cite{austin_a_sign_2025} ve çift modlu hibrit CNN \%95,8 \cite{sowmya_hybrid_2026} doğruluk sağlamıştır. 15 kelimelik ISL setinde 8 katlı çapraz doğrulamalı AlexNet \%98,9 (\%99,16 F1) \cite{kushwaha_hand_2023}, 40 kelimede Standard Scaler + Random Forest \%99,777 \cite{g_real_2025}, normalize 42 el özniteliğinde 150 ağaçlı Random Forest \%99,8 \cite{mendon_american_2025}, OOB optimizasyonlu Random Forest $\sim$30 ms gecikmeyle \%90--95 \cite{reddy_real-time_2025} ve Gujarati İşaret Dili'nde MediaPipe-XGBoost 12 MB boyut ve 23 ms gecikmeyle \%94,03 (CNN-SVM \%99,7) \cite{gohil_comprehensive_2025} doğruluk vermiştir. Ancak TFLite MLP (\%90,6) \cite{rastogi_real-time_2025}, yerel dil sözlüklü TFLite MLP (\%86) \cite{thakur_sign_2025} ve MediaPipe Model Maker (\%83) \cite{eckardt-taing_real-time_2024} çalışmalarında görüldüğü üzere, bu modellerin zamansal hafızası yoktur; durağan harfleri ('S', 'T') tanıyabilseler de hareket yörüngesi gerektiren dinamik işaretleri ('J', 'Z' ve hareketli kelimeler) sınıflandıramamaktadır \cite{rastogi_real-time_2025, eckardt-taing_real-time_2024}.
+  \item \textbf{Tekrarlayan Sinir Ağları (RNN, LSTM, GRU) ve 1B-CNN Hibritleri:} ASL üzerinde geleneksel modeller (KNN, SVM, LR) \%75--80 ve YOLOv5+SVM \%81,16 doğrulukta kalırken, zamansal bağımlılıkları öğrenen SVM+LSTM hibriti \%98,01 doğruluğa ulaşmıştır \cite{n_unveiling_2024}. 30 karelik MediaPipe dizilerini işleyen sıralı LSTM modelleri; 7 dinamik kelimede \%98,95 \cite{gandhi_dynamic_2022}, 40 ISL kelimesinde (1.200 video) \%92,0 (\%90,94 F1) \cite{ganpatye_motion_2022}, canlı kamerada \%96,4 (çevrimdışı \%100) \cite{shinde_sign_2024}, OBS sanal kamera entegrasyonunda \%90--94 \cite{senanayaka_continuous_2022} ve 26 ASL harfinde \%97 \cite{huu_designing_2023} doğruluk üretmiştir. 1662 Holistic özniteliği üzerinde yapılan karşılaştırmada GRU \%94,4 ile en yüksek doğruluğu verirken, SimpleRNN $\sim$154.000 parametreyle (\%91,6 doğruluk) en düşük işlem yükünü sunmuştur \cite{prince_makaton_2023}. Evrişimli-tekrarlayan hibritlerde ise CNN-LSTM 15,48 FPS hızda \%98 \cite{naidu_sign_2026}, Çok Ölçekli CNN + öz-dikkatli BiLSTM 25--30 FPS hızda \%98,57 (0,99 F1) \cite{m_deep_2025} ve 80 karelik 126 el özniteliğini işleyen 1B-CNN + Bi-GRU modeli 1,4 MB boyut ve 5,57 ms gecikmeyle \%99,31 doğruluk (GRU: \%96,97 / 1,85 ms; Transformer: \%96,42) \cite{chaudhari_lightweight_2026} sağlamıştır. Temel kısıt olarak, düzleştirilmiş koordinat vektörü kullanan LSTM/GRU modelleri eklemler arası uzamsal komşuluk topolojisini koruyamadığından, A/E/S/O gibi yumruk formlarını \cite{huu_designing_2023} ve benzer yörüngeli kelimeleri ('me', 'address', 'today', 'you') \cite{ganpatye_motion_2022} birbirine karıştırmaktadır.
+  \item \textbf{Öz-Dikkat (Self-Attention) ve Transformer Mimarileri:} 258 el ve duruş özniteliği üzerinde Çok Kafalı Öz-Dikkat modeli, WLASL-10 veri kümesinde \%59,0 doğruluk sağlayarak LSTM (\%32,6) ve BiLSTM (\%29,2) ağlarını geride bırakmıştır \cite{jiang_enhancing_2023}. ASL A--J harflerinde LSTM, 1B-CNN ve Transformer \%100 doğruluğa ulaşmış, ancak Transformer 100 epokta en hızlı yakınsamayı göstermiştir \cite{xi_evaluating_2025}. Cümle düzeyinde 32 yamalı ST-Transformer (STTN) 40 Nepal İşaret Dili tümcesinde \%20,23 WER \cite{bhusal_sentence-level_2024}, CNN-ViT hibriti 65 cümlelik ISL-CSLRT setinde \%72,9 doğruluk \cite{kalagudi_harnessing_2025} ve anahtar geçiş karelerini ağırlıklandıran TANet $\sim$48 FPS hızda RWTH-PHOENIX-2014T üzerinde \%91,4 (WLASL100: \%85,2, IsoGD: \%92,6) \cite{poonguzhali_sign_2026} başarım vermiştir. Tayvan İşaret Dili'nde (126 boyutlu 3B el vektörü) öz-dikkatli GRU modeli, yeni katılımcıları ölçen GroupKFold testinde \%99,02 doğrulukla Bi-LSTM'yi geçmiştir \cite{huang_taiwan_2025}. Buna karşın CNN+BiLSTM, ST-GCN ve ViViT karşılaştırmasında \cite{s_vision-based_2025}, saf görüntü Transformer modellerinin kişiler arası (inter-person) varyasyonlarda yüksek parametre sayısı nedeniyle aşırı öğrenmeye eğilimli olduğu belirlenmiştir.
+\end{enumerate}
+\subsection{Kesintisiz Akış Kontrolü, Kayan Pencere ve Asenkron TTS Entegrasyonu}
+\label{subsec:yaklasim_5}
+
+Gerçek zamanlı kamera akışında işaret başlangıç/bitiş sınırlarının belirsizliği, işaretler arası geçiş hareketleri (co-articulation / epenthesis), uçtan uca gecikme (latency) ve seslendirme (TTS) sırasında kamera döngüsünün kilitlenmesi (frame blocking) temel sistem mühendisliği problemleridir (bkz. Tablo~\ref{tab:gercek_zamanli}).
+
+Kesintisiz (continuous) tanıma çalışmalarında; 3B duruş (ExPose), optik akış ve görünüm akışlarını üç paralel ST-GCN + BiLSTM ve CTC hizalamasıyla işleyen model CSL veri setinde \%1,48 WER elde etmiştir \cite{parelli_spatio-temporal_2022}. Yalnızca iskelet verisi kullanan grup bazlı CoSign mimarisi PHOENIX14 ve CSL-Daily üzerinde eğitim maliyetini düşürerek SOTA sonuçlar üretmiş \cite{jiao_cosign_2023}; 86 MediaPipe noktası üzerinde kare düşürme (downsampling) ve kısa vadeli tahmin düzenlileştirmesi eklenen CoSign+BiLSTM modeli ise MSLR 2025 yarışmasında işaretçiden bağımsız \%7,4 WER (görülmemiş cümlede \%28,2 WER) ile birinci olmuştur \cite{min_closer_2025}. Vücudu 4 bölgeye (sağ el, sol el, dudak, gövde) ayıran GCN ve permütasyon çözücülü Transformer ise Isharah veri setinde WER oranını \%13,5'e (GNN topluluğuyla \%9,6'ya) indirmiştir \cite{tran_region-aware_2025}. Canlı kamera akışında geçiş hareketlerini süzmek için A-STRAP + GCN + LSTM modeli 45 FPS hızda \%95,1 doğruluk \cite{athinarayanan_real-time_2026}, 46 MediaPipe eklemi üzerinde örtüşen kayan pencere (sliding window) kullanan TDCNN-LSTM \%99,5 doğruluk \cite{tran_continuous_2023} ve 0,4--0,7 saniyelik çoklu pencere ortalama filtresi 15 ms gecikmeyle 0,883 BLEU (0,081 WER) \cite{tran_sentence-level_2024} sağlamıştır. 1662 MediaPipe özniteliği ve LSTM kullanan bir diğer sistemde ise 36 boş kare / 24 aktif karelik tampon gecikme mekanizması ve Markov zincirleriyle hareket çakışmaları engellenerek \%91,1 test doğruluğu elde edilmiştir \cite{matveyas_research_2024}.
+
+Tanınan kelimelerin cümleye ve sese (TTS) dönüştürülmesinde bulut tabanlı ve yerel yaklaşımlar ayrışmaktadır (bkz. Tablo~\ref{tab:gercek_zamanli}). 126 MediaPipe el vektörünü Transformer ile gloss dizisine çevirip ince ayarlı GPT-4o mini ile cümleye dönüştüren sistem SIGNUM'da \%92,93 cümle doğruluğu (canlı simülasyonda \%84,14) \cite{goncalves_continuous_2025}, sıkıştırılmış CNN (\%97,6 doğruluk, 22--27 ms gecikme) çıktısını LLM API'sine bağlayan sistem ise çok dilli ses çıktısı \cite{g_s_llm-powered_2026} üretmiştir; ancak bulut API bağımlılığı internet zorunluluğu ve gizlilik kısıtı doğurmaktadır. Yerel çözümlerde ise 2 katmanlı LSTM (\%90 kelime doğruluğu) ardına eklenen kural/dilbilgisi modülü acil durum cümlelerinde çevrimdışı \%81 başarı sağlamış \cite{samaksaman_thai_2026}; TFLite MobileNetV2 (\%80,5 doğruluk) \cite{balamurugan_real-time_2025}, Edge Impulse FOMO (\%96 doğruluk, \%97,5 F1, LCD+TTS) \cite{d_intelligent_2025} ve INT8 nicemlemeli (quantized) CNN-LSTM modelleri harici GPU gerektirmeden yalnızca CPU üzerinde statik jestlerde 4,9 MB boyutla 80 FPS (\%98,5), dinamik kelimelerde 12,1 MB boyutla 35 FPS (\%93,7) hıza ulaşmıştır \cite{kumar_lightweight_2026}.
+
+Uçtan uca TTS entegrasyonunda; görüntü tabanlı ağır VGG19 + Google TTS + 2B avatar sisteminde kare gecikmesi 400 ms (2,5 FPS, \%97,8 doğruluk) \cite{revathy_translator_2025} ve CNN + hibrit TCN + perde ayarlı TTS sisteminde $<$500 ms (\%97--98 doğruluk) \cite{ananthajothi_sign_2025} iken, kare atlama (frame skipping) kullanan MediaPipe + Google TTS sisteminde gecikme 150 ms'den 90 ms'ye (\%92,4 doğruluk) inmiştir \cite{madhu_real_2025}. Ayrıca ResNet-LSTM + Grad-CAM XAI + TTS sistemi 170 MB bellekle 40 FPS hızda \cite{ka_optimized_2025}, MediaPipe Holistic + Bi-LSTM + çevrimdışı Pyttsx3 sistemi ise $<$200 ms uçtan uca gecikmeyle (\%95,3 doğruluk) \cite{amrutkar_real-time_2025} çalışmıştır. Mimari modülerlik açısından girdi, çıkarım ve TTS servislerini mikroservis olarak ayıran (\%88 doğruluk) \cite{potey_sign_2025}, Flask/MongoDB tabanlı çift yönlü ($>$25 FPS, $>$\%95 doğruluk) \cite{c_ai-powered_2026}, Raspberry Pi + ses API tabanlı (\%98,87 CSL) \cite{he_ai_2023}, MediaPipe + ST-GAT + TTS tabanlı (\%95,8 doğruluk, 5 sınıf) \cite{reddy_sign_2025} ve MobileNet + Speech API tabanlı (\%97,9 doğruluk) \cite{a_real-time_2024} sistemler geliştirilmiştir. Burada masaüstü uygulamaları için en kritik mühendislik bulgusu, Pyttsx3 gibi C-bağımlı çevrimdışı TTS motorları ana görüntü işleme döngüsünde (main thread) senkron çalıştırıldığında seslendirme tamamlanana kadar OpenCV kamera yakalama döngüsünün donmasıdır (frame blocking); TTS sentezleme modülünün OpenCV kamera yakalama döngüsünü dondurmayan ayrı bir arka plan iş parçacığında (threading / queue) çalıştırılması bu kilitlenmeyi önleyerek 10--50 ms gecikmeyle \%96,16 canlı test başarısı sağlamaktadır \cite{nugraha_sign_2026}.
+
+\section{Karşılaştırmalı Analiz ve Sentez Tabloları}
+\label{sec:karsilastirmali_analiz}
+
+İncelenen 92 çalışma; projemizde hedeflenen çözüm kriterleri olan (1) İskelet Budama ve Geometrik Normalizasyon, (2) Kinematik Çizge Topolojisi (ST-GCN), (3) Gecikme (ms), Hız (FPS) ve Bellek Yükü, (4) Canlı Akış (Co-articulation) ve Asenkron Çevrimdışı TTS ile (5) Temel Kısıtlar (Limitations) ekseninde karşılaştırılmıştır. Tablo~\ref{tab:tid_karsilastirma}'de doğrudan TİD odaklı çalışmalar, Tablo~\ref{tab:mimari_gruplar}'te literatürdeki yedi ana model ailesi, Tablo~\ref{tab:gercek_zamanli}'te ise gerçek zamanlı sistemlerin gecikme, boyut ve TTS eşzamanlılık metrikleri önerilen tez sistemiyle kıyaslanarak sunulmuştur.
+
+\begin{table}[H]
+\centering
+\caption{Türk İşaret Dili (TİD) Çalışmalarının Projemizin Çözüm Kriterleri, Gecikme ve Kısıtlar (Limitations) Ekseninde Karşılaştırılması}
+\label{tab:tid_karsilastirma}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Çalışma ve Veri Seti} & \textbf{İskelet Budama ve Normalizasyon} & \textbf{Uzamsal-Zamansal Mimari ve Çizge Topolojisi} & \textbf{Başarım, Gecikme (ms) ve Boyut / Parametre} & \textbf{Canlı Akış Kontrolü ve TTS Seslendirme} & \textbf{Temel Kısıt (Limitation) ve Projemizdeki Çözüm Karşılığı} \\
+  \midrule
+  \rowcolor{rowgray} \textbf{Sincan ve Keleş, 2020 \cite{sincan_autsl_2020} (AUTSL - 226 sınıf)} & Yok (Ham RGB + Kinect v2 derinlik/iskelet) & 2B CNN (ResNet) + FPM + Bi-LSTM + Attention (Çizge yok) & Rastgele: \%95,95 Top-1; İşaretçiden bağımsız: \%62,02 Top-1 & Çevrimdışı video; Akış ve TTS yok & Kısıt: RGB modelde arka plan ezberleme (-\%33,93 düşüş). Çözüm: MediaPipe iskelet + ST-GCN. \\
+  \textbf{Özdemir vd., 2024 \cite{ozdemir_hand_2024} (AUTSL, BosphorusSign22k)} & 2B el odaklı eklem seçimi (DIP, PIP, MCP) & ST-GCN + LSTM (Komşu parmak uçlarını bağlayan el çizgesi) & AUTSL: \%87,95 Top-1 doğruluk & Çevrimdışı video; Akış ve TTS yok & Kısıt: Canlı kamera akışı ve Türkçe TTS yok. Çözüm: Kayan pencere + asenkron TTS entegrasyonu. \\
+  \rowcolor{rowgray} \textbf{Zhai vd., 2025 \cite{zhai_isolated_2025} (AUTSL - 226 sınıf)} & İskelet (Eklem, kemik ve hareket - 4 akış) & WT-GCN (Wavelet + TCN + GCN) + Heterojen Dikkat & AUTSL: \%96,34 (4 akış); \%93,89 (Kemik hareketi) & Çevrimdışı video; Akış ve TTS yok & Kısıt: 4 akışlı ağır yapı ve canlı TTS arayüzü eksikliği. Çözüm: Darboğaz katmanlı hafif ST-GCN. \\
+  \textbf{Gao vd., 2025 \cite{gao_lgf-slr_2025} (AUTSL, WLASL2000, SLR500)} & Sağ/sol el yerel ve üst gövde küresel ayrımı & LGF-SLR (Yerel-Küresel GCN + Bayes ağırlık optimizasyonu) & AUTSL: \%95,93; WLASL2000: \%52,74; SLR500: \%98,42 & Çevrimdışı video; Akış ve TTS yok & Kısıt: Yalnızca çevrimdışı izole test. Çözüm: Canlı masaüstü akış kontrolü ve yerel TTS. \\
+  \rowcolor{rowgray} \textbf{Özdemir vd., 2025 \cite{ozdemir_cross_2025} (AUTSL, BosphorusSign22k)} & 2B el ve üst vücut kilit noktaları & ST-GCN + Cross-Attention + LSTM (Çoklu ipucu füzyonu) & El topolojisi + Cross-Attention ile +\%1--3 artış & Çevrimdışı video; Akış ve TTS yok & Kısıt: Uçtan uca masaüstü ve seslendirme hattı yok. Çözüm: Multi-threaded Pyttsx3 masaüstü sistemi. \\
+  \textbf{Qian vd., 2025 \cite{qian_hand-aware_2025} (AUTSL, MSASL100)} & Güven skorlu eklem ve kare maskeleme & CTR-GCN + Öğrenilebilir uyarlanabilir el çizgesi & AUTSL: \%96,66; 2,21M param.; 1,94 ms çıkarım & Çevrimdışı test; Akış ve TTS yok & Kısıt: İzole sınıflandırma; Türkçe TTS yok. Çözüm: 1,94 ms hafif çizge yapısının canlı TTS'e bağlanması. \\
+  \rowcolor{rowgray} \textbf{Chawla vd., 2026 \cite{chawla_openhands_2026} (AUTSL100, WLASL1000)} & MediaPipe Holistic 3B iskelet normalizasyonu & OpenHands: DPC öz-denetimli ayrıştırılmış SL-GCN & AUTSL100: \%88,1 Top-1 (\%97,8 Top-5); WLASL1000: \%83,2 & Çevrimdışı test; TTS yok & Kısıt: AUTSL'in yalnız 100 sınıfında test edilmiş. Çözüm: 226 sınıflı tam AUTSL ve yerel TTS. \\
+  \textbf{Tran vd., 2024 \cite{tran_sentence-level_2024} (AUTSL, WLASL100, Cümle)} & MediaPipe budama: 46 nokta (4 üst gövde + 42 el) + enterpolasyon & Time-Distributed CNN + 2B CNN (Çizge topolojisi yok) & AUTSL: \%96,93; WER: 0,081; 15 ms / pencere (GTX 1650) & 0,4--0,7 sn çoklu kayan pencere; TTS yok & Kısıt: Çizge topolojisi (ST-GCN) ve Türkçe TTS yok. Çözüm: 46 nokta budama + ST-GCN + TTS. \\
+  \rowcolor{rowgray} \textbf{Öztürk ve Keleş, 2024 \cite{ozturk_e-tsl_2024} (E-TSL - 24 saat)} & RGB + MediaPipe iskelet çıkarımı & P2T-T (Poz-Metin) ve GNN-T (Çizge-Transformer) & GNN-T: 22,93 ROUGE-L; \%3,49 BLEU-4 & Sürekli video çevirisi; TTS yok & Kısıt: Eklemeli Türkçe nedeniyle düşük BLEU (\%3,49). Çözüm: Yüksek doğruluklu kelime/ibare + yerel kural. \\
+  \textbf{Şero vd., 2025 \cite{sero_turkish_2025} (BosphorusSign22k)} & RGB el/yüz kesitleri + 2B/3B poz ısı haritası & Öz-denetimli DINO + 3B ResNet18 + LSTM & \%91,71 Top-1 doğruluk & Çevrimdışı video; Akış ve TTS yok & Kısıt: 3B ResNet ve ısı haritası CPU için ağır. Çözüm: Doğrudan koordinat işleyen hafif ST-GCN. \\
+  \rowcolor{rowgray} \textbf{Erkuş ve Kaya, 2026 \cite{erkus_vision_2026} (TİD 28 Harf)} & Yok (Ham RGB el görüntüsü) & İnce ayarlı Vision Transformer (ViT) & \%99,55 doğruluk; \%99,54 F1-skoru & Durağan görsel; Akış ve TTS yok & Kısıt: Yalnızca statik harfleri tanır, zamansal akış yok. Çözüm: Dinamik kelimeler için ST-GCN. \\
+  \textbf{Özkan vd., 2024 \cite{ozkan_turkish_2024} (AUTSL)} & MediaPipe poz dizileri + referans görsel & Koşullu GAN (cGAN) + U-Net üretici & 34,94 PSNR; 0,84 SSIM; 96,36 FID & Video üretim odaklı; Tanıma/TTS yok & Kısıt: Tanıma değil sentezleme modeli. Çözüm: MediaPipe pozlarının tanıma hattında kullanımı. \\
+  \rowcolor{rowgray} \textbf{Zafar vd., 2026 \cite{zafar_signs_2026} (Ankara Üniv. TİD + Canlı)} & MediaPipe budama: 225 anahtar nokta (3B) & Conv1D + Bi-LSTM + Attention (Çizge topolojisi yok) & \%95,8 kelime doğruluğu; 0,89 BLEU; $<$30 ms gecikme & Zamansal tekil filtre + DeepSeek LLM; TTS yok & Kısıt: Düz vektör (ST-GCN yok) ve bulut LLM bağımlılığı. Çözüm: ST-GCN + çevrimdışı yerel TTS. \\
+  \textbf{Taş vd., 2025 \cite{tas_gesture_2025} (Özel TİD - 10 ifade)} & Giyilebilir IMU bileklik + Gauss gürültü artırma & SVM, XGBoost ve LSTM zaman serisi modelleri & LSTM: \%92,5 doğruluk (10 temel ifade) & Sensör akışı; TTS yok & Kısıt: Harici bileklik şartı; parmakları göremez. Çözüm: Standart kameradan 42 el + gövde izleme. \\
+  \rowcolor{rowgray} \textbf{Refaei vd., 2025 \cite{refaei_deep_2025} (AUTSL ve WLASL - Jessr)} & Budama yok: MediaPipe Holistic 543 nokta (1662 öznitelik) & Yığılmış (Stacked) düz LSTM (Çizge topolojisi yok) & AUTSL: \%91; WLASL: \%90 ($>$0,90 F1) & Masaüstü canlı kamera; Türkçe TTS yok & Kısıt: 543 noktada yüz gürültüsü, düz LSTM ve TTS eksikliği. Çözüm: Budanmış ST-GCN + asenkron TTS. \\
+  \midrule
+  \textbf{Bu Tez Çalışması (Önerilen Sistem --- KNCO-1027)} & \textbf{MediaPipe anatomik budama (2 el + üst gövde) \& bilek/omuz normalizasyonu} & \textbf{Çok akışlı (eklem-kemik-hareket) hafif ST-GCN el-gövde çizge topolojisi} & \textbf{AUTSL (226 sınıf) eğitimi; $<$30 ms gecikme, $>$30 FPS, $<$15 MB CPU uyumlu hafif model} & \textbf{Örtüşen kayan pencere kararlılık filtresi + Arka plan iş parçacıklı (threading/queue) Pyttsx3 TTS} & \textbf{TİD'de yüksek doğruluklu ST-GCN topolojisini, co-articulation filtresini ve kamera dondurmayan çevrimdışı TTS'i birleştiren ilk bütünleşik masaüstü sistem.} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Literatürdeki Mimari Yaklaşım Gruplarının Yapısal Kısıtlar (Limitations), Gecikme ve Projemizin Çözüm Kriterleri Ekseninde Karşılaştırılması}
+\label{tab:mimari_gruplar}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Yaklaşım Grubu ve Kaynaklar} & \textbf{Uzamsal Topoloji ve Zamansal Hafıza} & \textbf{Başarım ve Gecikme / Hız (ms / FPS / MB)} & \textbf{İşaretçiden Bağımsız Genelleme ve Gürültü Direnci} & \textbf{Literatürde Tespit Edilen Temel Kısıtlar (Limitations)} & \textbf{Projemizde Uygulanan Mühendislik Çözümü} \\
+  \midrule
+  \rowcolor{rowgray} \textbf{1. İskelet ve Çizge Evrişimli Ağlar (GCN / ST-GCN / CTR-GCN / Hiperçizge) \cite{tran_anh_efficient_2025, zhai_isolated_2025, ozdemir_hand_2024, tao_hypergraph-based_2026, chawla_openhands_2026, sharma_indian_2025, liu_multi-stream_2022, agarwal_indian_2025, lin_skim_2024, kumar_santhosh_signed_2022, papadimitriou_sign_2023, miah_sign_2024, gao_lgf-slr_2025, ozdemir_cross_2025, naz_signgraph_2023, naz_mse-gcn_2025, qian_hand-aware_2025, laines_isolated_2023}} & Fiziksel eklem-kemik komşuluğunu (uzamsal) ve kareler arası yörüngeyi (zamansal) birlikte korur. & AUTSL: \%87,95--96,66; WLASL2000: \%52,74--56,46; LSA64: \%100; Gecikme: $\sim$1,94 ms (2,21M--7,2M param.) & Arka plan ve ışıktan tam bağımsız; darboğaz katmanlarıyla 20x az parametre, 13,6x hızlı çıkarım \cite{naz_signgraph_2023}. & Tam vücut (543 nokta) çizgesinde parmak bilgisinin zayıflaması \cite{ozdemir_hand_2024}; 4 akışlı ağır modellerin canlı masaüstü TTS arayüzüne entegre edilmemiş olması. & Yoğun yüz ağını budayarak el içi (DIP, PIP, MCP) ve el-gövde etkileşimini koruyan darboğaz katmanlı hafif ST-GCN topolojisi. \\
+  \textbf{2. MediaPipe + Klasik ML ve İleri Beslemeli Hafif Ağlar (MLP / FCNN / DNN / RF / XGBoost) \cite{rastogi_real-time_2025, singh_impact_2024, sowmya_hybrid_2026, kushwaha_hand_2023, austin_a_sign_2025, siju_novel_2024, g_real_2025, gohil_comprehensive_2025, dhiran_real-time_2025, marais_evaluation_2022, eckardt-taing_real-time_2024, mendon_american_2025, reddy_real-time_2025}} & Uzamsal çizge topolojisi ve zamansal hafıza (temporal memory) yoktur; tekil kare vektörü işler. & Statik / Küçük Set: \%83,0--99,8; LSA64 (1B-CNN): \%94,91; Gecikme: 10--30 ms; Boyut: 1,4--12 MB. & Konum/ölçek normalizasyonuyla CPU üzerinde yüksek FPS ve düşük bellek tüketimi. & Zamansal hafıza olmadığı için 'J' ve 'Z' gibi dinamik harflerde ve hareketli TİD kelimelerinde başarısızlık \cite{rastogi_real-time_2025, eckardt-taing_real-time_2024}; dar kelime dağarcığı sınırı. & Tekil kare sınıflandırması yerine kayan pencere dizilerini zamansal çizge evrişimiyle (ST-GCN) modelleme. \\
+  \rowcolor{rowgray} \textbf{3. MediaPipe + Ardışık Derin Öğrenme (RNN / LSTM / Bi-LSTM / GRU / CNN-LSTM) \cite{gandhi_dynamic_2022, long_sign_2023, ganpatye_motion_2022, chaudhari_lightweight_2026, shinde_sign_2024, m_deep_2025, naidu_sign_2026, huu_designing_2023, n_unveiling_2024, prince_makaton_2023, kumar_lightweight_2026, amrutkar_real-time_2025, refaei_deep_2025}} & Zamansal hafıza vardır; ancak eklemleri düz vektöre (126--1662 öznitelik) indirgediği için uzamsal topoloji kaybolur. & Küçük/Orta Set (7--40 sınıf): \%91,6--100; AUTSL (LSTM): \%91,0; Hız: 15--80 FPS (INT8 CPU ile \cite{kumar_lightweight_2026}). & INT8 nicemleme ve 1B-CNN öznitelik süzme ile CPU üzerinde 1,4--12,1 MB boyutta çalışabilme \cite{chaudhari_lightweight_2026, kumar_lightweight_2026}. & Düzleştirilmiş vektör nedeniyle ince parmak geometrisinin kaybı; A/E/S/O yumruk formlarında \cite{huu_designing_2023} ve benzer yörüngeli kelimelerde \cite{ganpatye_motion_2022} karışıklık. & Düzleştirilmiş LSTM yerine eklemler arası anatomik komşuluk matrisini koruyan ST-GCN + zamansal dikkat yapısı. \\
+  \textbf{4. Transformer ve Öz-Dikkat (Self-Attention) Mimarileri \cite{cui_spatialtemporal_2022, shin_dynamic_2023, s_vision-based_2025, poonguzhali_sign_2026, xi_evaluating_2025, jiang_enhancing_2023, bhusal_sentence-level_2024, ranjbar_islr101_2025, huang_taiwan_2025, kalagudi_harnessing_2025, erkus_vision_2026}} & Uzun menzilli zamansal ilişkileri paralel yakalar; saf Transformer'da yerel kinematik önyargı zayıftır. & WLASL-10: \%59,0 (LSTM \%32,6 \cite{jiang_enhancing_2023}); KSL-77: \%99,87 \cite{shin_dynamic_2023}; GroupKFold: \%99,02 \cite{huang_taiwan_2025}; ST-TR: \%94,02 (20x hızlı \cite{ranjbar_islr101_2025}). & Seçilmiş iskelet noktaları üzerinde hızlı yakınsama ve yeni katılımcılara (GroupKFold) yüksek genelleme. & Saf görüntü Transformer'larında (ViViT) yüksek hesaplama yükü ve kişiler arası (inter-person) varyasyonlarda aşırı öğrenme eğilimi \cite{s_vision-based_2025}. & Saf Transformer yerine ST-GCN omurgasını hafif kanal/zaman dikkat mekanizmalarıyla destekleme. \\
+  \rowcolor{rowgray} \textbf{5. Kesintisiz (Continuous) ve Cümle Düzeyinde Tanıma (CSLR) \cite{parelli_spatio-temporal_2022, athinarayanan_real-time_2026, jiao_cosign_2023, tran_region-aware_2025, goncalves_continuous_2025, tran_sentence-level_2024, tran_continuous_2023, samaksaman_thai_2026, matveyas_research_2024, min_closer_2025, ozturk_e-tsl_2024, zafar_signs_2026}} & Grup bazlı GCN, kayan pencere, tampon kareler ve CTC / permütasyon çözücülerle dizi modelleme. & CSL WER: \%1,48 \cite{parelli_spatio-temporal_2022}; MSLR WER: \%7,4 \cite{min_closer_2025}; Isharah WER: \%9,6 \cite{tran_region-aware_2025}; SIGNUM: \%92,93 \cite{goncalves_continuous_2025}; E-TSL BLEU-4: \%3,49 \cite{ozturk_e-tsl_2024}. & Kayan pencere ortalama filtresi ve aktif/boş kare tamponlamayla geçiş hareketlerini (co-articulation) süzme. & Bulut LLM (GPT-4o, DeepSeek) kullanan sistemlerde çevrimdışı çalışamama ve gizlilik riski \cite{goncalves_continuous_2025, zafar_signs_2026}; optik akış/CTC'de yüksek gecikme. & Bulut API gerektirmeyen örtüşen kayan pencere kararlılık filtresi, boş kare tamponlama ve yerel dilbilgisi kuralları. \\
+  \textbf{6. Gerçek Zamanlı Çeviri ve Ses Sentezi (TTS) Sistemleri \cite{ananthajothi_sign_2025, balamurugan_real-time_2025, potey_sign_2025, reddy_sign_2025, g_s_llm-powered_2026, thakur_sign_2025, c_ai-powered_2026, senanayaka_continuous_2022, he_ai_2023, ka_optimized_2025, nugraha_sign_2026, d_intelligent_2025, madhu_real_2025, amrutkar_real-time_2025, revathy_translator_2025, a_real-time_2024}} & Çoğunlukla düz CNN/LSTM/RF tabanlı sınıflandırma ardına TTS motoru bağlanır. & Doğruluk: \%80,5--98,87; Gecikme: 10--200 ms (iskelet) vs. 400--500 ms (ağır VGG19/TCN \cite{ananthajothi_sign_2025, revathy_translator_2025}); Hız: 25--40 FPS. & Arka plan iş parçacığı (threading/queue) ile kamera akışını dondurmadan çevrimdışı Pyttsx3 seslendirme \cite{nugraha_sign_2026}. & Senkron TTS çağrılarında kamera donması (frame blocking) \cite{nugraha_sign_2026}; çalışmaların 5--26 sınıflı basit ASL/ISL setlerinde kalması; TİD ST-GCN+TTS olmaması. & TİD (AUTSL) ST-GCN modelini OpenCV kamerayı dondurmayan arka plan iş parçacıklı (threading/queue) çevrimdışı Türkçe TTS ile bütünleştirme. \\
+  \rowcolor{rowgray} \textbf{7. Çok Modlu (Multimodal), Giyilebilir Sensör ve Derlemeler \cite{dakhare_survey_2024, b_comprehensive_2026, vijitkunsawat_gsr-fusion_2025, dewanto_scoping_2024, vijitkunsawat_multimodal_2025, s_sign_2026, tas_gesture_2025}} & Sensör zaman serileri veya 3 dallı (RGB + İskelet + Çizge) derin füzyon ağları. & GSR-Fusion WLASL100: \%83,45 \cite{vijitkunsawat_gsr-fusion_2025}; TSL Füzyon: \%92,6 \cite{vijitkunsawat_multimodal_2025}; Eldiven: \%92,8 \cite{s_sign_2026}; TİD Bileklik: \%92,5 \cite{tas_gesture_2025}. & Zorlu aydınlatma altında sensör dayanıklılığı; literatürdeki MediaPipe eğilimlerinin tespiti \cite{dakhare_survey_2024, b_comprehensive_2026, dewanto_scoping_2024}. & Eldiven/bileklikte donanım maliyeti, ergonomi kısıtı ve yüz/parmak kaybı \cite{b_comprehensive_2026, s_sign_2026, tas_gesture_2025}; 3 dallı RGB füzyonunda aşırı GPU yükü \cite{vijitkunsawat_gsr-fusion_2025}. & Harici sensör ve ham RGB kullanmadan, standart web kamerasından yalnızca normalize iskelet koordinatlarıyla mahremiyet korumalı çalışma. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Gerçek Zamanlı Sistemlerde Gecikme (Latency), Hız (FPS), Boyut, Akış Kontrolü ve TTS Eşzamanlılık Kısıtlarının Karşılaştırılması}
+\label{tab:gercek_zamanli}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Çalışma} & \textbf{Giriş Boyutu ve Sınıflandırma Modeli} & \textbf{Çıkarım Gecikmesi (ms) ve Hız (FPS)} & \textbf{Model Boyutu / Bellek Yükü} & \textbf{Geçiş Hareketi (Co-articulation) ve TTS Eşzamanlılığı} & \textbf{Sahadaki Mühendislik Kısıtı (Limitation) ve Sistemimizdeki Çözümü} \\
+  \midrule
+  \rowcolor{rowgray} \textbf{Qian vd., 2025 \cite{qian_hand-aware_2025}} & İskelet (3 akış) + Maskeli CTR-GCN (AUTSL) & 1,94 ms / örnek & 2,21 M Parametre & Akış filtresi yok --- TTS Yok & Kısıt: Yalnızca çevrimdışı izole çıkarım. Çözüm: Canlı kamera ve Türkçe TTS entegrasyonu. \\
+  \textbf{Chaudhari vd., 2026 \cite{chaudhari_lightweight_2026}} & MediaPipe (126 el) + 1B-CNN + Bi-GRU & 5,57 ms (GRU: 1,85 ms) & 1,4 MB & 80 kare sabit pencere --- TTS Yok & Kısıt: Yalnız el noktaları (üst gövde yok) ve TTS yok. Çözüm: El+üst gövde ST-GCN + TTS. \\
+  \rowcolor{rowgray} \textbf{Tran vd., 2024 \cite{tran_sentence-level_2024}} & MediaPipe (46 nokta) + TD-CNN + 2B CNN & $\sim$15 ms / pencere & Hafif İskelet Ağı & 0,4--0,7 sn çoklu kayan pencere --- TTS Yok & Kısıt: Çizge topolojisi ve seslendirme yok. Çözüm: Çoklu pencere filtresinin ST-GCN ve TTS ile birleşimi. \\
+  \textbf{Gohil vd., 2025 \cite{gohil_comprehensive_2025}} & MediaPipe + XGBoost (GSL) & 23 ms & 12,0 MB & Tekil kare (Hafızasız) --- TTS Yok & Kısıt: Zamansal akış hafızası ve TTS yok. Çözüm: Zamansal çizge evrişimi. \\
+  \rowcolor{rowgray} \textbf{Mouna vd., 2026 \cite{g_s_llm-powered_2026}} & MediaPipe + Sıkıştırılmış CNN + LLM API & 22--27 ms / kare & Sıkıştırılmış CNN & Kural + API --- Çok dilli TTS (Bulut) & Kısıt: Bulut LLM API ve internet bağımlılığı. Çözüm: Tamamen çevrimdışı yerel masaüstü mimarisi. \\
+  \textbf{Zafar vd., 2026 \cite{zafar_signs_2026}} & MediaPipe (225 nokta) + Conv1D-BiLSTM-Att & $<$30 ms (Sınıflandırma) & Hafif Hibrit Ağ & Zamansal tekilleştirme filtresi --- TTS Yok (DeepSeek LLM) & Kısıt: ST-GCN yok, bulut LLM bağımlı ve ses çıktısı yok. Çözüm: ST-GCN + çevrimdışı Pyttsx3 TTS. \\
+  \rowcolor{rowgray} \textbf{Reddy vd., 2025 \cite{reddy_real-time_2025}} & MediaPipe + Min-Max + Random Forest & $\sim$30 ms ($\sim$33 FPS) & 150 Ağaçlı RF & Tekil kare --- Pyttsx3 TTS (Senkron) & Kısıt: Dinamik işaret hafızası yok ve senkron TTS. Çözüm: ST-GCN + arka plan iş parçacıklı TTS. \\
+  \textbf{Nugraha vd., 2026 \cite{nugraha_sign_2026}} & MediaPipe + RFC / CNN & 10--50 ms & Hafif ML/DL & Kare bazlı tahmin --- Pyttsx3 (Arka Plan Thread / Queue) & Kısıt: Sınıflandırıcıda çizge topolojisi ve TİD desteği yok. Çözüm: Asenkron TTS mimarisinin TİD ST-GCN ile birleşimi. \\
+  \rowcolor{rowgray} \textbf{Kumar ve Rani, 2026 \cite{kumar_lightweight_2026}} & MediaPipe + CNN-LSTM (INT8 Kuantizasyon) & Statik: 80 FPS; Dinamik: 35 FPS & 4,9 MB (Statik) / 12,1 MB (Dinamik) & Sıralı pencere --- TTS Yok (Yalnız CPU) & Kısıt: Düz vektörde uzamsal topoloji kaybı ve TTS yok. Çözüm: CPU dostu hafif ST-GCN + TTS. \\
+  \textbf{Athinarayanan vd., 2026 \cite{athinarayanan_real-time_2026}} & A-STRAP + GCN + LSTM & 45 FPS & Hibrit Çizge Ağı & A-STRAP bölge önerme --- TTS Yok & Kısıt: RGB bölge önerme yükü ve seslendirme eksikliği. Çözüm: Yalnız iskelet + çevrimdışı TTS. \\
+  \rowcolor{rowgray} \textbf{Poonguzhali vd., 2026 \cite{poonguzhali_sign_2026}} & TANet (ResNet3D + MediaPipe + Attention) & $\sim$48 FPS & Orta Ölçekli Hibrit & Öğrenilen kare ağırlıkları --- TTS Yok & Kısıt: ResNet3D RGB akışı nedeniyle bellek ve gizlilik yükü. Çözüm: Saf iskelet tabanlı çalışma. \\
+  \textbf{Ka vd., 2025 \cite{ka_optimized_2025}} & ResNet-LSTM + Grad-CAM XAI + LLM & 40 FPS & 170 MB Bellek & Sıralı tahmin --- TTS Var (LLM destekli) & Kısıt: 170 MB ham görüntü ağı ve LLM bağımlılığı. Çözüm: $<$15 MB hafif iskelet/çizge modeli. \\
+  \rowcolor{rowgray} \textbf{Madhu vd., 2025 \cite{madhu_real_2025}} & HSV + MediaPipe + Kare Atlama & 90 ms (150 ms'den düşürülmüş) & Kural / Hafif Ağ & Kare atlama (Frame skipping) --- Google TTS API (Çevrimiçi) & Kısıt: HSV renk hassasiyeti ve çevrimiçi TTS zorunluluğu. Çözüm: Çevrimdışı Pyttsx3 TTS. \\
+  \textbf{Amrutkar vd., 2025 \cite{amrutkar_real-time_2025}} & MediaPipe Holistic (1662) + Bi-LSTM & $<$200 ms (Uçtan uca) & Bi-LSTM & 30 kare pencere --- Pyttsx3 TTS (Çevrimdışı) & Kısıt: 1662 düz öznitelikte yüz gürültüsü ve yalnız 20 sınıf. Çözüm: Budanmış ST-GCN + AUTSL. \\
+  \rowcolor{rowgray} \textbf{Revathy vd., 2025 \cite{revathy_translator_2025}} & VGG19 CNN + 2B Avatar + Google TTS & 400 ms / kare (2,5 FPS) & Ağır CNN (VGG19) & Tekil kare --- Google TTS API (Çevrimiçi) & Kısıt: 400 ms yüksek gecikme (2,5 FPS) ve internet şartı. Çözüm: $<$30 ms hafif iskelet ağı + yerel TTS. \\
+  \textbf{Ananthajothi vd., 2025 \cite{ananthajothi_sign_2025}} & CNN + Hibrit TCN + Perde Ayarlı TTS & $<$500 ms & Hibrit TCN & Paralel TCN penceresi --- Senkron TTS Füzyonu & Kısıt: RGB görüntü bağımlılığı ve $\sim$500 ms gecikme. Çözüm: İskelet tabanlı ST-GCN + asenkron TTS. \\
+  \midrule
+  \rowcolor{rowgray} \textbf{Önerilen Masaüstü Sistemi (KNCO-1027)} & \textbf{MediaPipe Budanmış El+Üst Gövde + Çok Akışlı Hafif ST-GCN} & \textbf{$<$30 ms çıkarım ($>$30 FPS akıcı kamera)} & \textbf{$<$15 MB (CPU üzerinde gerçek zamanlı hafif ST-GCN hedefi)} & \textbf{Örtüşen kayan pencere + boş kare tamponlama + OpenCV kamerayı dondurmayan arka plan iş parçacıklı (threading/queue) Pyttsx3 TTS} & \textbf{Gecikme, co-articulation, kamera donması ve bulut bağımlılığı kısıtlarının tamamını tek mimaride çözer.} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Literatürdeki Boşluklar ve Bu Çalışmanın Konumlandırılması}
+\label{sec:konumlandirma}
+
+İncelenen 92 çalışma bütüncül olarak değerlendirildiğinde, gerçek zamanlı Türk İşaret Dili (TİD) tahmini ve seslendirmesi yapan uçtan uca bir masaüstü sistemi geliştirilmesi noktasında literatürde dört temel araştırma boşluğu (research gap) tespit edilmiştir:
+
+\begin{enumerate}
+  \item \textbf{Araştırma Boşluğu 1 (Gap 1) --- Yüksek Doğruluklu TİD Çizge Modelleri ile Gerçek Zamanlı TTS Sistemleri Arasındaki Kopukluk:} AUTSL ve BosphorusSign22k üzerinde \%87,95--\%96,66 doğruluk sağlayan ST-GCN, WT-GCN, LGF-SLR ve CTR-GCN modelleri \cite{zhai_isolated_2025, ozdemir_hand_2024, chawla_openhands_2026, gao_lgf-slr_2025, ozdemir_cross_2025, qian_hand-aware_2025}, önceden kırpılmış çevrimdışı videolar üzerinde çalışan teorik araştırmalar olarak kalmış; canlı kamera akışı ve Türkçe TTS seslendirme adımlarını içermemiştir. Gerçek zamanlı kamera ve TTS sunan çalışmalar \cite{rastogi_real-time_2025, ananthajothi_sign_2025, reddy_sign_2025, thakur_sign_2025, nugraha_sign_2026, madhu_real_2025, amrutkar_real-time_2025, mendon_american_2025, reddy_real-time_2025} ise çoğunlukla ASL/ISL üzerinde 5--40 sınıflı küçük veri setleriyle sınırlı kalmış ve çizge topolojisinden yoksun MLP, Random Forest veya düz LSTM modelleri kullanmıştır. TİD özelindeki canlı sistemlerden Jessr \cite{refaei_deep_2025} düz LSTM kullanıp seslendirme içermezken, Zafar vd. \cite{zafar_signs_2026} ST-GCN topolojisi içermemekte ve cümle üretimi için çevrimiçi bulut LLM servisine bağımlı kalmaktadır.
+  \item \textbf{Araştırma Boşluğu 2 (Gap 2) --- İskelet Düğüm Seçimi ve Topoloji Verimliliği Açığı:} MediaPipe Holistic ile çıkarılan 543 noktanın (1629 koordinat + 33 görünürlük skoru = 1662 öznitelik) tamamını düz vektör olarak işlemek \cite{gandhi_dynamic_2022, ganpatye_motion_2022, matveyas_research_2024, prince_makaton_2023, refaei_deep_2025}, 468 yüz noktasının gürültüsü nedeniyle hem işaretçiden bağımsız genellemeyi düşürmekte hem de CPU çıkarım süresini uzatmaktadır. Yalnızca 21 el noktasını kullanan modeller \cite{rastogi_real-time_2025, xi_evaluating_2025, shinde_sign_2024, siju_novel_2024, dhiran_real-time_2025, mendon_american_2025} ise TİD'de anlamı değiştiren el-baş, el-ağız ve el-gövde konum ilişkilerini kaçırmaktadır. Bu durum, yoğun yüz ağını budayarak iki el (42 nokta) ile kritik üst gövde/yüz referans düğümlerini birleştiren optimize edilmiş bir ST-GCN topolojisine \cite{tran_anh_efficient_2025, ozdemir_hand_2024, ozdemir_cross_2025, jiang_enhancing_2023} duyulan ihtiyacı göstermektedir.
+  \item \textbf{Araştırma Boşluğu 3 (Gap 3) --- Canlı Kamera Akışında Geçiş Hareketleri (Co-articulation) ve Senkron TTS Kilitlenmesi:} Canlı akışta bir işaretten diğerine geçerken oluşan ara hareketler, sabit pencereli modellerde yanlış pozitif tahminlere ve kelime tekrarlarına yol açmaktadır \cite{tran_sentence-level_2024, matveyas_research_2024, zafar_signs_2026}. Ayrıca tanınan Türkçe kelimenin seslendirilmesi (TTS) ana görüntü işleme döngüsüyle aynı iş parçacığında (single-thread) yürütüldüğünde OpenCV kamera akışı donmakta ve ardışık işaretler kaçırılmaktadır \cite{nugraha_sign_2026}.
+  \item \textbf{Araştırma Boşluğu 4 (Gap 4) --- Çevrimdışı Çalışabilirlik, Donanım Bağımsızlığı ve Görüntü Mahremiyeti:} Giyilebilir eldiven/bileklikler \cite{s_sign_2026, tas_gesture_2025} ek donanım maliyeti ve ergonomi kısıtı yaratırken, ham RGB görüntüleri bulut API'lerine veya ağır 3B ağlara gönderen sistemler \cite{vijitkunsawat_gsr-fusion_2025, goncalves_continuous_2025, g_s_llm-powered_2026, revathy_translator_2025} hem görüntü mahremiyetini riske atmakta hem de internet veya harici GPU bulunmayan standart bilgisayarlarda çalışamamaktadır \cite{balamurugan_real-time_2025, kumar_lightweight_2026, d_intelligent_2025}.
+\end{enumerate}
+
+Bu tez çalışması, yukarıda tanımlanan dört araştırma boşluğunu birebir (1-to-1) karşılayan ve izleyen yöntem bölümünün alt başlıklarıyla doğrudan hizalanan \textbf{Dört Katmanlı Çözüm Mimarisi} üzerine inşa edilmiş gerçek zamanlı bir TİD tahmin ve seslendirme masaüstü sistemi önermektedir:
+
+\begin{itemize}
+  \item \textbf{Katman 1 --- Çok Akışlı Hafif ST-GCN Mimari Omurgası (Gap 1 Çözümü / Bölüm 3.3.1):} AUTSL veri seti \cite{sincan_autsl_2020} üzerinde eğitilen çok akışlı (eklem, kemik, hareket) hafif ST-GCN sınıflandırma omurgası \cite{tran_anh_efficient_2025, ozdemir_hand_2024, ozdemir_cross_2025, naz_signgraph_2023, qian_hand-aware_2025}, teorik çevrimdışı değerlendirmeden çıkarılarak doğrudan canlı kamera akışı ve Türkçe TTS seslendirme boru hattıyla bütünleştirilmektedir.
+  \item \textbf{Katman 2 --- Anatomik İskelet Budama ve Geometrik Normalizasyon (Gap 2 Çözümü / Bölüm 3.3.2):} MediaPipe Holistic çıktısındaki 468 noktalı yoğun yüz ağı budanarak yalnızca iki el (42 eklem) ve kritik üst gövde/yüz referans düğümleri seçilmekte; bilek/omuz merkezli geometrik normalizasyon \cite{long_sign_2023, mendon_american_2025} ve parça/gürültü veri artırımı \cite{lin_skim_2024, tas_gesture_2025} ile işaretçiden bağımsız genelleme güvence altına alınmaktadır.
+  \item \textbf{Katman 3 --- Örtüşen Kayan Pencere ve Asenkron TTS Boru Hattı (Gap 3 Çözümü / Bölüm 3.3.3):} İşaretler arası geçiş hareketlerini (co-articulation) bastırmak üzere örtüşen kayan pencere (sliding window) kararlılık filtresi \cite{tran_sentence-level_2024, matveyas_research_2024, zafar_signs_2026} uygulanmakta; onaylanan Türkçe tahminler ise OpenCV kamera yakalama döngüsünü dondurmayan arka plan iş parçacığında (threading / queue) çalışan çevrimdışı Pyttsx3 TTS motoruyla \cite{nugraha_sign_2026, amrutkar_real-time_2025} eşzamanlı seslendirilmektedir.
+  \item \textbf{Katman 4 --- Yerel Masaüstü Uygulama Mimarisi ve Entegrasyon (Gap 4 Çözümü / Bölüm 3.3.4):} Ham kamera görüntüleri diske kaydedilmeyerek veya bulut sunucularına aktarılmayarak kişisel görüntü mahremiyeti korunmakta; $<$15 MB model boyutu ve $<$30 ms çıkarım süresi hedefiyle harici GPU veya internet bağlantısı gerektirmeden standart masaüstü CPU'larda çalışan yerel bir uygulama \cite{balamurugan_real-time_2025, kumar_lightweight_2026, d_intelligent_2025} sunulmaktadır.
+\end{itemize}
+
+Bir sonraki bölüm olan \textbf{Bölüm 3 (Yöntem ve Yaklaşım Planı)} kapsamında önce tez türü ve genel yaklaşım (Bölüm 3.1) ile alternatiflerin elenmesine dayalı yöntem seçimi (Bölüm 3.2) sunulmakta; bu dört katmanlı çözüm mimarisi \textbf{Bölüm 3.3.1 (Çok Akışlı Hafif ST-GCN Mimari Omurgası)}, \textbf{Bölüm 3.3.2 (Anatomik İskelet Budama ve Geometrik Normalizasyon)}, \textbf{Bölüm 3.3.3 (Örtüşen Kayan Pencere ve Asenkron TTS Boru Hattı)} ve \textbf{Bölüm 3.3.4 (Yerel Masaüstü Uygulama Mimarisi ve Mahremiyet)} alt başlıkları altında ayrıntılı olarak açıklanmaktadır. Bölüm 3.4 araç ve teknolojileri, Bölüm 3.5 ise gerçekçi kısıtları ve risk analizini içermektedir.
+
+
+% ============================================================
+% ============================================================
+\chapter{Yöntem ve Yaklaşım Planı}
+\label{chap:yontem}
+
+Bu bölümde, Bölüm~\ref{chap:literatur}'de tespit edilen dört araştırma boşluğunu kapatmak üzere önerilen sistemin tez türü, yöntem seçimi, dört katmanlı çözüm mimarisi, kullanılacak araçlar ile gerçekçi kısıtlar ve riskler sunulmaktadır. Tasarımın her bileşeni, literatürde raporlanan ölçülebilir bir bulguya dayandırılmış; hiçbir mimari karar gerekçesiz bırakılmamıştır.
+
+\section{Tez Türü ve Genel Yaklaşım}
+\label{sec:tez_turu}
+
+Bu çalışma, \textbf{\teztur} türünde, aynı zamanda deneysel karşılaştırma içeren karma (geliştirme $+$ araştırma) nitelikli bir bitirme tezidir. Geliştirme boyutu, standart bir bilgisayar kamerasından alınan canlı görüntüyü Türk İşaret Dili (TİD) tahminine ve Türkçe ses çıktısına dönüştüren, tamamen çevrimdışı çalışan uçtan uca bir masaüstü yazılımının gerçekleştirilmesidir. Araştırma boyutu ise iskelet topolojisi seçiminin ve veri artırma stratejilerinin doğruluk--gecikme dengesi üzerindeki etkisinin kontrollü deneylerle ölçülmesidir. Bu doğrultuda tezin temel araştırma sorusu şu şekilde tanımlanmıştır:
+
+\begin{notebox}
+\textbf{Araştırma Sorusu:} Masaüstü TİD tanıma sisteminde iskelet topolojisi seçimi (geniş/tam vücut topolojisi karşısında el odaklı azaltılmış topoloji) ve veri artırma stratejileri, gerçek web kamerası koşullarındaki (değişken ışık, farklı arka plan, görülmemiş işaretçi) doğruluk ve gecikme dengesini ne ölçüde etkilemektedir?
+\end{notebox}
+
+Genel yaklaşım, ham piksel işlemek yerine görüntüyü önce düşük boyutlu ve görünümden bağımsız bir iskelet temsiline indirgemek, sınıflandırmayı bu temsilin fiziksel topolojisini koruyan bir çizge ağıyla yapmak ve seslendirmeyi kamera döngüsünden tamamen ayırmaktır. Sistem boru hattı beş ardışık aşamadan oluşmaktadır: (i)~OpenCV ile canlı kare yakalama, (ii)~MediaPipe ile üç boyutlu kilit nokta çıkarımı ve anatomik budama, (iii)~PyTorch tabanlı çok akışlı hafif Uzamsal-Zamansal Çizge Evrişimli Ağ (ST-GCN) ile işaret sınıflandırma, (iv)~tahmin edilen işaret köklerinin (gloss) kural tabanlı dil katmanıyla Türkçe ifadeye dönüştürülmesi ve (v)~pyttsx3 ile çevrimdışı seslendirme. Veri kaynağı olarak, 43 işaretçinin 226 izole işareti icra ettiği 38.336 videodan oluşan çok modlu AUTSL veri seti kullanılacaktır \cite{sincan_autsl_2020}. Değerlendirmede rastgele bölmenin yanı sıra, gerçek kullanım koşullarını temsil eden ve literatürde görünüm tabanlı modellerde \%95,95'ten \%62,02'ye varan düşüşün gözlendiği işaretçiden bağımsız (signer-independent) protokol esas alınacaktır \cite{sincan_autsl_2020}.
+
+Çalışmanın başarı ölçütleri önceden ve ölçülebilir biçimde tanımlanmıştır: (a)~hedef TİD kelime kümesinde işaretçiden bağımsız testte en az \%85 Top-1 doğruluk; (b)~canlı kamera hattında en az 25--30 FPS akış ve kare başına 30~ms altı model çıkarımı; (c)~işaretin tamamlanmasından ses çıktısına kadar 500~ms altı uçtan uca gecikme \cite{ananthajothi_sign_2025, amrutkar_real-time_2025}; (d)~sıfır internet ve harici sunucu bağımlılığıyla seslendirme; (e)~15~MB altında, harici GPU gerektirmeyen CPU uyumlu model. Kapsam dışında bırakılanlar açıkça şunlardır: mobil uygulama ve TFLite nicemleme, Kinect/RGB-D veya giyilebilir sensör entegrasyonu \cite{s_sign_2026, tas_gesture_2025}, ağır doğal dil işleme kütüphanelerine dayalı serbest cümle çevirisi ve bulut/sunucu tabanlı mimariler. Türkçenin sondan eklemeli yapısının sürekli çeviride BLEU-4 skorunu \%3,49 düzeyinde sınırladığı bilindiğinden \cite{ozturk_e-tsl_2024}, bu tez serbest cümle çevirisi iddiası taşımamakta; yüksek doğruluklu kelime/ibare tanıma ve kural tabanlı ifade oluşturma ile sınırlandırılmaktadır.
+
+\section{Yöntem Seçimi ve Gerekçesi}
+\label{sec:yontem_secimi}
+
+Literatür taraması, kamera tabanlı işaret tanıma için üç uygulanabilir yöntem ailesi ortaya koymaktadır. Bu aileler doğruluk, işaretçiden bağımsız genelleme, gecikme, donanım gereksinimi ve mahremiyet ölçütleriyle karşılaştırılmış; seçim, Tablo~\ref{tab:alternatif}'te özetlenen kanıtlara dayanarak yapılmıştır.
+
+\subsection{Alternatif 1: Ham RGB $+$ 3D-CNN / ViT (Elenen)}
+\label{subsec:alt1}
+
+Bu yaklaşımda video kareleri doğrudan üç boyutlu evrişimli ağlara veya Video Vision Transformer (ViViT/ViT) mimarilerine beslenmektedir. Yöntemin elenme gerekçeleri deneyseldir: AUTSL üzerinde ham RGB işleyen ResNet $+$ Bi-LSTM hattı, işaretçiden bağımsız protokolde \%33,93 puan kaybederek modelin eklem kinematiği yerine arka plan ve işaretçi görünümünü ezberlediğini göstermiştir \cite{sincan_autsl_2020}. RGB, iskelet ve çizge dallarını paralel çalıştıran üç dallı füzyon mimarileri bu sorunu kısmen azaltsa da CPU üzerinde gerçek zamanlı kullanımı zorlaştıran bir hesaplama yükü getirmektedir \cite{vijitkunsawat_gsr-fusion_2025}. İnce ayarlı ViT, durağan TİD parmak alfabesinde \%99,55 doğruluk vermesine karşın zamansal modelleme içermediğinden dinamik kelimelere genişletilememektedir \cite{erkus_vision_2026}; saf görüntü Transformer'larının kişiler arası varyasyonda aşırı öğrenmeye eğilimli olduğu da raporlanmıştır \cite{s_vision-based_2025}. Son olarak ham görüntünün saklanması veya işlenmesi, kişisel verilerin korunması bakımından iskelet temsiline göre açık bir dezavantajdır. Bu nedenlerle Alternatif~1 elenmiştir.
+
+\subsection{Alternatif 2: MediaPipe $+$ Düz LSTM/RNN (Elenen)}
+\label{subsec:alt2}
+
+Bu yaklaşımda MediaPipe koordinatları tek boyutlu düz bir vektöre dönüştürülerek LSTM, GRU veya 1B-CNN hibritlerine verilmektedir. Hafiflik bakımından güçlü sonuçlar mevcuttur: 1B-CNN $+$ Bi-GRU hattı 1,4~MB boyut ve 5,57~ms gecikmeyle \%99,31 doğruluk bildirmiştir \cite{chaudhari_lightweight_2026}. Ancak düzleştirme, eklemler arasındaki anatomik komşuluk ve kinematik zincir bilgisini yok etmektedir \cite{ozdemir_hand_2024, cui_spatialtemporal_2022}; bunun sonucu olarak yumruk formundaki benzer el şekilleri (A/E/S/O) \cite{huu_designing_2023} ve benzer yörüngeli kelimeler \cite{ganpatye_motion_2022} sistematik olarak karışmaktadır. TİD'de 543 MediaPipe noktasını düz LSTM ile işleyen en yakın canlı sistem \%91 doğrulukta kalmış ve seslendirme içermemiştir \cite{refaei_deep_2025}. Uzamsal topolojiyi kaybettiren bu yapısal kısıt, doğruluk tavanını sınırladığı için Alternatif~2 elenmiştir.
+
+\subsection{Seçilen Yöntem: Anatomik Budanmış MediaPipe $+$ Çok Akışlı Hafif ST-GCN $+$ Asenkron pyttsx3}
+\label{subsec:secilen}
+
+Seçilen yöntem, iki alternatifin güçlü yönlerini birleştirmektedir: MediaPipe iskelet temsili sayesinde görünüm bağımsızlığı, düşük boyut ve mahremiyet; ST-GCN sayesinde uzamsal topolojinin ve zamansal yörüngenin birlikte modellenmesi. Kanıt temeli güçlüdür: dört akışlı WT-GCN AUTSL'de \%96,34 \cite{zhai_isolated_2025}, güven maskelemeli ve öğrenilebilir el çizgeli CTR-GCN yalnızca 2,21M parametre ve 1,94~ms çıkarım süresiyle \%96,66 \cite{qian_hand-aware_2025}, darboğaz katmanlı SIGNGRAPH ise standart GCN'lere göre 20 kat az parametreyle 13,6 kat hızlı çıkarım bildirmiştir \cite{naz_signgraph_2023}. El eklemlerini (DIP, PIP, MCP) ve komşu parmak uçlarını bağlayan el topolojisinin tek başına \%87,95 doğruluk verdiği, üst vücut ipuçlarıyla çapraz dikkat füzyonunun başarımı \%1--3 artırdığı gösterilmiştir \cite{ozdemir_hand_2024, ozdemir_cross_2025}. Seslendirme katmanında ise pyttsx3'ün arka plan iş parçacığında çalıştırılmasının kamera donmasını engellediği deneysel olarak raporlanmıştır \cite{nugraha_sign_2026}. Deney tasarımı; (i)~geniş topoloji, yalnız el (42 nokta) ve budanmış el $+$ üst gövde (46 nokta) kollarının, (ii)~eklem, eklem $+$ kemik ve eklem $+$ kemik $+$ hareket akışlarının ve (iii)~veri artırma açık/kapalı durumlarının aynı işaretçiden bağımsız bölme üzerinde karşılaştırılmasını içermektedir. Performans; Top-1/Top-5 doğruluk, makro F1-skoru, karmaşıklık matrisi, kare başına çıkarım süresi (ms), FPS ve model boyutu (MB) ile raporlanacaktır.
+
+\begin{table}[H]
+\centering
+\caption{Yöntem Alternatiflerinin Karşılaştırılması ve Seçim Gerekçesi}
+\label{tab:alternatif}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Ölçüt} & \textbf{Alternatif 1: RGB $+$ 3D-CNN/ViT} & \textbf{Alternatif 2: MediaPipe $+$ Düz LSTM/RNN} & \textbf{Seçilen: Budanmış MediaPipe $+$ Hafif ST-GCN $+$ Asenkron TTS} & \textbf{Karar Gerekçesi} \\
+  \midrule
+  \rowcolor{rowgray} Girdi ve temsil & Ham piksel tensörü; arka plan ve görünüm bilgisi dahil & Düzleştirilmiş koordinat vektörü (126--1662 öznitelik) & 46 düğümlü anatomik çizge; eklem, kemik ve hareket akışları & İskelet temsili görünümden bağımsızdır ve boyutu düşüktür \cite{ranjbar_islr101_2025} \\
+  Uzamsal modelleme & Evrişimle örtük; eklem topolojisi yok & Yok; komşuluk bilgisi düzleştirmede kaybolur & Komşuluk matrisi $A$ ile açık kinematik topoloji & Düz vektör, benzer el şekillerini karıştırır \cite{huu_designing_2023, ganpatye_motion_2022} \\
+  \rowcolor{rowgray} İşaretçiden bağımsız genelleme & Zayıf; AUTSL'de \%95,95 $\rightarrow$ \%62,02 düşüş \cite{sincan_autsl_2020} & Orta; AUTSL'de \%91 (düz LSTM) \cite{refaei_deep_2025} & Güçlü; AUTSL'de \%96,34--\%96,66 \cite{zhai_isolated_2025, qian_hand-aware_2025} & Seçilen yöntem en yüksek kanıtlanmış tavana sahiptir \\
+  Gecikme ve donanım & Yüksek; GPU pratikte zorunlu, çok dallı füzyon CPU'yu zorlar \cite{vijitkunsawat_gsr-fusion_2025} & Düşük; 1,4~MB, 5,57~ms \cite{chaudhari_lightweight_2026} & Düşük; 2,21M parametre, 1,94~ms çıkarım \cite{qian_hand-aware_2025} & CPU üzerinde $<$30~ms hedefi iki iskelet yöntemiyle de mümkündür \\
+  \rowcolor{rowgray} Mahremiyet ve çevrimdışı çalışma & Ham görüntü işlendiği için riskli & Uygun; yalnızca koordinat işlenir & Uygun; yalnızca koordinat işlenir, görüntü saklanmaz & KVKK açısından iskelet temsili zorunludur \\
+  Seslendirme bütünleşmesi & Literatürde ağır ve senkron örnekler (400--500~ms) \cite{revathy_translator_2025, ananthajothi_sign_2025} & Çoğunlukla yok veya senkron \cite{reddy_real-time_2025} & Arka plan iş parçacıklı pyttsx3; kamera donması yok \cite{nugraha_sign_2026} & Asenkron TTS, canlı akış sürekliliğinin ön koşuludur \\
+  \midrule
+  \textbf{Karar} & \textbf{Elenmiştir} (aşırı öğrenme, GPU yükü, mahremiyet) & \textbf{Elenmiştir} (topoloji kaybı, doğruluk tavanı) & \textbf{Seçilmiştir} & Doğruluk, gecikme ve mahremiyet ölçütlerinin üçünü de aynı anda sağlar \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Önerilen Dört Katmanlı Çözüm Mimarisi}
+\label{sec:mimari}
+
+Önerilen sistem, Bölüm~\ref{sec:konumlandirma}'da tanımlanan dört araştırma boşluğunun her birine bir katman karşılık gelecek şekilde tasarlanmıştır. Katmanlar arası arayüzler açıkça tanımlanmıştır: her katman yalnızca kendisinden önceki katmanın sayısal çıktısını tüketmekte, ham görüntü Katman~2'den sonra boru hattında taşınmamaktadır. Katmanların işlev, girdi/çıktı ve dayandığı literatür kanıtı Tablo~\ref{tab:katmanlar}'de özetlenmektedir.
+
+\begin{table}[H]
+\centering
+\caption{Dört Katmanlı Çözüm Mimarisinin Özeti ve Araştırma Boşluklarıyla Eşleşmesi}
+\label{tab:katmanlar}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Katman} & \textbf{Girdi $\rightarrow$ Çıktı} & \textbf{Karşılık Gelen Boşluk} & \textbf{Dayanılan Temel Kanıt} \\
+  \midrule
+  \rowcolor{rowgray} 1. Çok Akışlı Hafif ST-GCN Omurgası & Normalize çizge dizisi $\rightarrow$ 226 sınıflı olasılık vektörü & Gap~1: Çizge modelleri ile canlı TTS arasındaki kopukluk & \cite{zhai_isolated_2025, qian_hand-aware_2025, naz_signgraph_2023} \\
+  2. Anatomik Budama ve Normalizasyon & MediaPipe Holistic çıktısı $\rightarrow$ 46 düğümlü normalize dizi & Gap~2: Düğüm seçimi ve topoloji verimliliği & \cite{tran_sentence-level_2024, tran_anh_efficient_2025, long_sign_2023} \\
+  \rowcolor{rowgray} 3. Kayan Pencere ve Asenkron TTS & Kare akışı ve tahminler $\rightarrow$ kararlı metin ve ses & Gap~3: Co-articulation ve TTS kilitlenmesi & \cite{tran_sentence-level_2024, matveyas_research_2024, nugraha_sign_2026} \\
+  4. Yerel Masaüstü Uygulaması & Tüm katmanlar $\rightarrow$ kullanıcı arayüzü & Gap~4: Çevrimdışı çalışma ve mahremiyet & \cite{balamurugan_real-time_2025, kumar_lightweight_2026, d_intelligent_2025} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Katman 1: Çok Akışlı (Eklem--Kemik--Hareket) Hafif ST-GCN Omurgası}
+\label{subsec:katman1}
+
+Sınıflandırma omurgası, iskeleti bir çizge olarak modeller. Her video penceresi, düğümleri anatomik eklemler, uzamsal kenarları aynı karedeki kemik bağlantıları ve zamansal kenarları ardışık karelerdeki aynı eklem yörüngeleri olan $G = (V, E)$ çizgesi ve $X \in \mathbb{R}^{T \times N \times C}$ girdi tensörü ile temsil edilir; burada $T$ pencere uzunluğunu (kare), $N = 46$ düğüm sayısını ve $C$ kanal boyutunu (üç koordinat ve güven skoru) gösterir. Uzamsal evrişim, öz-bağlantı eklenmiş ve simetrik normalize edilmiş komşuluk matrisi $\hat{A} = \tilde{D}^{-\frac{1}{2}}(A + I)\tilde{D}^{-\frac{1}{2}}$ üzerinden $H^{(l+1)} = \sigma\!\left(\hat{A}\,H^{(l)}\,W^{(l)}\right)$ biçiminde işletilir; her uzamsal bloğu, kareler arası yörüngeyi yakalayan zamansal evrişim (TCN) izler \cite{parelli_spatio-temporal_2022, tran_anh_efficient_2025}. Sabit topolojinin kısıtını aşmak için komşuluk, CTR-GCN çizgisinde olduğu gibi eğitimle güncellenebilen bir bileşen ve güven maskelemesi ile desteklenecektir \cite{qian_hand-aware_2025}.
+
+Model tek akışla yetinmemektedir. Girdi dizisinden üç tamamlayıcı akış türetilir: eklem akışı (normalize koordinatların kendisi), kemik akışı (anatomik olarak bağlı iki eklem arasındaki vektör farkı; yön ve uzunluk bilgisi taşır) ve hareket akışı (aynı eklemin ardışık kareler arasındaki yer değiştirmesi; hız bilgisi taşır). Üç akış aynı ST-GCN omurgasından geçirilerek geç füzyonla (öğrenilebilir ağırlıklı olasılık birleşimi) tek karara indirgenir. Çok akışlı tasarımın AUTSL'de \%96,34 ve \%95,93 düzeyinde doğruluk verdiği gösterilmiştir \cite{zhai_isolated_2025, gao_lgf-slr_2025}. Hafiflik; darboğaz (bottleneck) blokları, kanal daraltma ve kanal dikkati ile sağlanacak, hedef 2--3M parametre bandı ve 15~MB altı kayıt boyutu olacaktır \cite{naz_signgraph_2023, naz_mse-gcn_2025, liu_multi-stream_2022}. Eğitimde etiket yumuşatmalı çapraz entropi kaybı, AdamW eniyileyicisi, kosinüs öğrenme oranı çizelgesi ve erken durdurma kullanılacak; değerlendirme, işaretçileri eğitim ve test arasında tamamen ayıran işaretçiden bağımsız bölme ile yapılacaktır \cite{sincan_autsl_2020}.
+
+\subsection{Katman 2: MediaPipe Anatomik İskelet Budama (133 Noktadan 46 Noktaya) ve Normalizasyon}
+\label{subsec:katman2}
+
+MediaPipe Holistic, kare başına iki el (42), vücut duruşu (33) ve yüz ağından (468) oluşan toplam 543 anahtar nokta üretmektedir \cite{gandhi_dynamic_2022, refaei_deep_2025}. 468 yüz noktasının tamamının modele beslenmesi, parametre yükünü ve yüzdeki mikro hareketlere aşırı öğrenme riskini artırmakta, çıkarımı yavaşlatmaktadır. Bu nedenle üretim topolojisi anatomik olarak budanmaktadır: iki elden 42 eklem (el başına 21; bilek ile DIP, PIP ve MCP eklemleri ve parmak uçları) ve üst gövdeden 4 referans düğüm (iki omuz ile el--baş/el--gövde konum ilişkisini kurmaya yetecek üst gövde referansları) seçilerek $N = 46$ düğümlü bir çizge tanımlanmaktadır. Bu seçimde düğüm başına üç koordinat kullanıldığından kare başına öznitelik boyutu $46 \times 3 = 138$ olmakta; aynı seçimle \%96,93 doğruluk ve 15~ms pencere gecikmesi raporlanmıştır \cite{tran_sentence-level_2024, tran_continuous_2023}. Yalnızca elleri kullanan 42 düğümlü topoloji ile öneri formunda tanımlanan geniş topoloji (133 düğüm), araştırma sorusuna cevap vermek üzere ablasyon kolları olarak ayrıca eğitilecek ve 46 düğümlü üretim topolojisiyle aynı protokolde karşılaştırılacaktır \cite{ozdemir_hand_2024, tran_anh_efficient_2025}. El çizgesinde, literatürde başarımı artırdığı gösterilen komşu parmak ucu bağlantıları uzamsal kenar kümesine eklenmektedir \cite{ozdemir_hand_2024, qian_hand-aware_2025}.
+
+Budanan koordinatlar geometrik normalizasyondan geçirilir. Her el, bilek düğümü orijine taşınarak öteleme değişmezliği kazanır; el düzlemi avuç içi referansına göre döndürülür ve tüm koordinatlar bilek--işaret parmağı MCP mesafesine bölünerek ölçek değişmezliği sağlanır. Üst gövde düğümleri omuz orta noktasına göre ötelenip omuz genişliğine bölünür. Bu tür bir normalizasyonun doğruluğu \%72,5'ten \%92'ye çıkardığı raporlanmıştır \cite{long_sign_2023}; Min-Max $[0,1]$ ölçekleme yardımcı karşılaştırma kolu olarak tutulacaktır \cite{ganpatye_motion_2022, reddy_real-time_2025}. MediaPipe'ın hızlı hareket veya kısmi örtüşme (occlusion) nedeniyle üretemediği düğümler, komşu kare enterpolasyonu ile tamamlanmakta, enterpolasyonun mümkün olmadığı uç durumlarda sıfırla doldurulmakta ve güven kanalıyla modelin bu düğümleri maskelemesine izin verilmektedir \cite{tran_sentence-level_2024, ganpatye_motion_2022, qian_hand-aware_2025}. Genelleme için döndürme, ölçekleme, zamansal kırpma/kaydırma ve Gauss gürültüsü artırımları uygulanacak; parça karıştırma türü iskelet artırımı deneysel bir kol olarak değerlendirilecektir \cite{lin_skim_2024}.
+
+\subsection{Katman 3: Örtüşen Kayan Pencere (Co-articulation Filtresi) ve Asenkron pyttsx3 TTS}
+\label{subsec:katman3}
+
+Canlı akışta işaret sınırları önceden bilinmediğinden sınıflandırma, örtüşen kayan pencereler üzerinde yürütülür: sabit uzunluktaki son $T$ karelik pencere, küçük bir adımla (stride) sürekli ileri kaydırılarak her adımda modele beslenir. İşaretler arası geçiş hareketleri (co-articulation/epenthesis), bu pencerelerde kısa süreli ve düşük güvenilir tahminler ürettiğinden ham tahminler doğrudan seslendirilmez; üç aşamalı bir kararlılık süzgecinden geçirilir: (i)~son pencerelere ait sınıf olasılıklarının ortalaması alınır, (ii)~en yüksek olasılık önceden belirlenen güven eşiğini aşmadıkça karar verilmez, (iii)~aynı etiket ardışık pencerelerde kararlılık koşulunu sağlamadıkça ve el bulunmayan boş kare tamponu ile ayrılmadıkça çıktı üretilmez; onaylanan bir etiket, aynı işaretin tekrarını engelleyen bir bekleme (cooldown) süresiyle kilitlenir. Bu tasarım, 0,4--0,7 saniyelik çoklu pencere ortalama filtresiyle 0,081 WER bildiren \cite{tran_sentence-level_2024}, örtüşen pencereyle \%99,5 doğruluk bildiren \cite{tran_continuous_2023} ve boş/aktif kare tamponlaması kullanan \cite{matveyas_research_2024} çalışmaların canlı akış bulgularına dayanmaktadır. Onaylanan işaret kökleri, tekrar temizleme ve Türkçe söz dizimine uygun sıralama yapan hafif, kural tabanlı bir dil katmanından geçirilir; bu katman bulut tabanlı bir dil modeline bağımlı değildir \cite{zafar_signs_2026, goncalves_continuous_2025}.
+
+Seslendirme, mimarinin en kritik eşzamanlılık kararını içerir. pyttsx3 gibi işletim sistemi konuşma arayüzüne (Windows'ta SAPI) bağlanan çevrimdışı motorlar, ana iş parçacığında senkron çağrıldığında sentez bitene kadar OpenCV yakalama döngüsünü kilitlemekte ve ardışık işaretlerin kaçırılmasına yol açmaktadır \cite{nugraha_sign_2026}. Bu nedenle TTS, üretici--tüketici deseninde ayrı bir arka plan iş parçacığı olarak gerçekleştirilecektir: çıkarım tarafı onaylanan metni sınırlı kapasiteli bir kuyruğa (\texttt{queue.Queue}) yazmakta, TTS iş parçacığı motoru kendi içinde oluşturup yaşam döngüsünü tamamen bu parçacıkta yöneterek kuyruktan okuduğu metinleri seslendirmektedir. Kuyrukta birikme durumunda eski ve tekrarlı girdiler birleştirilmekte veya düşürülmekte, böylece ses çıktısının canlı işaretten geri kalması engellenmektedir. Bu asenkron düzen, 10--50~ms çıkarım gecikmesiyle \%96,16 canlı test başarısı ve $<$200~ms uçtan uca gecikme raporlayan çevrimdışı pyttsx3 hatlarıyla uyumludur \cite{nugraha_sign_2026, amrutkar_real-time_2025}.
+
+\subsection{Katman 4: Yerel Masaüstü Uygulama Mimarisi ve Mahremiyet}
+\label{subsec:katman4}
+
+Uygulama, tek süreç içinde çalışan ancak iş parçacığı sınırlarıyla ayrılmış üç yürütme biriminden oluşur: (i)~kamera yakalama ve arayüz birimi, OpenCV ile kareleri okur, iskelet çizimini ve güncel tahmini PySide6 tabanlı arayüzde gösterir; (ii)~çıkarım birimi, halka tamponda tutulan normalize kare dizilerini ST-GCN modeline besler; (iii)~Katman~3'te tanımlanan TTS birimi. Arayüz, kamera döngüsünün içinde model çıkarımı veya ses sentezi beklemediği için hiçbir koşulda donmamaktadır; birimler arası iletişim yalnızca kuyruklar ve Qt sinyal/yuva mekanizmasıyla yapılır. Hedef platform standart bir Windows masaüstü bilgisayarıdır: harici GPU, derinlik kamerası veya giyilebilir donanım gerekmemekte, çıkarım CPU üzerinde yürütülmektedir \cite{kumar_lightweight_2026, chaudhari_lightweight_2026}.
+
+Mahremiyet tasarımın yapısal bir özelliğidir. Ham kamera görüntüleri diske yazılmamakta, ağ üzerinden hiçbir sunucuya gönderilmemekte ve yalnızca işlem belleğinde kare bazında tutulmaktadır; kalıcı olarak saklanan tek veri, sayısal iskelet koordinatları ve model dosyalarıdır. Eğitim verisi işleme ve canlı çıkarım tamamen yerel olduğundan sistem, internet bağlantısı olmadan çalışabilmekte ve kişisel görüntü verisinin üçüncü taraflarla paylaşılması riski ortadan kalkmaktadır. Arayüzde kullanıcıyı bilgilendiren bir kayıt-durumu göstergesi bulunacak; kamera yalnızca kullanıcı oturumu açıkken etkinleştirilecektir.
+
+\section{Araçlar, Teknolojiler ve Ortam}
+\label{sec:araclar}
+
+Sistem, tamamı açık kaynaklı ve çevrimdışı kurulabilen bir Python teknoloji yığını üzerinde geliştirilecektir (Tablo~\ref{tab:araclar}). Derin öğrenme çerçevesi olarak çizge ağlarının esnek tensör işlemleri ve CPU/GPU taşınabilirliği nedeniyle PyTorch; kilit nokta çıkarımında gerçek zamanlı ve üç boyutlu koordinat üretimi nedeniyle MediaPipe; görüntü yakalamada OpenCV; ses sentezinde işletim sistemi konuşma arayüzünü internet gerektirmeden kullanan pyttsx3; arayüzde ise iş parçacığı ve sinyal/yuva desteği güçlü olan PySide6 (gerektiğinde PyQt6 eşdeğeri) seçilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Kullanılacak Araçlar ve Teknolojiler}
+\label{tab:araclar}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Araç / Teknoloji} & \textbf{Versiyon} & \textbf{Kullanım Amacı} \\
+  \midrule
+  \rowcolor{rowgray} Python & 3.11+ & Ana geliştirme dili; tüm katmanların gerçekleştirimi ve deney betikleri \\
+  PyTorch & 2.x & Çok akışlı hafif ST-GCN modelinin tanımı, AUTSL üzerinde eğitimi ve CPU çıkarımı \\
+  \rowcolor{rowgray} MediaPipe (Holistic / Hands) & 0.10.x & Canlı karelerden 543 anahtar nokta çıkarımı; 46 düğüme anatomik budama girdisi \cite{gandhi_dynamic_2022} \\
+  OpenCV & 4.x & Web kamerası yakalama, kare zamanlaması, iskelet çizimi ve arayüz görüntüsü \\
+  \rowcolor{rowgray} NumPy & 1.26+ & Koordinat dizileri, normalizasyon, kemik/hareket akışı türetme ve pencere tamponları \\
+  pyttsx3 & 2.90+ & Çevrimdışı Türkçe TTS; arka plan iş parçacığında SAPI üzerinden seslendirme \cite{nugraha_sign_2026} \\
+  \rowcolor{rowgray} PySide6 (PyQt6 yedekli) & 6.x & Masaüstü arayüz; kamera görüntüsü, tahmin paneli ve oturum kontrolleri \\
+  scikit-learn & 1.4+ & İşaretçiden bağımsız bölme, doğruluk/F1 hesabı ve karmaşıklık matrisi \\
+  \rowcolor{rowgray} Matplotlib / seaborn & 3.8+ / 0.13+ & Eğitim eğrileri, ablasyon grafikleri ve gecikme ölçüm raporları \\
+  Git / GitHub & --- & Sürüm kontrolü, deney yapılandırmalarının ve model ağırlıklarının takibi \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+Geliştirme ve eğitim ortamı, AUTSL videolarının toplu kilit nokta çıkarımı ve model eğitimi için GPU'lu bir iş istasyonu veya eşdeğer bulut GPU oturumu; canlı çıkarım ve arayüz testleri için ise hedef kullanımı temsil eden, harici GPU'suz standart bir Windows masaüstü/dizüstü bilgisayarı olarak tanımlanmıştır. Eğitim ile canlı çıkarım ortamlarının ayrılması, raporlanan FPS ve gecikme değerlerinin gerçek kullanım donanımına ait olmasını garanti eder.
+
+\section{Gerçekçi Kısıtlar ve Risk Analizi}
+\label{sec:risk}
+
+\subsection{Gerçekçi Kısıtlar}
+\label{subsec:kisitlar}
+
+Çalışma; ekonomik, donanımsal, veriye ilişkin, çevresel ve kapsamsal kısıtlar altında yürütülecektir. Ekonomik kısıt gereği özel derinlik kamerası, giyilebilir sensör veya ücretli bulut çıkarım hizmeti kullanılmayacak; sistem standart bir web kamerası ve mevcut bilgisayar donanımıyla sınırlı kalacaktır \cite{tas_gesture_2025, s_sign_2026}. Donanımsal kısıt, çıkarımın harici GPU olmadan CPU üzerinde ve 500~ms altı uçtan uca gecikmeyle çalışmasını zorunlu kılmakta; bu, model boyutunu ve akış sayısını doğrudan sınırlamaktadır \cite{kumar_lightweight_2026}. Veri kısıtı bakımından eğitim, lisans ve erişim koşulları AUTSL ile sınırlı olup, veri setindeki işaretçi ve ortam dağılımı gerçek kullanıcı çeşitliliğini tam temsil etmeyebilir \cite{sincan_autsl_2020}. Çevresel kısıtlar; değişken aydınlatma, karmaşık arka plan, kamera çözünürlüğü ve kısmi örtüşmenin MediaPipe nokta kalitesini düşürmesidir \cite{dewanto_scoping_2024}. Kapsam kısıtı olarak çalışma, 226 izole işaretin kelime/ibare düzeyinde tanınmasıyla sınırlıdır; sürekli cümle çevirisi ve serbest dil üretimi, Türkçenin eklemeli yapısının yarattığı ölçülebilir zorluk nedeniyle kapsam dışıdır \cite{ozturk_e-tsl_2024}. Zaman kısıtı, CEN~401/CEN~402 dönem takvimine tabidir. Etik ve yasal açıdan canlı görüntü işleme, bilgilendirme ve veri saklamama ilkeleriyle Kişisel Verilerin Korunması Kanunu'na uygun yürütülecektir.
+
+\subsection{Risk Analizi}
+\label{subsec:risk_analizi}
+
+Tanımlanan riskler, olasılık ve etki düzeyleriyle birlikte Tablo~\ref{tab:risk}'te sunulmaktadır. Her risk için erken uyarı göstergesi niteliğinde ölçülebilir bir tetikleyici ve uygulanacak azaltma stratejisi önceden tanımlanmıştır; riskler bahar dönemi boyunca haftalık toplantılarda gözden geçirilecektir.
+
+\begin{table}[H]
+\centering
+\caption{Risk Analizi ve Azaltma Stratejileri (Y: Yüksek, O: Orta, D: Düşük)}
+\label{tab:risk}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} c c >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Risk} & \textbf{Olasılık} & \textbf{Etki} & \textbf{Azaltma Stratejisi} \\
+  \midrule
+  \rowcolor{rowgray} İşaretçiden bağımsız testte doğruluğun \%85 hedefinin altında kalması (görünüm tabanlı modellerde \%33,93 puanlık düşüş gözlenmiştir \cite{sincan_autsl_2020}) & O & Y & İskelet temsili ve geometrik normalizasyon \cite{long_sign_2023}; döndürme/ölçek/gürültü artırımı \cite{lin_skim_2024}; 42/46/geniş topoloji ablasyonu ile erken doğrulama \\
+  AUTSL videolarında MediaPipe nokta kayıpları ve örtüşme kaynaklı bozuk diziler & Y & O & Kare enterpolasyonu ve güven maskelemesi \cite{tran_sentence-level_2024, qian_hand-aware_2025}; bozuk örneklerin eğitim öncesi kalite süzgecinden geçirilmesi \\
+  \rowcolor{rowgray} Co-articulation nedeniyle yanlış pozitif ve tekrarlı seslendirmeler & Y & O & Olasılık ortalaması, güven eşiği, ardışık pencere kararlılığı, boş kare tamponu ve bekleme kilidi \cite{tran_sentence-level_2024, matveyas_research_2024} \\
+  pyttsx3/SAPI'nin iş parçacığı veya Türkçe ses bulunamaması nedeniyle TTS kilitlenmesi & O & Y & Motorun yalnızca TTS iş parçacığında oluşturulup yönetilmesi \cite{nugraha_sign_2026}; başlangıçta ses listesi denetimi; TTS arızasında metin çıktısıyla yedekli çalışma \\
+  \rowcolor{rowgray} CPU üzerinde 30~ms çıkarım veya 25--30 FPS hedefinin tutturulamaması & O & O & Darboğaz katmanlı hafif omurga \cite{naz_signgraph_2023}; düğüm budama (543 $\rightarrow$ 46); kare/pencere adımı ayarı; hedef donanımda erken hız ölçümü \\
+  Değişken ışık ve arka plan koşullarında canlı doğruluk düşüşü & O & O & Ham görüntü yerine normalize koordinat kullanımı; farklı ışık/arka plan koşullarında canlı doğrulama seti; güven eşiğinin koşula göre kalibrasyonu \\
+  \rowcolor{rowgray} Kapsamın sürekli cümle çevirisine kayması ve dönem takviminin aşılması & O & Y & Kapsamın 226 izole işaret ve kural tabanlı ifadeyle sınırlandırılması \cite{ozturk_e-tsl_2024}; kapsam dışı işlerin listede sabit tutulması; H8--H14 planına göre ara çıktılar \\
+  Eğitim donanımına erişim gecikmesi veya eğitim süresinin uzaması & D & O & Toplu nokta çıkarımının bir kez yapılıp önbelleğe alınması; önce AUTSL alt kümesinde boru hattı doğrulaması \cite{chawla_openhands_2026}; azaltılmış epoklu ön deneyler \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\chapter{Mevcut Durum ve Ön Çalışmalar}
+\label{chap:mevcut}
+
+\section{Tamamlanan Faaliyetler}
+
+Güz dönemi H1--H7 aralığında aşağıdaki faaliyetler tamamlanmıştır:
+\begin{enumerate}
+  \item \textbf{H1--H2:} Danışman ataması, takım kaydı (KNCO-1027), tez öneri
+        formu ve Veri-YZ tabanlı masaüstü uygulama kapsam beyanı.
+  \item \textbf{H3--H5:} IEEE Xplore üzerinde dört aşamalı Boolean tarama;
+        1.259 aday kayıttan PRISMA protokolüyle 92 özgün kaynağın seçimi;
+        TİD, giriş modaliteleri, ST-GCN, alternatif mimariler ve TTS
+        temalarında sentez; Tablo~\ref{tab:sorgular}--\ref{tab:gercek_zamanli}
+        ve Şekil~\ref{fig:prisma}.
+  \item \textbf{H6:} Dört araştırma boşluğuna karşılık gelen dört katmanlı
+        çözüm mimarisinin (ST-GCN omurgası, anatomik budama, kayan pencere +
+        asenkron TTS, yerel masaüstü) yöntem düzeyinde tasarımı.
+  \item \textbf{H7:} Bu ara raporun (D4) ve vize sunumunun hazırlanması;
+        02--06~Kasım~2026 milestone haftası.
+\end{enumerate}
+Model eğitimi ve uçtan uca canlı demo, takvim gereği H8 sonrasına
+bırakılmıştır (bkz.\ Bölüm~\ref{chap:takvim}).
+
+\section{Ön Bulgular}
+
+Literatür sentezinden şu ölçülebilir ön bulgular çıkarılmıştır. AUTSL
+üzerinde ham RGB tabanlı modeller rastgele bölmede yüksek doğruluk verse de
+işaretçiden bağımsız protokolde yaklaşık \%34 puanlık düşüş göstermektedir;
+bu durum arka plan ezberlemesine işaret eder \cite{sincan_autsl_2020}.
+MediaPipe Holistic'in ürettiği 543 noktanın (özellikle 468 yüz noktasının)
+düz vektör olarak işlenmesi hem gürültü hem CPU yükü üretmektedir
+\cite{refaei_deep_2025}. Buna karşılık 46 düğümlü (4 üst gövde + 42 el)
+budanmış iskelet temsili literatürde \%96,93 doğruluk ve yaklaşık 15~ms
+pencere gecikmesiyle raporlanmış; CTR-GCN benzeri hafif çizge modelleri ise
+1,94~ms düzeyinde çıkarım bildirmiştir
+\cite{tran_sentence-level_2024, qian_hand-aware_2025}. Bu nedenle üretim
+topolojisinin 46 düğüme indirgenmesinin $<$30~ms CPU çıkarım hedefini
+desteklediği teorik olarak benimsenmiştir.
+
+\section{Karşılaşılan Zorluklar}
+
+Canlı masaüstü entegrasyonunda kritik bir eşzamanlılık sorunu tespit
+edilmiştir: pyttsx3 gibi işletim sistemi konuşma arayüzüne bağlı TTS
+motorları ana iş parçacığında senkron çağrıldığında ses sentezi bitene kadar
+OpenCV kamera döngüsü kilitlenmekte ve ardışık işaretler kaçırılmaktadır
+\cite{nugraha_sign_2026}. Alınan tasarım kararı, TTS'in ayrı bir arka plan
+iş parçacığında üretici--tüketici (threading/queue) düzeniyle
+çalıştırılmasıdır; böylece kamera akışı seslendirme süresinden bağımsız
+kalmaktadır. İkinci zorluk, dolu H1--H7 toplantı loglarının henüz resmi D2
+formuna işlenmemiş olmasıdır; faaliyet kanıtı öneri formu, literatür sentezi
+ve vize sunumu üzerinden belgelenmiştir.
+
+% ============================================================
+\chapter{Proje Takvimi}
+\label{chap:takvim}
+
+Proje takvimi, Güz (CEN~401) ve Bahar (CEN~402) dönemlerini kapsayacak biçimde
+haftalık iş paketlerine ayrılmıştır. Vize sunumu haftası
+(02--06~Kasım~2026, Güz H7) Ara Sınav kilometre taşı olarak işaretlenmiştir.
+Şekil~\ref{fig:gantt}'de gösterildiği üzere, H1--H6 iş paketleri (oryantasyon,
+kapsam beyanı, iki aşamalı literatür taraması, literatür sentezi ve dört katmanlı
+yöntem tasarımı) tamamlanmış; H7 Ara Rapor ve sunum paketi vize haftasında
+aktif durumdadır. Planın gerisinde bir sapma gözlenmemiş; aksine, 92 kaynaklı
+sistematik sentezin ve mimari tasarımın H7 öncesinde tamamlanması takvimin
+planla uyumlu ilerlediğini göstermektedir. H8--H10 penceresinde isteğe bağlı
+TÜBİTAK~2209-A başvurusu, ardından AUTSL veri boru hattı ve ST-GCN ön eğitim
+adımları; H11--H14'te ise Bölüm~1--3 tez yazımı ve final sunumu
+planlanmaktadır.
+
+\begin{table}[H]
+\centering
+\caption{Güz Dönemi İş Paketi Durumu (H1--H14; H7 = Vize Milestone)}
+\label{tab:takvim_guz}
+\renewcommand{\arraystretch}{1.3}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}X c @{}}
+  \toprule
+  \textbf{Hafta} & \textbf{Planlanan Faaliyet} & \textbf{Durum} \\
+  \midrule
+  \rowcolor{rowgray}
+  H1 & Oryantasyon, danışman atama, tez öneri formu & Tamamlandı \\
+  H2 & Konu ve tür belirleme, kapsam beyanı (Veri-YZ masaüstü) & Tamamlandı \\
+  \rowcolor{rowgray}
+  H3--H4 & Literatür taraması I--II (TİD, ST-GCN, iskelet) & Tamamlandı \\
+  H5 & Literatür sentezi, PRISMA ve karşılaştırma tabloları & Tamamlandı \\
+  \rowcolor{rowgray}
+  H6 & Dört katmanlı sistem mimarisi tasarımı & Tamamlandı \\
+  H7 & \textbf{VİZE --- Ara Rapor + Sunum (02--06 Kasım 2026)} & Bu rapor \\
+  \rowcolor{rowgray}
+  H8--H10 & TÜBİTAK 2209-A (isteğe bağlı), AUTSL/MediaPipe ön çalışma & Planlandı \\
+  H11--H12 & Tez yazımı (Bölüm 1--3) & Planlandı \\
+  \rowcolor{rowgray}
+  H13 & Taslak tez teslimi (Bölüm 1--3) + slaytlar & Planlandı \\
+  H14 & \textbf{Final sunumu} & Planlandı \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.55}
+\caption{Güz Dönemi Proje Gantt Şeması (H1--H14); kırmızı hücre = Vize milestone (02--06 Kasım 2026)}
+\label{fig:gantt}
+{\scriptsize
+\begin{tabular}{|p{5.2cm}|*{14}{p{0.95cm}|}}
+\hline
+\rowcolor{thesisblue}
+\multicolumn{1}{|c|}{\textcolor{white}{\textbf{Görev}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H1}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H2}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H3}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H4}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H5}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H6}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H7}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H8}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H9}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H10}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H11}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H12}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H13}}} &
+\multicolumn{1}{c|}{\textcolor{white}{\textbf{H14}}} \\
+\hline
+Danışman atama \& öneri formu
+ & \gdone & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+\rowcolor{rowgray} Kapsam beyanı
+ & \gcell & \gdone & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+Literatür taraması I
+ & \gcell & \gcell & \gdone & \gdone & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+\rowcolor{rowgray} Literatür taraması II \& sentez
+ & \gcell & \gcell & \gcell & \gdone & \gdone & \gdone & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+Yöntem / dört katmanlı mimari
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gdone & \gvize & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+\rowcolor{rowgray}\bfseries VİZE --- Ara Rapor + Sunum
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gvize & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell \\
+\hline
+TÜBİTAK 2209-A (isteğe bağlı)
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gtub & \gtub & \gtub & \gcell & \gcell & \gcell & \gcell \\
+\hline
+\rowcolor{rowgray} Ön çalışma (AUTSL / MediaPipe / ST-GCN)
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gbar{gantt1!50} & \gbar{gantt1!50} & \gcell & \gcell & \gcell & \gcell \\
+\hline
+Tez yazımı (Bölüm 1--3)
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gbar{gantt1!70} & \gbar{gantt1!70} & \gbar{gantt1!70} & \gcell \\
+\hline
+\rowcolor{rowgray} Taslak tez teslimi
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gteslim & \gcell \\
+\hline
+\bfseries Final sunumu
+ & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gcell & \gfin \\
+\hline
+\end{tabular}
+}
+
+\vspace{0.35cm}
+\begin{center}
+\small
+\colorbox{ganttdone!55}{\phantom{xxx}}~Tamamlandı\quad
+\colorbox{ganttmile!80}{\phantom{xxx}}~Vize milestone\quad
+\colorbox{gantt1!70}{\phantom{xxx}}~Planlanan\quad
+\colorbox{gantttubitak!55}{\phantom{xxx}}~TÜBİTAK 2209-A\quad
+\colorbox{gantt2!80}{\phantom{xxx}}~Final
+\end{center}
+\end{figure}
+\end{landscape}
+
+\begin{table}[H]
+\centering
+\caption{Bahar Dönemi Öngörülen İş Paketi (CEN~402)}
+\label{tab:takvim_bahar}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}X @{}}
+  \toprule
+  \textbf{Hafta} & \textbf{Planlanan Faaliyet} \\
+  \midrule
+  \rowcolor{rowgray} B1 & Jüri geri bildirimi ve plan güncelleme \\
+  B2--B3 & ST-GCN topoloji/hiperparametre optimizasyonu; canlı OpenCV--MediaPipe boru hattı \\
+  \rowcolor{rowgray} B4--B5 & Kural tabanlı gramer katmanı; asenkron pyttsx3 TTS entegrasyonu \\
+  B6 & Bütünleşik performans analizi ve bulgular \\
+  \rowcolor{rowgray} B7 & \textbf{Vize --- İlerleme raporu ve bulgular} \\
+  B8--B10 & İyileştirmeler; tez yazımı (uygulama, bulgular, sonuç) \\
+  \rowcolor{rowgray} B11--B12 & Benzerlik raporu; final slayt ve poster \\
+  B13--B14 & Final tez teslimi; Bitirme Tezi Günü savunması \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\chapter{TÜBİTAK 2209-A Değerlendirmesi}
+\label{chap:tubitak}
+
+\section{Uygunluk Değerlendirmesi}
+
+Önerilen proje, TÜBİTAK~2209-A Üniversite Öğrencileri Araştırma Projeleri
+Destekleme Programı'nın beklediği özgün değer, uygulanabilirlik ve toplumsal
+fayda ölçütleriyle uyumludur. Özgün değer; yüksek doğruluklu TİD çizge
+modelleri ile canlı Türkçe TTS'in aynı yerel masaüstü boru hattında
+birleştirilmesinden kaynaklanmaktadır (Bölüm~\ref{sec:konumlandirma}).
+Uygulanabilirlik; standart webcam, CPU ve açık kaynak yazılım yığınıyla
+sınırlı donanım gereksiniminden; toplumsal etki ise işitme engelli bireylerin
+tercüman bağımsız iletişimine katkı potansiyelinden doğmaktadır. Bu nedenle
+proje 2209-A'ya başvuru için uygun bulunmuştur.
+
+\section{Başvuru Planı}
+
+\begin{itemize}
+  \item[$\boxtimes$] \textbf{Başvuru yapılacaktır} --- Hedef dönem: Güz H8--H10
+        başvuru penceresi (danışman onaylı).
+  \item[$\Box$] \textbf{Başvuru yapılmayacaktır}
+  \item[$\Box$] \textbf{Değerlendirme sürecindeyim}
+\end{itemize}
+
+Başvuru metni; problem tanımı, dört katmanlı yöntem, AUTSL tabanlı deney
+planı ve beklenen çıktılar (doğruluk, FPS, gecikme, çevrimdışı TTS) üzerinden
+hazırlanacak; referans numarası alındığında danışmana iletilecektir.
+Programın isteğe bağlı olduğu ve başvuranlara final notuna +10 puan bonus
+uygulanabileceği bilinmektedir.
+
+% ============================================================
+\chapter{Sonuç ve Sonraki Adımlar}
+\label{chap:sonuc}
+
+\section{Özet}
+
+Bu ara raporda, 92 IEEE kaynaklı sistematik literatür taraması ile TİD
+tanıma alanındaki dört araştırma boşluğu belirlenmiş; boşlukları karşılayan
+dört katmanlı çözüm mimarisi (hafif ST-GCN, 46 düğümlü anatomik budama,
+örtüşen kayan pencere + asenkron pyttsx3, yerel masaüstü) yöntem düzeyinde
+tanımlanmıştır. Alternatif yaklaşımlar (ham RGB/ViT ve düz LSTM) elenmiş;
+ölçülebilir başarı kriterleri ve risk azaltma stratejileri ortaya
+konulmuştur. Vize haftasına kadar planlanan H1--H6 iş paketleri tamamlanmış,
+takvim sapması gözlenmemiştir.
+
+\section{Bahar Dönemine Hazırlık Durumu}
+
+Bahar dönemine geçiş için yöntem ve veri planı netleştirilmiştir: eğitim
+veri kaynağı AUTSL, öznitelik çıkarımı MediaPipe, model omurgası PyTorch
+ST-GCN, arayüz OpenCV/PySide6, seslendirme çevrimdışı pyttsx3 olarak
+sabitlenmiştir. Ortam kurulumu ve veri boru hattı H8--H10 ön çalışma
+paketinde başlatılmaya hazırdır; model eğitiminin kendisi henüz
+başlamamıştır.
+
+\section{Sonraki Adımlar (H8--H14)}
+
+\begin{enumerate}
+  \item \textbf{H8--H10:} AUTSL videolarından MediaPipe kilit nokta çıkarımı
+        ve önbellekleme; isteğe bağlı TÜBİTAK~2209-A başvurusunun tamamlanması;
+        budanmış 46 düğümlü veri boru hattının doğrulanması.
+  \item \textbf{H11--H12:} Çok akışlı hafif ST-GCN eğitimi; topoloji
+        ablasyonları (42 / 46 / geniş); işaretçiden bağımsız doğruluk ve CPU
+        gecikme ölçümü.
+  \item \textbf{H13:} Bölüm~1--3'ü içeren taslak tez ve sunum slaytlarının
+        teslimi.
+  \item \textbf{H14:} Final sunumu; bahar dönemine aktarılacak canlı kamera +
+        asenkron TTS entegrasyon planının netleştirilmesi.
+\end{enumerate}
+
+\section{Yapay Zeka Kullanım Beyanı}
+
+Bu ara raporun hazırlanmasında yapay zeka araçları yalnızca yardımcı amaçla
+kullanılmıştır. Üretilen metinler eleştirisiz teslim edilmemiş; teknik
+içerik, atıflar ve sayısal iddialar ekip tarafından literatür ve öneri formu
+ile çapraz doğrulanmıştır.
+
+\begin{table}[H]
+\centering
+\caption{Yapay Zeka Kullanım Beyanı}
+\label{tab:yz_beyan}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X @{}}
+  \toprule
+  \textbf{Araç} & \textbf{Kullanım Amacı} & \textbf{Kapsam ve Doğrulama} \\
+  \midrule
+  \rowcolor{rowgray}
+  ChatGPT / Gemini & Dil düzeltme, akademik üslup hizalama & Giriş, mevcut durum, sonuç paragraflarının dilbilgisi ve nesnel anlatımı; ekipçe gözden geçirildi \\
+  Cursor (kod asistanı) & LaTeX biçimlendirme, tablo/şekil düzeni & Tablo ve Gantt kod iskeleti; derleme hatalarının giderilmesi; içerik ekip sorumluluğunda \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Yapay zeka, analiz veya deney sonuçlarının yerine geçmemiş; özgün
+katkı (problem tanımı, mimari seçim, risk analizi ve sonraki adımlar) yazarlara
+aittir.
+
+% ============================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Kaynakça}
+\chapter*{Kaynakça}
+\bibliographystyle{IEEEtran}
+% turkish babel '=' kısayolu IEEEtran \spaceskip=... satırlarını bozar
+\shorthandoff{=}
+\bibliography{references}
+\shorthandon{=}
+
+\end{document}
